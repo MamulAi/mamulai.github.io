@@ -44,7 +44,10 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(10px);color:var(--nink);border-bottom:1px solid var(--nline)}
 .nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{font:800 24px/1 "Noto Serif Armenian",serif;text-decoration:none;letter-spacing:-.03em;color:inherit}
-.logo b{background:var(--mark);color:#111;padding:1px 7px;margin-left:3px;border-radius:4px;font-family:"Noto Sans Armenian",sans-serif;font-weight:800}
+.logo{display:inline-flex;align-items:center;white-space:nowrap}
+.logo .lm{background:var(--mark);color:#111;padding:2px 7px 4px;display:inline-block;transform:skewX(-8deg)}
+.logo .lm span{display:inline-block;transform:skewX(8deg)}
+.logo b{font:800 .86em "Noto Sans Armenian",sans-serif;margin-left:4px;letter-spacing:0}
 .links{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--nmute);transition:color .15s}
 .links a:hover{color:var(--nink)}
@@ -54,7 +57,7 @@ a{color:inherit}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">Մամուլ<b>AI</b></a>
+    <a class="logo" href="#top"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
     <nav class="links" aria-label="Գլխավոր">
       <a href="#how">Ինչպես է աշխատում</a>
       <a href="#digest">Ամփոփում</a>
@@ -456,7 +459,7 @@ footer a:hover{color:var(--nink)}
 </style>
 <footer class="band" style="padding-block:30px">
   <div class="wrap">
-    <a class="logo" href="#top">Մամուլ<b>AI</b></a>
+    <a class="logo" href="#top"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
     <nav aria-label="Իրավական"><a href="#">Գաղտնիության քաղաքականություն</a><a href="#">Օգտագործման պայմաններ</a><a href="#">Վերադարձի քաղաքականություն</a></nav>
     <p style="font-size:14px">© 2026 MamulAI · մասնավոր ծառայություն</p>
   </div>
