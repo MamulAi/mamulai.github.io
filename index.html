@@ -634,14 +634,18 @@ footer a:hover{color:var(--nink)}
     const names = [...nlist.children].map(r => ({ type: r.querySelector('select').value, name: r.querySelector('.nname').value.trim(), details: r.querySelector('.ndet').value.trim() })).filter(n => n.name);
     if (!names.length) { msg.textContent = 'Նշեք առնվազն մեկ անուն, որին ուզում եք հետևել։'; nlist.querySelector('.nname').focus(); return; }
     const isOrg = form.ftype.value === 'org';
-    const data = { username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
+    const data = { link_code: code, username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Ուղարկվում է…';
     try {
       const r = await fetch(SB_URL + '/rest/v1/signups', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
       form.reset(); nlist.innerHTML = ''; addRow(); orgf.hidden = true;
-      msg.textContent = 'Շնորհակալություն։ Կապ կհաստատենք 24 ժամվա ընթացքում։';
+      msg.textContent = 'Հայտն ընդունված է։ Վերջին քայլը՝ միացրեք Telegram-ը, որ ամփոփումները ստանաք այնտեղ. ';
+      const a = document.createElement('a');
+      a.href = 'https://t.me/MamulAI_bot?start=' + code; a.textContent = 'Բացել @MamulAI_bot'; a.style.color = 'inherit'; a.style.fontWeight = '800';
+      msg.appendChild(a);
     } catch { msg.textContent = 'Չհաջողվեց ուղարկել։ Ստուգեք դաշտերը և փորձեք կրկին։'; }
     finally { btn.disabled = false; }
   });
