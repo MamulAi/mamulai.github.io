@@ -345,7 +345,7 @@ a{color:inherit}
         <div class="price"><b data-m="15,900" data-y="159,000">15,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
         <p class="save" data-m="" data-y="Խնայում եք 31,800 ֏"></p>
         <ul><li>Առավոտյան ամփոփում և շտապ ծանուցումներ</li><li>Email և Telegram</li><li>Շաբաթական հաշվետվություն</li><li>Արխիվ կաբինետում</li></ul>
-        <a class="btn line" href="#join">Սկսել անվճար</a>
+        <a class="btn line" href="#join" data-plan="individual">Սկսել անվճար</a>
       </div>
       <div class="plan best rv">
         <span class="pill">Առաջարկում ենք</span>
@@ -353,14 +353,14 @@ a{color:inherit}
         <div class="price"><b data-m="29,900" data-y="299,000">29,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
         <p class="save" data-m="Մոտ 10,000 ֏ մեկ անվան համար" data-y="Խնայում եք 59,800 ֏">Մոտ 10,000 ֏ մեկ անվան համար</p>
         <ul><li>Ամեն ինչ Անհատականից</li><li>Ամփոփում յուրաքանչյուր անվան համար</li><li>Ընդհանուր թիմային ամփոփում</li></ul>
-        <a class="btn" href="#join">Սկսել անվճար</a>
+        <a class="btn" href="#join" data-plan="team">Սկսել անվճար</a>
       </div>
       <div class="plan rv">
         <h3>Կազմակերպություն</h3><p class="small">4–10 անուն, մինչև 10 ստացող</p>
         <div class="price"><b data-m="59,900" data-y="599,000">59,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
         <p class="save" data-m="10-ից ավելի անվան համար՝ կապվեք" data-y="Խնայում եք 119,800 ֏">10-ից ավելի անվան համար՝ կապվեք</p>
         <ul><li>Ամեն ինչ Թիմից</li><li>Ամսական PDF հաշվետվություն</li><li>Հաշիվ-ապրանքագիր և պայմանագիր</li></ul>
-        <a class="btn line" href="#join">Կապվել</a>
+        <a class="btn line" href="#join" data-plan="org">Սկսել անվճար</a>
       </div>
     </div>
     <div class="gov rv">
@@ -368,7 +368,7 @@ a{color:inherit}
         <h3>Պետական մարմինների համար</h3>
         <p>Աշխատում ենք գնումների ընթացակարգով՝ պայմանագիր և հաշիվ-ապրանքագիր։ Կտրամադրենք պատրաստի տեխնիկական բնութագիր և գնային առաջարկ։</p>
       </div>
-      <a class="btn line" href="#join">Ստանալ առաջարկ</a>
+      <a class="btn line" href="#join" data-plan="org">Ստանալ առաջարկ</a>
     </div>
     <p class="small" style="margin-top:16px">Վճարում՝ քարտով կամ հաշիվ-ապրանքագրով։</p>
   </div>
@@ -447,6 +447,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .add:hover,.del:hover{border-color:var(--mark);color:var(--mark)}
 @media(max-width:620px){.orgf{grid-template-columns:minmax(0,1fr)}}
 form .btn{grid-column:1/-1;margin-top:4px}
+.plansel{grid-column:1/-1}
+.plansel .opt small{font-size:13px;color:var(--nmute);font-weight:400}
+.plansel .opt:has(input:checked) small{color:inherit;opacity:.8}
+.ncount{font-weight:400;color:var(--nmute);font-size:14px}
 #msg{grid-column:1/-1;font-weight:600;min-height:1.6em;color:var(--mark)}
 @media(max-width:820px){.jgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
@@ -461,6 +465,11 @@ form .btn{grid-column:1/-1;margin-top:4px}
       <label>Օգտանուն<input id="fuser" name="fuser" autocomplete="username" required></label>
       <label>Հեռախոս<input id="fphone" name="fphone" type="tel" autocomplete="tel" placeholder="+374" required></label>
       <label class="full">Email<input id="femail" name="femail" type="email" autocomplete="email" required></label>
+      <fieldset class="full seg plansel"><legend>Փաթեթ</legend>
+        <label class="opt"><input type="radio" name="fplan" value="individual" checked> Անհատական<small>1 անուն</small></label>
+        <label class="opt"><input type="radio" name="fplan" value="team"> Թիմ<small>մինչև 3 անուն</small></label>
+        <label class="opt"><input type="radio" name="fplan" value="org"> Կազմակերպություն<small>մինչև 10 անուն</small></label>
+      </fieldset>
       <fieldset class="full seg"><legend>Ես գրանցվում եմ որպես</legend>
         <label class="opt"><input type="radio" name="ftype" value="person" checked> Անհատ</label>
         <label class="opt"><input type="radio" name="ftype" value="org"> Կազմակերպություն</label>
@@ -470,7 +479,7 @@ form .btn{grid-column:1/-1;margin-top:4px}
         <label>ՀՎՀՀ<input id="ftin" name="ftin" inputmode="numeric" maxlength="8"></label>
       </div>
       <div class="full names">
-        <p class="nl">Ում կամ ինչի մասին եք ուզում իմանալ</p>
+        <p class="nl">Ում կամ ինչի մասին եք ուզում իմանալ <span id="ncount" class="ncount"></span></p>
         <div id="nlist"></div>
         <button type="button" class="add" id="addName">+ Ավելացնել անուն</button>
       </div>
@@ -605,10 +614,26 @@ footer a:hover{color:var(--nink)}
   const msg = document.getElementById('msg');
   const nlist = document.getElementById('nlist');
   const orgf = document.getElementById('orgf');
-  const MAXN = 10;
+  const LIMIT = { individual: 1, team: 3, org: 10 };
+  const PLAN_NAME = { individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' };
+  const addBtn = document.getElementById('addName');
+  const ncount = document.getElementById('ncount');
+  const maxN = () => LIMIT[form.fplan.value] || 1;
+  const filled = () => [...nlist.children].filter(r => r.querySelector('.nname').value.trim()).length;
+  // the "add" button and the counter follow the chosen plan
+  const syncPlan = () => {
+    const max = maxN(), n = nlist.children.length;
+    // switching to a smaller plan drops empty extra rows; filled ones stay and block sending until removed
+    [...nlist.children].reverse().forEach(r => { if (nlist.children.length > max && !r.querySelector('.nname').value.trim()) r.remove(); });
+    addBtn.hidden = nlist.children.length >= max;
+    ncount.textContent = max === 1 ? '(1 անուն)' : `(${nlist.children.length} / ${max})`;
+    if (filled() > max) msg.textContent = `«${PLAN_NAME[form.fplan.value]}» փաթեթում առավելագույնը ${max} անուն։ Հեռացրեք ավելորդները կամ ընտրեք ավելի մեծ փաթեթ։`;
+    else if (msg.textContent.includes('փաթեթում առավելագույնը')) msg.textContent = '';
+    nlist.querySelectorAll('.del').forEach(b => b.hidden = nlist.children.length < 2);
+  };
   let nid = 0;
   const addRow = () => {
-    if (nlist.children.length >= MAXN) { msg.textContent = 'Առավելագույնը 10 անուն։ Ավելիի համար կապվեք մեզ հետ։'; return; }
+    if (nlist.children.length >= maxN()) { syncPlan(); return; }
     nid++;
     const row = document.createElement('div');
     row.className = 'nrow';
@@ -622,12 +647,20 @@ footer a:hover{color:var(--nink)}
       nn.placeholder = org ? 'Անվանում, օր.՝ Ամերիաբանկ' : 'Անուն, ազգանուն';
       nd.placeholder = org ? 'Ոլորտ, օր.՝ բանկ' : 'Պաշտոն, աշխատավայր';
     });
-    row.querySelector('.del').addEventListener('click', () => { if (nlist.children.length > 1) row.remove(); });
+    row.querySelector('.del').addEventListener('click', () => { if (nlist.children.length > 1) { row.remove(); syncPlan(); } });
     nlist.appendChild(row);
+    syncPlan();
   };
   addRow();
   document.getElementById('addName').addEventListener('click', addRow);
   form.querySelectorAll('input[name=ftype]').forEach(r => r.addEventListener('change', () => { orgf.hidden = form.ftype.value !== 'org'; }));
+  form.querySelectorAll('input[name=fplan]').forEach(r => r.addEventListener('change', syncPlan));
+  // "Սկսել" on a plan card preselects that plan in the form
+  document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
+    form.querySelector(`input[name=fplan][value="${a.dataset.plan}"]`).checked = true;
+    if (a.dataset.plan === 'org') { form.querySelector('input[name=ftype][value="org"]').checked = true; orgf.hidden = false; }
+    syncPlan();
+  }));
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const need = ['fuser', 'fphone', 'femail'];
@@ -638,15 +671,16 @@ footer a:hover{color:var(--nink)}
     if (form.ftype.value === 'org' && !/^\d{8}$/.test(document.getElementById('ftin').value.trim())) { msg.textContent = 'ՀՎՀՀ-ն պետք է լինի 8 թիվ։'; return; }
     const names = [...nlist.children].map(r => ({ type: r.querySelector('select').value, name: r.querySelector('.nname').value.trim(), details: r.querySelector('.ndet').value.trim() })).filter(n => n.name);
     if (!names.length) { msg.textContent = 'Նշեք առնվազն մեկ անուն, որին ուզում եք հետևել։'; nlist.querySelector('.nname').focus(); return; }
+    if (names.length > maxN()) { syncPlan(); return; }
     const isOrg = form.ftype.value === 'org';
     const code = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-    const data = { link_code: code, username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
+    const data = { link_code: code, username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, plan: form.fplan.value, period: bY.getAttribute('aria-pressed') === 'true' ? 'year' : 'month', org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Ուղարկվում է…';
     try {
       const r = await fetch(SB_URL + '/rest/v1/signups', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error();
-      form.reset(); nlist.innerHTML = ''; addRow(); orgf.hidden = true;
+      form.reset(); nlist.innerHTML = ''; addRow(); orgf.hidden = true; syncPlan();
       msg.textContent = 'Հայտն ընդունված է։ Վերջին քայլը՝ միացրեք Telegram-ը, որ ամփոփումները ստանաք այնտեղ. ';
       const a = document.createElement('a');
       a.href = 'https://t.me/MamulAI_bot?start=' + code; a.textContent = 'Բացել @MamulAI_bot'; a.style.color = 'inherit'; a.style.fontWeight = '800';
