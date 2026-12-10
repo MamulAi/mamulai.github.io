@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MamulAI ադմին</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm control desk for one admin
+   IDEA the paper's night desk: the day's numbers on top, the queue of requests under them
+   PICTURE the request queue itself, with approve buttons in reach
+   COLOUR night header, white working surface, highlighter yellow for actions, red/green/blue for tone
+   TYPE Noto Serif Armenian headings + Noto Sans Armenian text
+   LAYOUT header, stat row, tabs, table; on a phone each row becomes a card */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#101010);--card:light-dark(#fff,#181818);--ink:light-dark(#111,#f2f0e9);--mute:light-dark(#5f5f5f,#a5a29a);--line:light-dark(#e4e2db,#2b2b2b);--mark:#ffdf2e;--red:#e0372b;--green:#11804a;--blue:#2153e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Armenian",system-ui,sans-serif}
+header{background:#0c0c0c;color:#f3f1ea;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;font:800 21px/1 "Noto Serif Armenian",serif}
+.logo .lm{background:var(--mark);color:#111;padding:2px 7px 4px;transform:skewX(-8deg);display:inline-block}.logo .lm span{display:inline-block;transform:skewX(8deg)}
+.logo b{font:800 .86em "Noto Sans Armenian",sans-serif;margin-left:4px}
+.who{margin-left:auto;color:#a5a29a;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+h1{font:800 28px/1.1 "Noto Serif Armenian",serif;margin:0 0 16px}
+button,input,select,textarea{font:inherit}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.y{background:var(--mark);color:#111;border-color:#111}
+.btn.r{color:var(--red)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="logo"><span class="lm"><span>Մամուլ</span></span><b>AI</b></span><span style="color:#a5a29a">ադմին</span><span class="who" id="who"></span><button class="btn" id="out" hidden style="min-height:34px">Ելք</button></header>
+
+<style>
+.login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.login label{display:grid;gap:6px;font-weight:600;margin:16px 0}
+#lmsg{min-height:1.5em;margin-top:10px}
+</style>
+<section class="login" id="login" hidden>
+  <h1>Մուտք</h1>
+  <p class="small">Մուտքի հղումը կգա ադմինի email-ին։ Այլ հասցեներով մուտքն արգելված է։</p>
+  <label>Email<input id="em" type="email" autocomplete="email" value="santayour818@gmail.com"></label>
+  <button class="btn y" id="send">Ուղարկել մուտքի հղում</button>
+  <p id="lmsg" class="small" role="status"></p>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 30px/1.1 "Noto Serif Armenian",serif;font-variant-numeric:tabular-nums}
+.stat.hot{border-color:#111;background:var(--mark);color:#111}.stat.hot .small{color:#333}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs input{margin-left:auto;width:min(260px,100%)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{border-top:0;font-size:13px;color:var(--mute);font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.s-new{background:var(--mark);color:#111}.s-approved{background:rgba(17,128,74,.15);color:var(--green)}.s-rejected{background:rgba(224,55,43,.12);color:var(--red)}
+.t-pos{color:var(--green)}.t-neg{color:var(--red)}.t-neu{color:var(--blue)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:34px;padding:0 12px}
+.names div{margin-bottom:2px}
+td input[type=date]{min-height:34px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:760px){thead{display:none}table,tbody,tr,td{display:block}tr{border-top:1px solid var(--line);padding:8px 0}td{border:0;padding:4px 14px}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+<main id="app" hidden>
+  <h1>Ադմինի վահանակ</h1>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist">
+    <button class="btn" data-v="new" aria-pressed="true">Սպասող</button>
+    <button class="btn" data-v="approved" aria-pressed="false">Հաստատված</button>
+    <button class="btn" data-v="rejected" aria-pressed="false">Մերժված</button>
+    <button class="btn" data-v="mentions" aria-pressed="false">Հիշատակումներ</button>
+    <input id="q" type="search" placeholder="Որոնում՝ օգտանուն, անուն, email" aria-label="Որոնում">
+  </div>
+  <div class="tbl" id="list"></div>
+  <p class="small" style="margin-top:12px">Հաստատելուց մոտ մեկ րոպե հետո բաժանորդը կստանա վերջին 36 ժամվա ամփոփումը, իսկ քեզ Telegram-ով կգա արդյունքը։</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+  const sb = supabase.createClient('https://pjflnxpitqzwrtrnnsda.supabase.co', 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO');
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ST = { new: 'Սպասող', approved: 'Հաստատված', rejected: 'Մերժված' };
+  const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
+  let view = 'new', signups = [], mentions = [];
+
+  const fmt = d => d ? new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+
+  async function load() {
+    const [s, m, st] = await Promise.all([
+      sb.from('signups').select('*').order('id', { ascending: false }),
+      sb.from('mentions').select('id,signup_id,subject,sentiment,summary,relevant,created_at,articles(title,url,source)').order('id', { ascending: false }).limit(200),
+      sb.rpc('admin_stats')
+    ]);
+    if (s.error || !st.data) { $('list').innerHTML = '<div class="empty">Այս հաշիվը ադմին չէ կամ բազան հասանելի չէ։</div>'; return; }
+    signups = s.data; mentions = m.data || [];
+    const c = k => signups.filter(x => x.status === k).length;
+    $('stats').innerHTML = [
+      ['Սպասող հայտ', c('new'), c('new') > 0], ['Ակտիվ բաժանորդ', c('approved')], ['Հոդված 24 ժամում', st.data.articles_24h],
+      ['Աղբյուր 24 ժամում', st.data.sources_24h], ['Հիշատակում 24 ժամում', st.data.mentions_24h]
+    ].map(([l, v, hot]) => `<div class="stat${hot ? ' hot' : ''}"><b>${esc(v)}</b><span class="small">${esc(l)}</span></div>`).join('');
+    render();
+  }
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    if (view === 'mentions') {
+      const user = Object.fromEntries(signups.map(s => [s.id, s.username]));
+      const rows = mentions.filter(m => !q || [m.subject, user[m.signup_id], m.summary, m.articles?.title].join(' ').toLowerCase().includes(q));
+      $('list').innerHTML = rows.length ? `<table><thead><tr><th>Ժամ</th><th>Բաժանորդ</th><th>Անուն</th><th>Տոն</th><th>Նյութ</th></tr></thead><tbody>${rows.map(m => `
+        <tr><td data-l="Ժամ">${esc(fmt(m.created_at))}</td><td data-l="Բաժանորդ">${esc(user[m.signup_id])}</td><td data-l="Անուն">${esc(m.subject)}</td>
+        <td data-l="Տոն">${m.relevant === false ? '<span class="small">Ուրիշի մասին</span>' : `<span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>`}</td>
+        <td data-l="Նյութ"><a href="${esc(m.articles?.url)}" target="_blank" rel="noopener">${esc(m.articles?.title)}</a><div class="small">${esc(m.summary)}</div></td></tr>`).join('')}</tbody></table>`
+        : '<div class="empty">Հիշատակումներ դեռ չկան։ Դրանք կհայտնվեն հայտը հաստատելուց հետո։</div>';
+      return;
+    }
+    const rows = signups.filter(s => s.status === view && (!q || JSON.stringify([s.username, s.email, s.phone, s.org_name, s.names]).toLowerCase().includes(q)));
+    $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
+      <tr data-id="${s.id}"><td data-l="#">${s.id}<div class="small">${esc(fmt(s.created_at))}</div></td>
+      <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
+        ${s.subscriber_type === 'org' ? `<div class="small">${esc(s.org_name)} · ՀՎՀՀ ${esc(s.tin)}</div>` : ''}</td>
+      <td data-l="Ում է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
+      <td data-l="Telegram">${s.telegram_chat_id ? 'Միացված' : '<span class="small">Չի միացրել</span>'}</td>
+      <td data-l="Վճարված մինչև"><input type="date" class="paid" value="${esc(s.paid_until || '')}" aria-label="Վճարված մինչև"></td>
+      <td><div class="acts">${s.status !== 'approved' ? '<button class="btn y" data-a="approved">Հաստատել</button>' : ''}
+        ${s.status !== 'rejected' ? `<button class="btn r" data-a="rejected">${s.status === 'approved' ? 'Դադարեցնել' : 'Մերժել'}</button>` : ''}</div></td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty">${view === 'new' ? 'Սպասող հայտ չկա։' : 'Այստեղ դեռ ոչինչ չկա։'}</div>`;
+  }
+
+  $('list').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const id = +b.closest('tr').dataset.id, status = b.dataset.a;
+    b.disabled = true; b.textContent = '…';
+    const { error } = await sb.from('signups').update({ status }).eq('id', id);
+    if (error) { b.textContent = 'Սխալ'; return; }
+    await load();
+  });
+  $('list').addEventListener('change', async e => {
+    if (!e.target.classList.contains('paid')) return;
+    const id = +e.target.closest('tr').dataset.id;
+    const { error } = await sb.from('signups').update({ paid_until: e.target.value || null }).eq('id', id);
+    e.target.style.borderColor = error ? 'var(--red)' : 'var(--green)';
+  });
+  document.querySelectorAll('.tabs [data-v]').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.v;
+    document.querySelectorAll('.tabs [data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  }));
+  $('q').addEventListener('input', render);
+
+  $('send').addEventListener('click', async () => {
+    const email = $('em').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { $('lmsg').textContent = 'Գրեք ճիշտ email։'; return; }
+    $('send').disabled = true;
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    $('send').disabled = false;
+    $('lmsg').textContent = error ? 'Չհաջողվեց ուղարկել։ Միայն ադմինի email-ը կարող է մուտք գործել, իսկ հաճախակի փորձերը սահմանափակված են (սպասեք մի քանի րոպե)։' : 'Հղումն ուղարկված է։ Բացեք նամակը այս բրաուզերում։';
+  });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+  sb.auth.onAuthStateChange((_ev, session) => {
+    const on = !!session;
+    $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on;
+    $('who').textContent = on ? session.user.email : '';
+    if (on) load();
+  });
+  setInterval(() => { if (!$('app').hidden) load(); }, 60000);
+}
+</script>
+</body>
+</html>
