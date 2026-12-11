@@ -68,6 +68,9 @@ th{border-top:0;font-size:13px;color:var(--mute);font-weight:600}
 .acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:34px;padding:0 12px}
 .names div{margin-bottom:2px}
 td input[type=date]{min-height:34px}
+.ef{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:6px 0}
+.ef label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+tr.edit td{background:light-dark(#fbfaf5,#141414)}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 @media(max-width:760px){thead{display:none}table,tbody,tr,td{display:block}tr{border-top:1px solid var(--line);padding:8px 0}td{border:0;padding:4px 14px}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
 </style>
@@ -157,11 +160,32 @@ td input[type=date]{min-height:34px}
       <td data-l="Telegram">${s.telegram_chat_id ? 'Միացված' : '<span class="small">Չի միացրել</span>'}</td>
       <td data-l="Վճարված մինչև"><input type="date" class="paid" value="${esc(s.paid_until || '')}" aria-label="Վճարված մինչև"></td>
       <td><div class="acts">${s.status !== 'approved' ? '<button class="btn y" data-a="approved">Հաստատել</button>' : ''}
-        ${s.status !== 'rejected' ? `<button class="btn r" data-a="rejected">${s.status === 'approved' ? 'Դադարեցնել' : 'Մերժել'}</button>` : ''}</div></td></tr>`).join('')}</tbody></table>`
+        ${s.status !== 'rejected' ? `<button class="btn r" data-a="rejected">${s.status === 'approved' ? 'Դադարեցնել' : 'Մերժել'}</button>` : ''}
+        <button class="btn" data-edit="1">Խմբագրել</button></div></td></tr>
+      <tr class="edit" data-for="${s.id}" hidden><td colspan="6"><form class="ef" data-id="${s.id}">
+        <label>Email<input name="email" type="email" required value="${esc(s.email)}"></label>
+        <label>Հեռախոս<input name="phone" value="${esc(s.phone)}"></label>
+        <label>Փաթեթ<select name="plan">${[['individual','Անհատական'],['team','Թիմ'],['org','Կազմակերպություն']].map(([v, l]) => `<option value="${v}" ${s.plan === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Պարբերականություն<select name="period"><option value="month" ${s.period !== 'year' ? 'selected' : ''}>ամսական</option><option value="year" ${s.period === 'year' ? 'selected' : ''}>տարեկան</option></select></label>
+        <button class="btn y">Պահել</button><span class="small emsg" role="status"></span>
+      </form></td></tr>`).join('')}</tbody></table>`
       : `<div class="empty">${view === 'new' ? 'Սպասող հայտ չկա։' : 'Այստեղ դեռ ոչինչ չկա։'}</div>`;
   }
 
+  $('list').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, id = +f.dataset.id, old = signups.find(x => x.id === id);
+    const v = { email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim(), plan: f.plan.value, period: f.period.value };
+    const lim = { individual: 1, team: 3, org: 10 }[v.plan];
+    if ((old.names || []).length > lim) { f.querySelector('.emsg').textContent = `Այս փաթեթում առավելագույնը ${lim} անուն է, իսկ բաժանորդն ունի ${old.names.length}։ Նախ հեռացրեք ավելորդները։`; return; }
+    if (v.email !== (old.email || '').toLowerCase()) v.auth_ready = false;  // the engine makes a sign-in account for the new email
+    const { error } = await sb.from('signups').update(v).eq('id', id);
+    if (error) { f.querySelector('.emsg').textContent = 'Չհաջողվեց պահել։'; return; }
+    await load();
+  });
   $('list').addEventListener('click', async e => {
+    const ed = e.target.closest('button[data-edit]');
+    if (ed) { const id = ed.closest('tr').dataset.id; const r = document.querySelector(`tr.edit[data-for="${id}"]`); r.hidden = !r.hidden; return; }
     const b = e.target.closest('button[data-a]'); if (!b) return;
     const id = +b.closest('tr').dataset.id, status = b.dataset.a;
     b.disabled = true; b.textContent = '…';
@@ -198,7 +222,7 @@ td input[type=date]{min-height:34px}
     $('who').textContent = on ? session.user.email : '';
     if (on) load();
   });
-  setInterval(() => { if (!$('app').hidden) load(); }, 60000);
+  setInterval(() => { if (!$('app').hidden && !document.querySelector('tr.edit:not([hidden])')) load(); }, 60000);
 }
 </script>
 </body>
