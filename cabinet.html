@@ -224,10 +224,12 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     </form>`;
 
   function renderSettings() {
-    const on = (s.notify || {}).instant !== false;
+    const on = (s.notify || {}).instant !== false, mail = (s.notify || {}).email !== false;
     $('settings').innerHTML = `<h2>Կարգավորումներ</h2>
       <label class="switch"><input type="checkbox" id="alerts" ${on ? 'checked' : ''}>
         <span><b>Նոր հիշատակումների ծանուցումներ Telegram-ով</b><br><span class="small">Նոր նյութը գալիս է հայտնաբերվելուն պես, օրական մի քանի անգամ։ Քննադատական նյութերը, որտեղ դուք հիմնական թեման եք, նշվում են որպես շտապ։ 23:00–08:00 չեն գալիս։ Անջատելու դեպքում կստանաք միայն առավոտյան 08:00-ի ամփոփումը։</span></span></label>
+      <label class="switch"><input type="checkbox" id="mail" ${mail ? 'checked' : ''}>
+        <span><b>Առավոտյան ամփոփում email-ով</b><br><span class="small">Ամեն առավոտ 08:00-ին նույն ամփոփումը, ինչ Telegram-ում, գալիս է նաև ձեր email-ին։</span></span></label>
       <p id="smsg" class="small msg" role="status"></p>
       <h2 style="margin-top:18px">Կոնտակտներ</h2>
       <p class="small">Email-ը, հեռախոսը կամ փաթեթը փոխելու համար գրեք @MamulAI_bot-ին <code>/contact</code> հրամանով, և մենք կթարմացնենք նույն օրը։</p>
@@ -275,6 +277,13 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       const { error } = await sb.rpc('my_set_alerts', { sid: s.id, on_ });
       $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Ծանուցումները միացված են։' : 'Ծանուցումները անջատված են, կստանաք միայն առավոտյան ամփոփումը։';
       if (!error) s.notify = { ...(s.notify || {}), instant: on_ };
+      return;
+    }
+    if (e.target.id === 'mail') {
+      const on_ = e.target.checked;
+      const { error } = await sb.rpc('my_set_email', { sid: s.id, on_ });
+      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Email ամփոփումը միացված է։' : 'Email ամփոփումը անջատված է։';
+      if (!error) s.notify = { ...(s.notify || {}), email: on_ };
       return;
     }
     if (e.target.id === 'pick') return choose(+e.target.value);
