@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MamulAI · Իմ կաբինետը</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a quiet reading room for one subscriber: what the press wrote about them, and their settings
+   PICTURE the feed of stories, critical ones marked red, each with its sources
+   COLOUR night header, paper surface, highlighter yellow for actions, red/green/blue for tone
+   TYPE Noto Serif Armenian headings + Noto Sans Armenian text */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#101010);--card:light-dark(#fff,#181818);--ink:light-dark(#111,#f2f0e9);--mute:light-dark(#5f5f5f,#a5a29a);--line:light-dark(#e4e2db,#2b2b2b);--mark:#ffdf2e;--red:#e0372b;--green:#11804a;--blue:#2153e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans Armenian",system-ui,sans-serif}
+a{color:inherit}
+header{background:#0c0c0c;color:#f3f1ea;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;font:800 21px/1 "Noto Serif Armenian",serif;text-decoration:none}
+.logo .lm{background:var(--mark);color:#111;padding:2px 7px 4px;transform:skewX(-8deg);display:inline-block}.logo .lm span{display:inline-block;transform:skewX(8deg)}
+.logo b{font:800 .86em "Noto Sans Armenian",sans-serif;margin-left:4px}
+.who{margin-left:auto;color:#a5a29a;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+h1{font:800 28px/1.15 "Noto Serif Armenian",serif;margin:0 0 6px}
+h2{font:800 20px/1.2 "Noto Serif Armenian",serif;margin:0 0 12px}
+button,input,select{font:inherit}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.y{background:var(--mark);color:#111;border-color:#111}
+.btn.r{color:var(--red)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
+.small{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.login{max-width:440px;margin:60px auto}
+.login label{display:grid;gap:6px;font-weight:600;margin:16px 0}
+.msg{min-height:1.5em;margin-top:10px}
+.top{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip.ok{color:var(--green)}.chip.warn{background:var(--mark);color:#111;border-color:#111}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 28px/1.1 "Noto Serif Armenian",serif;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.story.neg{border-left-color:var(--red)}.story.pos{border-left-color:var(--green)}
+.story h3{font-size:16px;margin:4px 0 6px;line-height:1.35}
+.story h3 a{text-decoration:none}.story h3 a:hover{text-decoration:underline}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.t-pos{color:var(--green);font-weight:700}.t-neg{color:var(--red);font-weight:700}.t-neu{color:var(--blue);font-weight:700}
+.story details{margin-top:6px;font-size:13px}
+.story .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.name{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.name:first-child{border-top:0}
+.form{display:grid;grid-template-columns:150px 1fr 1fr auto;gap:8px;margin-top:10px}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.switch{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.switch input{width:22px;height:22px;min-height:0;margin-top:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a><span style="color:#a5a29a">կաբինետ</span><span class="who" id="who"></span><button class="btn sm" id="out" hidden>Ելք</button></header>
+
+<section class="card login" id="login" hidden>
+  <h1>Մուտք կաբինետ</h1>
+  <p class="small">Գրեք այն email-ը, որով գրանցվել եք։ Կուղարկենք մուտքի հղում, գաղտնաբառ պետք չէ։ Մուտքը հասանելի է հայտը հաստատելուց հետո։</p>
+  <label>Email<input id="em" type="email" autocomplete="email"></label>
+  <button class="btn y" id="send">Ուղարկել մուտքի հղում</button>
+  <p id="lmsg" class="small msg" role="status"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <div>
+      <h1 id="hello">Իմ կաբինետը</h1>
+      <div class="facts" id="facts"></div>
+    </div>
+    <select id="pick" aria-label="Հաշիվ" hidden></select>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist">
+    <button class="btn" data-v="feed" aria-pressed="true">Հիշատակումներ</button>
+    <button class="btn" data-v="names" aria-pressed="false">Անուններ</button>
+    <button class="btn" data-v="settings" aria-pressed="false">Կարգավորումներ</button>
+  </div>
+  <section id="feed">
+    <div class="filters">
+      <select id="fName" aria-label="Անուն"></select>
+      <select id="fTone" aria-label="Տոն"><option value="">Բոլոր տոները</option><option value="neg">Քննադատական</option><option value="neu">Չեզոք</option><option value="pos">Դրական</option></select>
+      <select id="fDays" aria-label="Ժամանակահատված"><option value="1">Վերջին 24 ժամ</option><option value="7" selected>Վերջին 7 օր</option><option value="30">Վերջին 30 օր</option></select>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="names" class="card" hidden></section>
+  <section id="settings" class="card" hidden></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+  const sb = supabase.createClient('https://pjflnxpitqzwrtrnnsda.supabase.co', 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO');
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
+  const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
+  const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 3], org: ['Կազմակերպություն', 10] };
+  const ERR = { plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
+  const errText = e => ERR[Object.keys(ERR).find(k => (e?.message || '').includes(k))] || 'Չհաջողվեց։ Փորձեք կրկին։';
+  const day = d => new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const host = u => (u || '').startsWith('t.me/') ? u : (u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  let subs = [], s = null, mentions = [], changes = [], view = 'feed';
+
+  // same grouping as the morning digest: titles that share most words are one story
+  const STOP = new Set(['հետ', 'համար', 'մասին', 'որը', 'նաև', 'այդ', 'այս', 'իսկ', 'բայց', 'որոնք', 'ինչպես', 'что', 'это', 'для', 'with', 'from', 'that']);
+  const toks = t => new Set(((t || '').toLowerCase().match(/[\p{L}\p{N}_]{4,}/gu) || []).filter(w => !STOP.has(w)));
+  const same = (a, b) => { if (a.size < 3 || b.size < 3) return false; let i = 0; a.forEach(w => b.has(w) && i++); return i / (a.size + b.size - i) >= 0.5 || i >= 0.7 * Math.min(a.size, b.size); };
+  function stories(ms) {
+    const groups = [];
+    [...ms].sort((x, y) => x.id - y.id).forEach(m => {
+      const t = toks(m.articles?.title);
+      const g = groups.find(g => g.subject === m.subject && same(t, g.t));
+      g ? g.items.push(m) : groups.push({ subject: m.subject, t, items: [m] });
+    });
+    return groups.map(g => g.items).sort((a, b) => b[0].id - a[0].id);
+  }
+
+  async function load() {
+    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at').order('id');
+    subs = r.data || [];
+    if (!subs.length) {
+      $('app').hidden = true; $('login').hidden = false;
+      $('lmsg').textContent = 'Այս email-ով հաստատված հաշիվ չկա։ Եթե հայտը նոր եք ուղարկել, սպասեք հաստատման։';
+      return;
+    }
+    $('pick').hidden = subs.length < 2;
+    $('pick').innerHTML = subs.map(x => `<option value="${x.id}">${esc(x.username)} · #${x.id}</option>`).join('');
+    await choose(+(s?.id || subs[subs.length - 1].id));
+  }
+
+  async function choose(id) {
+    s = subs.find(x => x.id === id); $('pick').value = id;
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const [m, c] = await Promise.all([
+      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,created_at,articles(title,url,source)')
+        .eq('signup_id', id).gte('created_at', since).or('relevant.is.true,relevant.is.null').order('id', { ascending: false }).limit(2000),
+      sb.from('name_changes').select('id,action,idx,name,status,created_at').eq('signup_id', id).order('id', { ascending: false }).limit(20)
+    ]);
+    mentions = m.data || []; changes = c.data || [];
+    header(); render();
+  }
+
+  function header() {
+    const [plan, lim] = PLAN[s.plan] || ['—', 10];
+    $('hello').textContent = 'Բարև, ' + s.username;
+    const paid = s.paid_until ? new Date(s.paid_until) : null;
+    const left = paid ? Math.ceil((paid - Date.now()) / 864e5) : null;
+    $('facts').innerHTML = [
+      `<span class="chip">${esc(plan)} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}</span>`,
+      `<span class="chip">${s.names.length} / ${lim} անուն</span>`,
+      paid ? `<span class="chip ${left < 4 ? 'warn' : 'ok'}">Վճարված է մինչև ${esc(paid.toLocaleDateString('hy-AM'))}</span>` : '<span class="chip">Փորձաշրջան</span>',
+      s.telegram_chat_id ? '<span class="chip ok">Telegram-ը միացված է</span>'
+        : `<a class="chip warn" href="https://t.me/MamulAI_bot?start=${encodeURIComponent(s.link_code || '')}" target="_blank" rel="noopener">Միացնել Telegram-ը</a>`
+    ].join('');
+    const week = mentions.filter(m => Date.now() - new Date(m.created_at) < 7 * 864e5);
+    const st = stories(week);
+    $('stats').innerHTML = [
+      ['Նյութ 7 օրում', st.length], ['Քննադատական', st.filter(g => g.some(m => m.sentiment === 'neg')).length],
+      ['Դրական', st.filter(g => g[0].sentiment === 'pos').length], ['Հիմնական թեմա', st.filter(g => g.some(m => m.role === 'main')).length]
+    ].map(([l, v]) => `<div class="stat"><b>${esc(v)}</b><span class="small">${esc(l)}</span></div>`).join('');
+    $('fName').innerHTML = '<option value="">Բոլոր անունները</option>' + s.names.map(n => `<option>${esc(n.name)}</option>`).join('');
+  }
+
+  function render() {
+    ['feed', 'names', 'settings'].forEach(v => $(v).hidden = v !== view);
+    if (view === 'feed') return renderFeed();
+    if (view === 'names') return renderNames();
+    renderSettings();
+  }
+
+  function renderFeed() {
+    const days = +$('fDays').value, nm = $('fName').value, tone = $('fTone').value;
+    const ms = mentions.filter(m => Date.now() - new Date(m.created_at) < days * 864e5 && (!nm || m.subject === nm));
+    const groups = stories(ms).filter(g => !tone || g[0].sentiment === tone);
+    $('list').innerHTML = groups.length ? groups.map(g => {
+      const m = g.find(x => x.role === 'main') || g[0], a = m.articles || {};
+      const others = g.filter(x => x !== m);
+      return `<article class="story ${esc(m.sentiment)}">
+        <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span><span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
+        <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
+        ${m.summary ? `<p style="margin:0">${esc(m.summary)}</p>` : ''}
+        <div class="row"><span class="small">${esc(host(a.source))}${others.length ? ` և ևս ${others.length} աղբյուր` : ''}</span>
+          <button class="btn sm" data-notme="${g.map(x => x.id).join(',')}">Իմ մասին չէ</button></div>
+        ${others.length ? `<details><summary>Մյուս աղբյուրները</summary>${others.map(x => `<div><a href="${esc(x.articles?.url)}" target="_blank" rel="noopener">${esc(host(x.articles?.source))}</a> · ${esc(day(x.created_at))}</div>`).join('')}</details>` : ''}
+      </article>`;
+    }).join('') : '<div class="card empty">Այս ժամանակահատվածում հիշատակում չկա։</div>';
+  }
+
+  function renderNames() {
+    const [plan, lim] = PLAN[s.plan] || ['—', 10];
+    const pend = changes.filter(c => c.status === 'pending');
+    const canAdd = s.names.length + pend.filter(c => c.action === 'add').length < lim;
+    $('names').innerHTML = `<h2>Ձեր անունները</h2>
+      <p class="small">«${esc(plan)}» փաթեթ՝ մինչև ${lim} անուն։ Նոր և ուղղված անունները ակտիվանում են MamulAI-ի ստուգումից հետո, սովորաբար նույն օրը։ Հեռացումը կատարվում է անմիջապես։</p>
+      <div>${s.names.map((n, i) => `<div class="name" data-i="${i + 1}">
+        <div><b>${esc(n.name)}</b> <span class="small">${n.type === 'org' ? 'կազմակերպություն' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>
+        <div style="display:flex;gap:6px"><button class="btn sm" data-fix="${i + 1}">Ուղղել</button>${s.names.length > 1 ? `<button class="btn sm r" data-del="${i + 1}">Հեռացնել</button>` : ''}</div>
+      </div>`).join('')}</div>
+      ${pend.length ? `<h2 style="margin-top:18px">Ստուգման մեջ</h2>${pend.map(c => `<div class="small">• ${c.action === 'add' ? 'Նոր' : c.idx + '-ի ուղղում'}՝ ${esc(c.name.name)}</div>`).join('')}` : ''}
+      <div id="formBox">${canAdd ? formHtml('add') : `<p class="small" style="margin-top:14px">Սահմանը լրացել է։ Ավելի շատ անունների համար ընտրեք ավելի մեծ փաթեթ (գրեք բոտին /contact)։</p>`}</div>
+      <p id="nmsg" class="small msg" role="status"></p>`;
+  }
+  const formHtml = (act, i) => `<h2 style="margin-top:18px">${act === 'add' ? 'Ավելացնել անուն' : i + '-ին անվան ուղղում'}</h2>
+    <form class="form" data-act="${act}" data-i="${i || ''}">
+      <select name="t" aria-label="Տեսակ"><option value="person">Անձ</option><option value="org">Կազմակերպություն</option></select>
+      <input name="n" required minlength="3" maxlength="120" placeholder="Անուն, ազգանուն կամ անվանում" aria-label="Անուն" value="${act === 'fix' ? esc(s.names[i - 1].name) : ''}">
+      <input name="d" maxlength="160" placeholder="Պաշտոն կամ ոլորտ" aria-label="Պաշտոն կամ ոլորտ" value="${act === 'fix' ? esc(s.names[i - 1].details || '') : ''}">
+      <button class="btn y">${act === 'add' ? 'Ուղարկել' : 'Ուղարկել ուղղումը'}</button>
+    </form>`;
+
+  function renderSettings() {
+    const on = (s.notify || {}).instant !== false;
+    $('settings').innerHTML = `<h2>Կարգավորումներ</h2>
+      <label class="switch"><input type="checkbox" id="alerts" ${on ? 'checked' : ''}>
+        <span><b>Շտապ ծանուցումներ Telegram-ով</b><br><span class="small">Անմիջապես, երբ դուք քննադատական նյութի հիմնական թեման եք կամ նյութը տարածվում է 5+ աղբյուրում։ 23:00–08:00 չեն գալիս։</span></span></label>
+      <p id="smsg" class="small msg" role="status"></p>
+      <h2 style="margin-top:18px">Կոնտակտներ</h2>
+      <p class="small">Email-ը, հեռախոսը կամ փաթեթը փոխելու համար գրեք @MamulAI_bot-ին <code>/contact</code> հրամանով, և մենք կթարմացնենք նույն օրը։</p>
+      <h2 style="margin-top:18px">Վճարում</h2>
+      <p class="small">Քարտով առցանց վճարումը շուտով կհասանելի լինի այստեղ։ Մինչ այդ վճարման մասին կտեղեկացնենք Telegram-ով։</p>`;
+  }
+
+  $('app').addEventListener('click', async e => {
+    const t = e.target;
+    if (t.dataset.v) {
+      view = t.dataset.v;
+      document.querySelectorAll('.tabs [data-v]').forEach(x => x.setAttribute('aria-pressed', x === t));
+      return render();
+    }
+    if (t.dataset.notme) {
+      t.disabled = true; t.textContent = '…';
+      const ids = t.dataset.notme.split(',').map(Number);
+      const res = await Promise.all(ids.map(mid => sb.rpc('my_not_me', { mid })));
+      if (res.some(r => r.error)) { t.textContent = 'Սխալ'; return; }
+      mentions = mentions.filter(m => !ids.includes(m.id));
+      header(); renderFeed();
+      return;
+    }
+    if (t.dataset.fix) { $('formBox').innerHTML = formHtml('fix', +t.dataset.fix); $('formBox').querySelector('input[name=n]').focus(); return; }
+    if (t.dataset.del) {
+      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = 'Հաստատե՞լ'; return; }
+      t.disabled = true;
+      const { error } = await sb.rpc('my_remove_name', { sid: s.id, pos: +t.dataset.del });
+      if (error) { $('nmsg').textContent = errText(error); t.disabled = false; return; }
+      s.names.splice(+t.dataset.del - 1, 1); header(); renderNames(); $('nmsg').textContent = 'Անունը հեռացված է։';
+    }
+  });
+  $('app').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, b = f.querySelector('button');
+    b.disabled = true;
+    const { error } = await sb.rpc('my_request_name', { sid: s.id, act: f.dataset.act, pos: f.dataset.i ? +f.dataset.i : null, nm: f.n.value, typ: f.t.value, det: f.d.value });
+    if (error) { $('nmsg').textContent = errText(error); b.disabled = false; return; }
+    await choose(s.id); view = 'names'; renderNames();
+    $('nmsg').textContent = 'Ուղարկված է ստուգման։ Հաստատելուց հետո կտեղեկացնենք Telegram-ով։';
+  });
+  $('app').addEventListener('change', async e => {
+    if (e.target.id === 'alerts') {
+      const on_ = e.target.checked;
+      const { error } = await sb.rpc('my_set_alerts', { sid: s.id, on_ });
+      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Շտապ ծանուցումները միացված են։' : 'Շտապ ծանուցումները անջատված են։';
+      if (!error) s.notify = { ...(s.notify || {}), instant: on_ };
+      return;
+    }
+    if (e.target.id === 'pick') return choose(+e.target.value);
+    if (['fName', 'fTone', 'fDays'].includes(e.target.id)) renderFeed();
+  });
+
+  $('send').addEventListener('click', async () => {
+    const email = $('em').value.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { $('lmsg').textContent = 'Գրեք ճիշտ email։'; return; }
+    $('send').disabled = true;
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    $('send').disabled = false;
+    $('lmsg').textContent = error
+      ? (/rate|seconds/i.test(error.message) ? 'Չափազանց հաճախ եք փորձում։ Սպասեք մի քանի րոպե։' : 'Այս email-ով հաստատված հաշիվ չկա։ Ստուգեք հասցեն կամ սպասեք հայտի հաստատմանը։')
+      : 'Հղումն ուղարկված է։ Բացեք նամակը և սեղմեք հղումը (ստուգեք նաև «Սպամ» թղթապանակը)։';
+  });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  sb.auth.onAuthStateChange((_ev, session) => {
+    const on = !!session;
+    $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on;
+    $('who').textContent = on ? session.user.email : '';
+    if (on && !subs.length) load();
+  });
+}
+</script>
+</body>
+</html>
