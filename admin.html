@@ -79,6 +79,7 @@ td input[type=date]{min-height:34px}
     <button class="btn" data-v="approved" aria-pressed="false">Հաստատված</button>
     <button class="btn" data-v="rejected" aria-pressed="false">Մերժված</button>
     <button class="btn" data-v="mentions" aria-pressed="false">Հիշատակումներ</button>
+    <button class="btn" data-v="sources" aria-pressed="false">Աղբյուրներ</button>
     <input id="q" type="search" placeholder="Որոնում՝ օգտանուն, անուն, email" aria-label="Որոնում">
   </div>
   <div class="tbl" id="list"></div>
@@ -93,14 +94,26 @@ td input[type=date]{min-height:34px}
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ST = { new: 'Սպասող', approved: 'Հաստատված', rejected: 'Մերժված' };
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
-  let view = 'new', signups = [], mentions = [];
+  let view = 'new', signups = [], mentions = [], sources = null;
+  const ROLE = { main: 'հիմնական', secondary: 'երկրորդական', list: 'ցուցակում' };
+  // health of every source in sources.json: articles in 24h and the last time anything arrived
+  async function loadSources() {
+    const [list, h] = await Promise.all([
+      fetch('https://raw.githubusercontent.com/MamulAi/engine/main/scripts/sources.json').then(r => r.json()).catch(() => ({ sites: [], telegram: [] })),
+      sb.rpc('admin_sources')
+    ]);
+    const by = Object.fromEntries((h.data || []).map(r => [r.source, r]));
+    sources = [...list.sites, ...(list.telegram || []).map(c => 't.me/' + c)].map(src => ({ src, n: by[src]?.n24 || 0, last: by[src]?.last_fetched || null }))
+      .sort((a, b) => a.n - b.n || (a.last || '').localeCompare(b.last || ''));
+    render();
+  }
 
   const fmt = d => d ? new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
 
   async function load() {
     const [s, m, st] = await Promise.all([
       sb.from('signups').select('*').order('id', { ascending: false }),
-      sb.from('mentions').select('id,signup_id,subject,sentiment,summary,relevant,created_at,articles(title,url,source)').order('id', { ascending: false }).limit(200),
+      sb.from('mentions').select('id,signup_id,subject,sentiment,summary,relevant,role,confidence,created_at,articles(title,url,source)').order('id', { ascending: false }).limit(200),
       sb.rpc('admin_stats')
     ]);
     if (s.error || !st.data) { $('list').innerHTML = '<div class="empty">Այս հաշիվը ադմին չէ կամ բազան հասանելի չէ։</div>'; return; }
@@ -115,12 +128,22 @@ td input[type=date]{min-height:34px}
 
   function render() {
     const q = $('q').value.trim().toLowerCase();
+    if (view === 'sources') {
+      if (!sources) { $('list').innerHTML = '<div class="empty">Բեռնվում է…</div>'; loadSources(); return; }
+      const rows = sources.filter(r => !q || r.src.toLowerCase().includes(q));
+      const dead = sources.filter(r => !r.n).length;
+      $('list').innerHTML = `<p class="small" style="padding:0 14px">${sources.length} աղբյուր, որից ${dead}-ը վերջին 24 ժամում նյութ չի տվել։</p>
+        <table><thead><tr><th>Աղբյուր</th><th>Նյութ 24 ժամում</th><th>Վերջին նյութը</th></tr></thead><tbody>${rows.map(r => `
+        <tr><td data-l="Աղբյուր"><a href="${esc(r.src.startsWith('t.me/') ? 'https://' + r.src : r.src)}" target="_blank" rel="noopener">${esc(r.src.replace(/^https?:\/\/(www\.)?/, ''))}</a></td>
+        <td data-l="Նյութ 24 ժամում">${r.n ? esc(r.n) : '<span class="badge s-rejected">0</span>'}</td><td data-l="Վերջին նյութը">${esc(fmt(r.last)) || '<span class="small">երբեք</span>'}</td></tr>`).join('')}</tbody></table>`;
+      return;
+    }
     if (view === 'mentions') {
       const user = Object.fromEntries(signups.map(s => [s.id, s.username]));
       const rows = mentions.filter(m => !q || [m.subject, user[m.signup_id], m.summary, m.articles?.title].join(' ').toLowerCase().includes(q));
       $('list').innerHTML = rows.length ? `<table><thead><tr><th>Ժամ</th><th>Բաժանորդ</th><th>Անուն</th><th>Տոն</th><th>Նյութ</th></tr></thead><tbody>${rows.map(m => `
         <tr><td data-l="Ժամ">${esc(fmt(m.created_at))}</td><td data-l="Բաժանորդ">${esc(user[m.signup_id])}</td><td data-l="Անուն">${esc(m.subject)}</td>
-        <td data-l="Տոն">${m.relevant === false ? '<span class="small">Ուրիշի մասին</span>' : `<span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>`}</td>
+        <td data-l="Տոն">${m.relevant === false ? '<span class="small">Ուրիշի մասին</span>' : `<span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>`}${m.role ? `<div class="small">${esc(ROLE[m.role] || '')}${m.confidence != null ? ' · ' + esc(m.confidence) + '%' : ''}</div>` : ''}</td>
         <td data-l="Նյութ"><a href="${esc(m.articles?.url)}" target="_blank" rel="noopener">${esc(m.articles?.title)}</a><div class="small">${esc(m.summary)}</div></td></tr>`).join('')}</tbody></table>`
         : '<div class="empty">Հիշատակումներ դեռ չկան։ Դրանք կհայտնվեն հայտը հաստատելուց հետո։</div>';
       return;
