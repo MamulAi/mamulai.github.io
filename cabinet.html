@@ -130,12 +130,15 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     return groups.map(g => g.items).sort((a, b) => b[0].id - a[0].id);
   }
 
+  let me = '';
   async function load() {
-    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at,recipients').order('id');
+    // only the signed-in person's own accounts (the admin's session would otherwise see every subscriber)
+    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at,recipients').ilike('email', me.replace(/([%_\\])/g, '\\$1')).order('id');
     subs = r.data || [];
     if (!subs.length) {
       $('app').hidden = true; $('login').hidden = false;
-      $('lmsg').textContent = 'Այս email-ով հաստատված հաշիվ չկա։ Եթե հայտը նոր եք ուղարկել, սպասեք հաստատման։';
+      $('out').hidden = false;
+      $('lmsg').innerHTML = `Դուք մուտք եք գործել <b>${esc(me)}</b> հասցեով, բայց այս email-ով հաստատված բաժանորդագրություն չկա։ Սեղմեք վերևի «Ելք» կոճակը և մուտք գործեք այն email-ով, որով գրանցվել եք։`;
       return;
     }
     $('pick').hidden = subs.length < 2;
@@ -340,6 +343,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     const on = !!session;
     $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on;
     $('who').textContent = on ? session.user.email : '';
+    me = on ? (session.user.email || '').toLowerCase() : '';
     if (on && !subs.length) load();
   });
 }
