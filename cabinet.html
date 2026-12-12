@@ -110,7 +110,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
   const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 4], org: ['Կազմակերպություն', 10] };
-  const ERR = { plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
+  const ERR = { recipient_limit: 'Ձեր փաթեթի ստացողների սահմանը լրացել է։', bad_email: 'Email-ը սխալ է գրված։', plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
   const errText = e => ERR[Object.keys(ERR).find(k => (e?.message || '').includes(k))] || 'Չհաջողվեց։ Փորձեք կրկին։';
   const day = d => new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const host = u => (u = u || '').startsWith('t.me/') ? u : u.startsWith('youtube:') ? 'YouTube' : u.startsWith('news:') ? u.slice(5) : u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
@@ -131,7 +131,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   }
 
   async function load() {
-    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at').order('id');
+    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at,recipients').order('id');
     subs = r.data || [];
     if (!subs.length) {
       $('app').hidden = true; $('login').hidden = false;
@@ -223,6 +223,22 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       <button class="btn y">${act === 'add' ? 'Ուղարկել' : 'Ուղարկել ուղղումը'}</button>
     </form>`;
 
+  const RLIM = { individual: 1, team: 4, org: 10 };
+  const inviteLink = c => 'https://t.me/MamulAI_bot?start=r_' + c;
+  function recipientsHtml() {
+    const lim = RLIM[s.plan] || 1, rec = s.recipients || [];
+    if (lim < 2) return '<p class="small">Անհատական փաթեթում ամփոփումները ստանում եք միայն դուք։ Գործընկերներին ավելացնելու համար ընտրեք Թիմ կամ Կազմակերպություն փաթեթը (գրեք բոտին /contact)։</p>';
+    return `<p class="small">Ամփոփումները և նոր հիշատակումները կստանան նաև ձեր ավելացրած մարդիկ՝ email-ով և/կամ Telegram-ով։ Ձեր փաթեթում՝ մինչև ${lim} ստացող, ներառյալ դուք (${rec.length + 1} / ${lim})։</p>
+      ${rec.map(r => `<div class="name"><div><b>${esc(r.name)}</b> <span class="small">${r.email ? esc(r.email) : 'առանց email-ի'} · ${r.tg ? 'Telegram-ը միացված է' : 'Telegram-ը միացված չէ'}</span>
+        ${r.tg ? '' : `<div class="small">Telegram-ով ստանալու համար ուղարկեք այս հղումը՝ <a href="${inviteLink(r.code)}" target="_blank" rel="noopener">${inviteLink(r.code)}</a> <button class="btn sm" data-copy="${inviteLink(r.code)}">Պատճենել</button></div>`}</div>
+        <button class="btn sm r" data-rdel="${esc(r.code)}">Հեռացնել</button></div>`).join('')}
+      ${rec.length + 1 < lim ? `<form class="form rform" style="grid-template-columns:1fr 1fr auto">
+        <input name="rn" required minlength="2" maxlength="60" placeholder="Անուն (օր.՝ Աննա, մամուլի քարտուղար)" aria-label="Ստացողի անունը">
+        <input name="re" type="email" placeholder="Email (ըստ ցանկության)" aria-label="Ստացողի email">
+        <button class="btn y">Ավելացնել ստացող</button></form>` : ''}
+      <p id="rmsg" class="small msg" role="status"></p>`;
+  }
+
   function renderSettings() {
     const on = (s.notify || {}).instant !== false, mail = (s.notify || {}).email !== false;
     $('settings').innerHTML = `<h2>Կարգավորումներ</h2>
@@ -231,6 +247,8 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       <label class="switch"><input type="checkbox" id="mail" ${mail ? 'checked' : ''}>
         <span><b>Առավոտյան ամփոփում email-ով</b><br><span class="small">Ամեն առավոտ 08:00-ին նույն ամփոփումը, ինչ Telegram-ում, գալիս է նաև ձեր email-ին։</span></span></label>
       <p id="smsg" class="small msg" role="status"></p>
+      <h2 style="margin-top:18px">Ստացողներ</h2>
+      ${recipientsHtml()}
       <h2 style="margin-top:18px">Կոնտակտներ</h2>
       <p class="small">Email-ը, հեռախոսը կամ փաթեթը փոխելու համար գրեք @MamulAI_bot-ին <code>/contact</code> հրամանով, և մենք կթարմացնենք նույն օրը։</p>
       <h2 style="margin-top:18px">Վճարում</h2>
@@ -253,6 +271,15 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       header(); renderFeed();
       return;
     }
+    if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).then(() => { t.textContent = 'Պատճենված է'; }); return; }
+    if (t.dataset.rdel) {
+      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = 'Հաստատե՞լ'; return; }
+      const { error } = await sb.rpc('my_remove_recipient', { sid: s.id, c: t.dataset.rdel });
+      if (error) { $('rmsg').textContent = errText(error); return; }
+      s.recipients = (s.recipients || []).filter(r => r.code !== t.dataset.rdel);
+      renderSettings(); $('rmsg').textContent = 'Ստացողը հեռացված է։';
+      return;
+    }
     if (t.dataset.fix) { $('formBox').innerHTML = formHtml('fix', +t.dataset.fix); $('formBox').querySelector('input[name=n]').focus(); return; }
     if (t.dataset.del) {
       if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = 'Հաստատե՞լ'; return; }
@@ -266,6 +293,14 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     e.preventDefault();
     const f = e.target, b = f.querySelector('button');
     b.disabled = true;
+    if (f.classList.contains('rform')) {
+      const { data: code, error } = await sb.rpc('my_add_recipient', { sid: s.id, nm: f.rn.value, em: f.re.value });
+      if (error) { $('rmsg').textContent = errText(error); b.disabled = false; return; }
+      s.recipients = [...(s.recipients || []), { code, name: f.rn.value.trim(), email: f.re.value.trim().toLowerCase() || null }];
+      renderSettings();
+      $('rmsg').textContent = 'Ավելացված է։ Telegram-ով ստանալու համար ուղարկեք նրան վերևի հղումը։';
+      return;
+    }
     const { error } = await sb.rpc('my_request_name', { sid: s.id, act: f.dataset.act, pos: f.dataset.i ? +f.dataset.i : null, nm: f.n.value, typ: f.t.value, det: f.d.value });
     if (error) { $('nmsg').textContent = errText(error); b.disabled = false; return; }
     await choose(s.id); view = 'names'; renderNames();
