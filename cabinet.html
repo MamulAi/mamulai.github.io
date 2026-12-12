@@ -113,7 +113,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const ERR = { plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
   const errText = e => ERR[Object.keys(ERR).find(k => (e?.message || '').includes(k))] || 'Չհաջողվեց։ Փորձեք կրկին։';
   const day = d => new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  const host = u => (u || '').startsWith('t.me/') ? u : (u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const host = u => (u = u || '').startsWith('t.me/') ? u : u.startsWith('youtube:') ? 'YouTube' : u.startsWith('news:') ? u.slice(5) : u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
   let subs = [], s = null, mentions = [], changes = [], view = 'feed';
 
   // same grouping as the morning digest: titles that share most words are one story
