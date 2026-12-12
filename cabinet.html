@@ -109,7 +109,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
-  const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 3], org: ['Կազմակերպություն', 10] };
+  const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 4], org: ['Կազմակերպություն', 10] };
   const ERR = { plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
   const errText = e => ERR[Object.keys(ERR).find(k => (e?.message || '').includes(k))] || 'Չհաջողվեց։ Փորձեք կրկին։';
   const day = d => new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

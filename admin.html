@@ -154,7 +154,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     const rows = signups.filter(s => s.status === view && (!q || JSON.stringify([s.username, s.email, s.phone, s.org_name, s.names]).toLowerCase().includes(q)));
     $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
       <tr data-id="${s.id}"><td data-l="#">${s.id}<div class="small">${esc(fmt(s.created_at))}</div></td>
-      <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'} · ${(s.names || []).length}/${({individual:1,team:3,org:10})[s.plan] || 10} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
+      <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}${s.launch_price ? ' · մեկնարկային գին' : ''} · ${(s.names || []).length}/${({individual:1,team:4,org:10})[s.plan] || 10} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
         ${s.subscriber_type === 'org' ? `<div class="small">${esc(s.org_name)} · ՀՎՀՀ ${esc(s.tin)}</div>` : ''}</td>
       <td data-l="Ում է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
       <td data-l="Telegram">${s.telegram_chat_id ? 'Միացված' : '<span class="small">Չի միացրել</span>'}</td>
@@ -176,7 +176,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     e.preventDefault();
     const f = e.target, id = +f.dataset.id, old = signups.find(x => x.id === id);
     const v = { email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim(), plan: f.plan.value, period: f.period.value };
-    const lim = { individual: 1, team: 3, org: 10 }[v.plan];
+    const lim = { individual: 1, team: 4, org: 10 }[v.plan];
     if ((old.names || []).length > lim) { f.querySelector('.emsg').textContent = `Այս փաթեթում առավելագույնը ${lim} անուն է, իսկ բաժանորդն ունի ${old.names.length}։ Նախ հեռացրեք ավելորդները։`; return; }
     if (v.email !== (old.email || '').toLowerCase()) v.auth_ready = false;  // the engine makes a sign-in account for the new email
     const { error } = await sb.from('signups').update(v).eq('id', id);

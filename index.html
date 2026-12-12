@@ -314,6 +314,9 @@ a{color:inherit}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price b{font:900 clamp(34px,3.6vw,44px)/1 "Noto Serif Armenian",serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .price span{font-size:15px;color:var(--mute);white-space:nowrap}
+.price s{font:700 20px/1 "Noto Serif Armenian",serif;color:var(--mute);text-decoration-thickness:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan.best .price s{color:#555}
+.launch{display:inline-block;margin-top:14px;background:var(--mark);color:#111;border:1px solid #111;border-radius:10px;padding:8px 12px;font-size:15px}
 .plan.best .price span{color:#333}
 .save{font-size:13px;min-height:1.4em;color:var(--mute)}
 .plan.best .save{color:#333}
@@ -333,7 +336,8 @@ a{color:inherit}
     <div class="ptop">
       <div class="rv">
         <h2>Փաթեթներ</h2>
-        <p class="small" style="font-size:17px;margin-top:14px">Բոլոր փաթեթներում հնարավորությունները նույնն են, տարբերվում է անունների քանակը։ Անունը կարող է լինել անձ կամ կազմակերպություն, օրինակ՝ դուք և ձեր ընկերությունը։ Սկիզբը՝ 7 օր անվճար։</p>
+        <p class="small" style="font-size:17px;margin-top:14px">Անունը կարող է լինել անձ կամ կազմակերպություն, օրինակ՝ դուք և ձեր ընկերությունը։ Սկիզբը՝ 7 օր անվճար։</p>
+        <p class="launch" id="launch"><b>Մեկնարկային գին առաջին 25 բաժանորդի համար՝ ընդմիշտ։</b> <span id="spots"></span></p>
       </div>
       <div class="switch" role="group" aria-label="Վճարման պարբերականություն">
         <button type="button" id="bMonth" aria-pressed="true">Ամսական</button>
@@ -343,23 +347,23 @@ a{color:inherit}
     <div class="plans">
       <div class="plan rv">
         <h3>Անհատական</h3><p class="small">1 անուն՝ անձ կամ կազմակերպություն, 1 ստացող</p>
-        <div class="price"><b data-m="15,900" data-y="159,000">15,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
-        <p class="save" data-m="" data-y="Խնայում եք 31,800 ֏"></p>
-        <ul><li>Առավոտյան ամփոփում և շտապ ծանուցումներ</li><li>Email և Telegram</li><li>Շաբաթական հաշվետվություն</li><li>Արխիվ կաբինետում</li></ul>
+        <div class="price"><s data-m="25,900" data-y="259,000">25,900 ֏</s><b data-m="19,900" data-y="199,000">19,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="" data-y="Խնայում եք 39,800 ֏"></p>
+        <ul><li>Կայքեր, Telegram, YouTube, Google News</li><li>Առավոտյան ամփոփում և նոր նյութերն անմիջապես</li><li>Email և Telegram</li><li>Շաբաթական հաշվետվություն</li><li>Արխիվ կաբինետում</li></ul>
         <a class="btn line" href="#join" data-plan="individual">Սկսել անվճար</a>
       </div>
       <div class="plan best rv">
         <span class="pill">Առաջարկում ենք</span>
-        <h3>Թիմ</h3><p class="small">Մինչև 3 անուն, մինչև 3 ստացող</p>
-        <div class="price"><b data-m="29,900" data-y="299,000">29,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
-        <p class="save" data-m="Մոտ 10,000 ֏ մեկ անվան համար" data-y="Խնայում եք 59,800 ֏">Մոտ 10,000 ֏ մեկ անվան համար</p>
+        <h3>Թիմ</h3><p class="small">Մինչև 4 անուն, մինչև 4 ստացող</p>
+        <div class="price"><s data-m="44,900" data-y="449,000">44,900 ֏</s><b data-m="34,900" data-y="349,000">34,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="Մոտ 8,700 ֏ մեկ անվան համար" data-y="Խնայում եք 69,800 ֏">Մոտ 8,700 ֏ մեկ անվան համար</p>
         <ul><li>Ամեն ինչ Անհատականից</li><li>Ամփոփում յուրաքանչյուր անվան համար</li><li>Ընդհանուր թիմային ամփոփում</li></ul>
         <a class="btn" href="#join" data-plan="team">Սկսել անվճար</a>
       </div>
       <div class="plan rv">
-        <h3>Կազմակերպություն</h3><p class="small">4–10 անուն, մինչև 10 ստացող</p>
-        <div class="price"><b data-m="59,900" data-y="599,000">59,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
-        <p class="save" data-m="10-ից ավելի անվան համար՝ կապվեք" data-y="Խնայում եք 119,800 ֏">10-ից ավելի անվան համար՝ կապվեք</p>
+        <h3>Կազմակերպություն</h3><p class="small">Մինչև 10 անուն, մինչև 10 ստացող</p>
+        <div class="price"><s data-m="89,900" data-y="899,000">89,900 ֏</s><b data-m="69,900" data-y="699,000">69,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="Մոտ 7,000 ֏ մեկ անվան համար" data-y="Խնայում եք 139,800 ֏">Մոտ 7,000 ֏ մեկ անվան համար</p>
         <ul><li>Ամեն ինչ Թիմից</li><li>Ամսական PDF հաշվետվություն</li><li>Հաշիվ-ապրանքագիր և պայմանագիր</li></ul>
         <a class="btn line" href="#join" data-plan="org">Սկսել անվճար</a>
       </div>
@@ -371,7 +375,7 @@ a{color:inherit}
       </div>
       <a class="btn line" href="#join" data-plan="org">Ստանալ առաջարկ</a>
     </div>
-    <p class="small" style="margin-top:16px">Վճարում՝ քարտով կամ հաշիվ-ապրանքագրով։</p>
+    <p class="small" style="margin-top:16px">Վճարում՝ քարտով կամ հաշիվ-ապրանքագրով։ Լրացուցիչ անուն՝ 9,900 ֏ ամսական (Կազմակերպությունում՝ 7,900 ֏)։ Մեկնարկային գինը պահպանվում է, քանի դեռ բաժանորդագրությունը չի դադարեցվել։</p>
   </div>
 </section>
 
@@ -468,7 +472,7 @@ form .btn{grid-column:1/-1;margin-top:4px}
       <label class="full">Email<input id="femail" name="femail" type="email" autocomplete="email" required></label>
       <fieldset class="full seg plansel"><legend>Փաթեթ</legend>
         <label class="opt"><input type="radio" name="fplan" value="individual" checked> Անհատական<small>1 անուն</small></label>
-        <label class="opt"><input type="radio" name="fplan" value="team"> Թիմ<small>մինչև 3 անուն</small></label>
+        <label class="opt"><input type="radio" name="fplan" value="team"> Թիմ<small>մինչև 4 անուն</small></label>
         <label class="opt"><input type="radio" name="fplan" value="org"> Կազմակերպություն<small>մինչև 10 անուն</small></label>
       </fieldset>
       <fieldset class="full seg"><legend>Ես գրանցվում եմ որպես</legend>
@@ -602,9 +606,26 @@ footer a:hover{color:var(--nink)}
     bM.setAttribute('aria-pressed', !y); bY.setAttribute('aria-pressed', y);
     document.querySelectorAll('#plans [data-m]').forEach(el => {
       const v = y ? el.dataset.y : el.dataset.m;
-      el.textContent = el.tagName === 'B' ? v + ' ֏' : v;
+      el.textContent = el.tagName === 'B' || el.tagName === 'S' ? v + ' ֏' : v;
     });
   };
+  // how many launch-price places are left (public count, no personal data)
+  fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/launch_spots_left', { method: 'POST',
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => r.ok ? r.json() : null).then(n => {
+      if (n === null) return;
+      if (n > 0) document.getElementById('spots').textContent = `Մնաց ${n} տեղ։`;
+      else {  // launch places are gone: show the regular prices only
+        document.getElementById('launch').hidden = true;
+        document.querySelectorAll('#plans .price').forEach(p => {
+          const o = p.querySelector('s'), b = p.querySelector('b');
+          if (!o) return;
+          b.dataset.m = o.dataset.m; b.dataset.y = o.dataset.y; o.remove();
+        });
+        document.querySelectorAll('#plans .save').forEach(e => { e.dataset.m = ''; e.dataset.y = ''; });
+        setPeriod(bY.getAttribute('aria-pressed') === 'true');
+      }
+    }).catch(() => {});
   bM.addEventListener('click', () => setPeriod(false));
   bY.addEventListener('click', () => setPeriod(true));
 
@@ -615,7 +636,7 @@ footer a:hover{color:var(--nink)}
   const msg = document.getElementById('msg');
   const nlist = document.getElementById('nlist');
   const orgf = document.getElementById('orgf');
-  const LIMIT = { individual: 1, team: 3, org: 10 };
+  const LIMIT = { individual: 1, team: 4, org: 10 };
   const PLAN_NAME = { individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' };
   const addBtn = document.getElementById('addName');
   const ncount = document.getElementById('ncount');
