@@ -106,7 +106,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       sb.rpc('admin_sources')
     ]);
     const by = Object.fromEntries((h.data || []).map(r => [r.source, r]));
-    sources = [...list.sites, ...(list.telegram || []).map(c => 't.me/' + c)].map(src => ({ src, n: by[src]?.n24 || 0, last: by[src]?.last_fetched || null }))
+    sources = [...list.sites, ...(list.telegram || []).map(c => 't.me/' + c), ...(list.youtube || []).map(y => 'youtube:' + y)].map(src => ({ src, n: by[src]?.n24 || 0, last: by[src]?.last_fetched || null }))
       .sort((a, b) => a.n - b.n || (a.last || '').localeCompare(b.last || ''));
     render();
   }
@@ -137,7 +137,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       const dead = sources.filter(r => !r.n).length;
       $('list').innerHTML = `<p class="small" style="padding:0 14px">${sources.length} աղբյուր, որից ${dead}-ը վերջին 24 ժամում նյութ չի տվել։</p>
         <table><thead><tr><th>Աղբյուր</th><th>Նյութ 24 ժամում</th><th>Վերջին նյութը</th></tr></thead><tbody>${rows.map(r => `
-        <tr><td data-l="Աղբյուր"><a href="${esc(r.src.startsWith('t.me/') ? 'https://' + r.src : r.src)}" target="_blank" rel="noopener">${esc(r.src.replace(/^https?:\/\/(www\.)?/, ''))}</a></td>
+        <tr><td data-l="Աղբյուր"><a href="${esc(r.src.startsWith('t.me/') ? 'https://' + r.src : r.src.startsWith('youtube:') ? 'https://www.youtube.com/' + r.src.slice(8).replace(/^user:/, 'user/') : r.src)}" target="_blank" rel="noopener">${esc(r.src.replace(/^https?:\/\/(www\.)?/, ''))}</a></td>
         <td data-l="Նյութ 24 ժամում">${r.n ? esc(r.n) : '<span class="badge s-rejected">0</span>'}</td><td data-l="Վերջին նյութը">${esc(fmt(r.last)) || '<span class="small">երբեք</span>'}</td></tr>`).join('')}</tbody></table>`;
       return;
     }
