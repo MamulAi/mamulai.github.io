@@ -167,10 +167,51 @@ a{color:inherit}
 </style>
 <section class="band" style="padding-block:clamp(44px,6vw,80px)">
   <div class="wrap facts">
-    <div class="rv"><b><span data-count="50">50</span>+</b><span>լրատվական կայք և ալիք</span></div>
-    <div class="rv"><b><span data-count="15">15</span> ր</b><span>թարմացման հաճախականություն</span></div>
+    <div class="rv"><b><span data-count="114" id="statSrc">114</span></b><span id="statSrcL">աղբյուր՝ 57 կայք, 44 Telegram և 13 YouTube ալիք</span></div>
+    <div class="rv"><b><span id="statToday">—</span></b><span>նյութ է ստուգվել այսօր<span class="livedot" aria-hidden="true"></span></span></div>
     <div class="rv"><b>08:00</b><span>առավոտյան ամփոփում</span></div>
     <div class="rv"><b><span data-count="7">7</span> օր</b><span>անվճար փորձաշրջան</span></div>
+  </div>
+</section>
+
+
+<style>
+.check{background:var(--night);color:var(--nink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.check .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.check h2{font-size:clamp(34px,4.4vw,56px)}
+.check .lead{color:var(--nmute);font-size:18px;margin-top:16px;max-width:44ch}
+.cform{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.cform input{flex:1 1 260px;min-height:56px;font-size:17px}
+.cres{border:1px solid var(--nline);border-radius:18px;padding:clamp(22px,3vw,34px);background:#111;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.cres .big{font:900 clamp(56px,8vw,96px)/1 "Noto Serif Armenian",serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cres .sub{color:var(--nmute);margin-top:8px;font-size:16px}
+.cres .split{display:flex;gap:4px;height:12px;margin:22px 0 10px;border-radius:6px;overflow:hidden}
+.cres .split i{display:block;min-width:4px}
+.cres .leg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--nmute)}
+.cres .leg b{color:var(--nink);font-weight:700}
+.cres .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--c)}
+.cres .go{margin-top:24px;align-self:flex-start}
+.cres .hint{color:var(--nmute);font-size:16px}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:8px;vertical-align:middle;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:900px){.check .cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band check" id="check">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <h2>Ստուգեք, թե որքան են գրում Ձեր մասին</h2>
+      <p class="lead">Գրեք հանրային անձի կամ կազմակերպության անունը հայերեն։ Կտեսնեք, թե վերջին 7 օրում քանի նյութ է գտել MamulAI-ը մեր աղբյուրներում։</p>
+      <form class="cform" id="cform">
+        <label class="sr" for="cq">Անուն և ազգանուն կամ կազմակերպության անվանում</label>
+        <input id="cq" name="cq" placeholder="Օրինակ՝ Էդգար Ղազարյան" autocomplete="off" maxlength="60" required>
+        <button class="btn yellow" type="submit">Ստուգել</button>
+      </form>
+      <p class="small" style="color:var(--nmute);margin-top:12px">Ցույց ենք տալիս միայն քանակը։ Ամբողջական վերլուծությունը՝ համանունների զտումով և տոնայնությամբ, բաժանորդների համար է։</p>
+    </div>
+    <div class="cres rv" id="cres" aria-live="polite">
+      <p class="hint">Արդյունքը կհայտնվի այստեղ։</p>
+    </div>
   </div>
 </section>
 
@@ -680,6 +721,47 @@ footer a:hover{color:var(--nink)}
     }).catch(() => {});
   bM.addEventListener('click', () => setPeriod(false));
   bY.addEventListener('click', () => setPeriod(true));
+
+
+  // "Check your name" demo and live counters: public counts only (Supabase RPC, no article data)
+  const rpc = (fn, body) => fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+    .then(r => r.ok ? r.json() : null);
+  const fmt = n => Number(n).toLocaleString('en-US');
+  rpc('public_stats').then(d => { if (d) document.getElementById('statToday').textContent = fmt(d.today); }).catch(() => {});
+  fetch('https://raw.githubusercontent.com/MamulAi/engine/main/scripts/sources.json').then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    const a = (j.sites || []).length, t = (j.telegram || []).length, y = (j.youtube || []).length;
+    const el = document.getElementById('statSrc');
+    el.dataset.count = a + t + y; el.textContent = a + t + y;
+    document.getElementById('statSrcL').textContent = `աղբյուր՝ ${a} կայք, ${t} Telegram և ${y} YouTube ալիք`;
+  }).catch(() => {});
+  const cres = document.getElementById('cres');
+  document.getElementById('cform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = document.getElementById('cq').value.trim().replace(/\s+/g, ' ');
+    const esc = v => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    if (q.length < 3) { cres.innerHTML = '<p class="hint">Գրեք առնվազն 3 տառ։</p>'; return; }
+    cres.innerHTML = '<p class="hint">Ստուգում ենք…</p>';
+    const d = await rpc('name_check', { q }).catch(() => null);
+    if (!d || d.error) { cres.innerHTML = '<p class="hint">Չհաջողվեց ստուգել։ Փորձեք մի փոքր ուշ կամ գրեք ավելի կարճ։</p>'; return; }
+    if (!d.articles) {
+      cres.innerHTML = `<div class="big">0</div><p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում</p>
+        <p class="hint" style="margin-top:14px">Ստուգեք ուղղագրությունը։ Բաժանորդների համար որոնում ենք նաև լատինատառ և ռուսերեն տարբերակները։</p>`;
+      return;
+    }
+    const tot = d.sites + d.telegram + d.youtube;
+    const part = [['Կայքեր', d.sites, '#7da0ff'], ['Telegram', d.telegram, '#ffdf2e'], ['YouTube', d.youtube, '#ff6b60']].filter(p => p[1]);
+    cres.innerHTML = `<div class="big">${fmt(d.articles)}</div>
+      <p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում, ${fmt(d.sources)} տարբեր աղբյուրում</p>
+      <div class="split">${part.map(p => `<i style="flex:${p[1] / tot};background:${p[2]}"></i>`).join('')}</div>
+      <div class="leg">${part.map(p => `<span style="--c:${p[2]}">${p[0]} <b>${fmt(p[1])}</b></span>`).join('')}</div>
+      <a class="btn yellow go" href="#join" id="cgo">Ստանալ ամեն առավոտ՝ 7 օր անվճար</a>`;
+    document.getElementById('cgo').addEventListener('click', () => {
+      const n = document.querySelector('#nlist .nname');
+      if (n && !n.value) n.value = q;
+    });
+  });
 
   // Հայտերը պահվում են Supabase-ում։ Կայքը կարող է միայն ավելացնել հայտ, կարդալ չի կարող (RLS)։
   const SB_URL = 'https://pjflnxpitqzwrtrnnsda.supabase.co';
