@@ -108,7 +108,8 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       + trialLine(s);
   };
   const today = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);  // Yerevan date
-  const trialLine = s => {
+  const trialLine = s => (s.suspended ? '<div class="small" style="color:var(--red,#e0372b);font-weight:700">Դադարեցված է (ժամկետն անցել է)</div>' : '') + trialDate(s);
+  const trialDate = s => {
     if (!s.trial_until) return '';
     const left = Math.round((new Date(s.trial_until) - new Date(today())) / 864e5);
     return `<div class="small" style="color:${left >= 0 ? 'var(--green,#11804a)' : 'var(--red,#e0372b)'}">`
