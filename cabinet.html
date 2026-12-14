@@ -133,7 +133,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   let me = '';
   async function load() {
     // only the signed-in person's own accounts (the admin's session would otherwise see every subscriber)
-    const r = await sb.from('signups').select('id,username,plan,period,paid_until,names,notify,telegram_chat_id,link_code,created_at,recipients').ilike('email', me.replace(/([%_\\])/g, '\\$1')).order('id');
+    const r = await sb.from('signups').select('id,username,plan,period,paid_until,trial_until,names,notify,telegram_chat_id,link_code,created_at,recipients').ilike('email', me.replace(/([%_\\])/g, '\\$1')).order('id');
     subs = r.data || [];
     if (!subs.length) {
       $('app').hidden = true; $('login').hidden = false;
@@ -166,7 +166,8 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     $('facts').innerHTML = [
       `<span class="chip">${esc(plan)} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}</span>`,
       `<span class="chip">${s.names.length} / ${lim} անուն</span>`,
-      paid ? `<span class="chip ${left < 4 ? 'warn' : 'ok'}">Վճարված է մինչև ${esc(paid.toLocaleDateString('hy-AM'))}</span>` : '<span class="chip">Փորձաշրջան</span>',
+      paid ? `<span class="chip ${left < 4 ? 'warn' : 'ok'}">Վճարված է մինչև ${esc(paid.toLocaleDateString('hy-AM'))}</span>`
+        : s.trial_until ? `<span class="chip ${new Date(s.trial_until) < new Date() ? 'warn' : 'ok'}">Փորձաշրջան մինչև ${esc(new Date(s.trial_until).toLocaleDateString('hy-AM'))}</span>` : '<span class="chip">Փորձաշրջան</span>',
       s.telegram_chat_id ? '<span class="chip ok">Telegram-ը միացված է</span>'
         : `<a class="chip warn" href="https://t.me/MamulAI_bot?start=${encodeURIComponent(s.link_code || '')}" target="_blank" rel="noopener">Միացնել Telegram-ը</a>`
     ].join('');

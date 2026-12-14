@@ -104,7 +104,15 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     const [launch, base] = PRICE[s.plan] || [0, 0], m = s.launch_price ? launch : base, y = s.period === 'year';
     return `<b>${esc({ individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' }[s.plan] || '—')}</b>`
       + `<div class="small">${(y ? m * 10 : m).toLocaleString('en-US')} ֏ / ${y ? 'տարի' : 'ամիս'}${s.launch_price ? ' · մեկնարկային' : ''}</div>`
-      + `<div class="small">${(s.names || []).length} / ${({ individual: 1, team: 4, org: 10 })[s.plan] || 10} անուն · ${1 + (s.recipients || []).length} ստացող</div>`;
+      + `<div class="small">${(s.names || []).length} / ${({ individual: 1, team: 4, org: 10 })[s.plan] || 10} անուն · ${1 + (s.recipients || []).length} ստացող</div>`
+      + trialLine(s);
+  };
+  const today = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);  // Yerevan date
+  const trialLine = s => {
+    if (!s.trial_until) return '';
+    const left = Math.round((new Date(s.trial_until) - new Date(today())) / 864e5);
+    return `<div class="small" style="color:${left >= 0 ? 'var(--green,#11804a)' : 'var(--red,#e0372b)'}">`
+      + (left >= 0 ? `Փորձաշրջան մինչև ${esc(new Date(s.trial_until).toLocaleDateString('hy-AM'))} (${left} օր)` : `Փորձաշրջանն ավարտվել է ${esc(new Date(s.trial_until).toLocaleDateString('hy-AM'))}`) + '</div>';
   };
   const ROLE = { main: 'հիմնական', secondary: 'երկրորդական', list: 'ցուցակում' };
   // health of every source in sources.json: articles in 24h and the last time anything arrived
@@ -170,6 +178,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       <td data-l="Վճարված մինչև"><input type="date" class="paid" value="${esc(s.paid_until || '')}" aria-label="Վճարված մինչև"></td>
       <td><div class="acts">${s.status !== 'approved' ? '<button class="btn y" data-a="approved">Հաստատել</button>' : ''}
         ${s.status !== 'rejected' ? `<button class="btn r" data-a="rejected">${s.status === 'approved' ? 'Դադարեցնել' : 'Մերժել'}</button>` : ''}
+        <button class="btn" data-trial="7">Փորձաշրջան +7 օր</button>
         <button class="btn" data-edit="1">Խմբագրել</button></div></td></tr>
       <tr class="edit" data-for="${s.id}" hidden><td colspan="7"><form class="ef" data-id="${s.id}">
         <label>Email<input name="email" type="email" required value="${esc(s.email)}"></label>
@@ -193,6 +202,17 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     await load();
   });
   $('list').addEventListener('click', async e => {
+    const tr = e.target.closest('button[data-trial]');
+    if (tr) {
+      const id = +tr.closest('tr').dataset.id, s = signups.find(x => x.id === id);
+      // extend from today, or from the current end if the trial is still running
+      const from = s.trial_until && s.trial_until > today() ? s.trial_until : today();
+      const d = new Date(from); d.setDate(d.getDate() + (+tr.dataset.trial));
+      tr.disabled = true;
+      const { error } = await sb.from('signups').update({ trial_until: d.toISOString().slice(0, 10) }).eq('id', id);
+      if (error) { tr.textContent = 'Սխալ'; return; }
+      return load();
+    }
     const ed = e.target.closest('button[data-edit]');
     if (ed) { const id = ed.closest('tr').dataset.id; const r = document.querySelector(`tr.edit[data-for="${id}"]`); r.hidden = !r.hidden; return; }
     const b = e.target.closest('button[data-a]'); if (!b) return;
