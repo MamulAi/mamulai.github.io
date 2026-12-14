@@ -98,6 +98,14 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
   const ST = { new: 'Սպասող', approved: 'Հաստատված', rejected: 'Մերժված' };
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   let view = 'new', signups = [], mentions = [], sources = null;
+  // plan, period and the monthly or yearly amount this subscriber pays (launch price for the first 25)
+  const PRICE = { individual: [19900, 25900], team: [34900, 44900], org: [69900, 89900] };
+  const planCell = s => {
+    const [launch, base] = PRICE[s.plan] || [0, 0], m = s.launch_price ? launch : base, y = s.period === 'year';
+    return `<b>${esc({ individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' }[s.plan] || '—')}</b>`
+      + `<div class="small">${(y ? m * 10 : m).toLocaleString('en-US')} ֏ / ${y ? 'տարի' : 'ամիս'}${s.launch_price ? ' · մեկնարկային' : ''}</div>`
+      + `<div class="small">${(s.names || []).length} / ${({ individual: 1, team: 4, org: 10 })[s.plan] || 10} անուն · ${1 + (s.recipients || []).length} ստացող</div>`;
+  };
   const ROLE = { main: 'հիմնական', secondary: 'երկրորդական', list: 'ցուցակում' };
   // health of every source in sources.json: articles in 24h and the last time anything arrived
   async function loadSources() {
@@ -152,17 +160,18 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       return;
     }
     const rows = signups.filter(s => s.status === view && (!q || JSON.stringify([s.username, s.email, s.phone, s.org_name, s.names]).toLowerCase().includes(q)));
-    $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
+    $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Փաթեթ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
       <tr data-id="${s.id}"><td data-l="#">${s.id}<div class="small">${esc(fmt(s.created_at))}</div></td>
       <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}${s.launch_price ? ' · մեկնարկային գին' : ''} · ${(s.names || []).length}/${({individual:1,team:4,org:10})[s.plan] || 10} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
         ${s.subscriber_type === 'org' ? `<div class="small">${esc(s.org_name)} · ՀՎՀՀ ${esc(s.tin)}</div>` : ''}</td>
+      <td data-l="Փաթեթ">${planCell(s)}</td>
       <td data-l="Ում է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
       <td data-l="Telegram">${s.telegram_chat_id ? 'Միացված' : '<span class="small">Չի միացրել</span>'}</td>
       <td data-l="Վճարված մինչև"><input type="date" class="paid" value="${esc(s.paid_until || '')}" aria-label="Վճարված մինչև"></td>
       <td><div class="acts">${s.status !== 'approved' ? '<button class="btn y" data-a="approved">Հաստատել</button>' : ''}
         ${s.status !== 'rejected' ? `<button class="btn r" data-a="rejected">${s.status === 'approved' ? 'Դադարեցնել' : 'Մերժել'}</button>` : ''}
         <button class="btn" data-edit="1">Խմբագրել</button></div></td></tr>
-      <tr class="edit" data-for="${s.id}" hidden><td colspan="6"><form class="ef" data-id="${s.id}">
+      <tr class="edit" data-for="${s.id}" hidden><td colspan="7"><form class="ef" data-id="${s.id}">
         <label>Email<input name="email" type="email" required value="${esc(s.email)}"></label>
         <label>Հեռախոս<input name="phone" value="${esc(s.phone)}"></label>
         <label>Փաթեթ<select name="plan">${[['individual','Անհատական'],['team','Թիմ'],['org','Կազմակերպություն']].map(([v, l]) => `<option value="${v}" ${s.plan === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
