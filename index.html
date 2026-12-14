@@ -299,8 +299,9 @@ a{color:inherit}
 <style>
 .pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .pgrid .lead{font-size:19px;color:var(--mute);margin-top:18px;max-width:46ch}
-.pdf{position:relative;background:#fff;color:#191919;border:1px solid var(--line);border-radius:6px;padding:26px 26px 20px;box-shadow:0 24px 60px color-mix(in srgb,var(--ink) 14%,transparent);rotate:-1.2deg;max-width:520px;justify-self:center;width:100%}
+.pdf{position:relative;background:#fff;color:#191919;border:1px solid var(--line);border-radius:6px;padding:0;overflow:visible;box-shadow:0 24px 60px color-mix(in srgb,var(--ink) 14%,transparent);rotate:-1.2deg;max-width:520px;justify-self:center;width:100%}
 .pdf::after{content:"";position:absolute;inset:10px -10px -10px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;z-index:-1;rotate:2.4deg}
+.pdf img{display:block;width:100%;height:auto;border-radius:6px}
 .pdf .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #191919;padding-bottom:8px}
 .pdf .ph b{font:800 17px/1.1 "Noto Serif Armenian",serif}.pdf .ph span{font-size:11px;color:#666}
 .pdf .pn{font:700 15px/1.2 "Noto Serif Armenian",serif;margin:16px 0 2px}.pdf .ps{font-size:11px;color:#666}
@@ -318,20 +319,7 @@ a{color:inherit}
 </style>
 <section class="band" id="weekly">
   <div class="wrap pgrid">
-    <div class="pdf rv" role="img" aria-label="Շաբաթական PDF հաշվետվության էջի օրինակ">
-      <div class="ph"><b>MamulAI · Շաբաթական հաշվետվություն</b><span>PDF</span></div>
-      <div class="pn">Արմեն Արմենյան</div>
-      <div class="ps">23 նյութ · նախորդ շաբաթ՝ 17 (+35%)</div>
-      <div class="pc">
-        <div><div class="cap">Նյութեր ըստ օրերի</div>
-          <div class="days"><i style="height:50%;--p:33%"></i><i style="height:83%;--p:50%"></i><i style="height:33%;--p:66%"></i><i style="height:100%;--p:50%"></i><i style="height:66%;--p:33%"></i><i style="height:17%;--p:33%"></i><i style="height:33%;--p:17%"></i></div></div>
-        <div><div class="cap">Տոնայնություն</div>
-          <div class="tone"><i style="width:17%;background:#ec4647"></i><i style="width:66%;background:#e7e7e7"></i><i style="width:17%;background:#257de0"></i></div>
-          <div class="cap">Ամենաակտիվ աղբյուրները</div>
-          <div class="src"><span>Կայք</span><s style="width:100%"></s><span>Telegram</span><s style="width:66%"></s><span>YouTube</span><s style="width:40%"></s></div></div>
-      </div>
-      <div class="pst"><em>Քննադատական</em> · 5 աղբյուր<br>Հարցեր գերատեսչության գնումների վերաբերյալ</div>
-    </div>
+    <div class="pdf rv"><img src="img/report.webp" width="1100" height="963" loading="lazy" alt="Շաբաթական PDF հաշվետվության իրական էջ՝ օրինակային տվյալներով. նյութերն ըստ օրերի, տոնայնություն, ամենաակտիվ աղբյուրները"></div>
     <div class="rv">
       <h2>Երկուշաբթի առավոտյան՝ շաբաթը մեկ PDF-ում</h2>
       <p class="lead">Ամեն երկուշաբթի 09:00-ին ստանում եք գրաֆիկներով հաշվետվություն՝ Telegram-ով և email-ով։ Այն պատրաստ է ղեկավարությանը կամ թիմին փոխանցելու համար։</p>
@@ -344,7 +332,7 @@ a{color:inherit}
       </ul>
     </div>
   </div>
-  <p class="small wrap" style="margin-top:16px">Հաշվետվության օրինակը հորինված է։</p>
+  <p class="small wrap" style="margin-top:16px">Իրական հաշվետվության էջ, անունն ու նյութերը հորինված են։</p>
 </section>
 
 <style>
@@ -367,6 +355,36 @@ a{color:inherit}
       <div class="rv"><h3>Ամփոփում է շաբաթը</h3><p>Երկուշաբթի առավոտյան՝ PDF հաշվետվություն գրաֆիկներով. դինամիկա, տոնայնություն և ամենաակտիվ աղբյուրները։</p></div>
       <div class="rv"><h3>Պահում է արխիվը</h3><p>Բոլոր հիշատակումները անձնական կաբինետում՝ որոնումով և ֆիլտրերով։</p></div>
     </div>
+  </div>
+</section>
+
+
+<style>
+.cab .cbx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cab .lead{font-size:19px;color:var(--mute);margin-top:18px;max-width:42ch}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px color-mix(in srgb,var(--ink) 14%,transparent);background:var(--paper)}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.shot .bar span{margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--soft)}
+.shot img{display:block;width:100%;height:auto}
+@media(max-width:900px){.cab .cbx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cab" id="cabinet">
+  <div class="wrap cbx">
+    <div class="rv">
+      <h2>Ամբողջ արխիվը՝ Ձեր կաբինետում</h2>
+      <p class="lead">Բոլոր հիշատակումները մեկ տեղում՝ ըստ անունների, տոնի և ժամանակի։ Նույն լուրը տարբեր աղբյուրներում մեկ քարտ է։</p>
+      <ul class="checks">
+        <li>Ֆիլտրեր՝ անուն, տոն, ժամանակահատված</li>
+        <li>«Իմ մասին չէ» կոճակ, որով համակարգը սովորում է</li>
+        <li>Անունների, ստացողների և ծանուցումների կառավարում</li>
+      </ul>
+    </div>
+    <figure class="rv" style="margin:0">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>mamulai.github.io/cabinet</span></div>
+        <img src="img/cabinet.webp" width="1600" height="1093" loading="lazy" alt="MamulAI անձնական կաբինետ. հիշատակումների ցանկ՝ տոնայնությամբ, աղբյուրներով և ֆիլտրերով"></div>
+      <figcaption class="small" style="margin-top:12px">Իրական կաբինետ, անունն ու նյութերը հորինված են։</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -846,5 +864,6 @@ footer a:hover{color:var(--nink)}
   });
 }
 </script>
+
 </body>
 </html>
