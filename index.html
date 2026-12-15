@@ -92,7 +92,7 @@ a{color:inherit}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .hero .btn.line{color:var(--nink)}
 .hero .small{color:var(--nmute);margin-top:18px}
-@media(max-width:940px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c" "a"}}
+@media(max-width:940px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "a" "c"}}
 </style>
 <style>
 .console{background:#141414;border:1px solid #2a2a2a;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;position:relative}
@@ -146,14 +146,20 @@ a{color:inherit}
         <li class="item"><div class="meta"><span>YouTube</span><span>08:47</span></div><p>Հարցազրույց. <mark>Արմեն Արմենյանը</mark>՝ մարզային ճանապարհների վերանորոգման մասին</p><span class="sent s-neu">Չեզոք</span></li>
         <li class="item"><div class="meta"><span>Լրատվական կայք</span><span>08:31</span></div><p><mark>Արմենյանը</mark> հանդիպել է համայնքների ղեկավարների հետ</p><span class="sent s-neu">Չեզոք</span></li>
       </ul>
+      <div class="cres" id="cres" aria-live="polite" hidden></div>
       <div class="toast" id="toast" role="status" aria-live="polite"><small>MamulAI · Telegram</small><strong>Շտապ.</strong> <span id="toastText">քննադատական նյութ, արագ տարածվում է</span></div>
     </div>
     <div class="hcta">
-      <div class="cta">
-        <a class="btn yellow" href="#join">Փորձել 7 օր անվճար</a>
-        <a class="btn line" href="#digest">Տեսնել ամփոփումը</a>
-      </div>
-      <p class="small">Վահանակի անունն ու նյութերը հորինված են։</p>
+      <form class="cform" id="cform">
+        <label for="cq">Ստուգեք, թե քանի նյութ է գրվել Ձեր մասին վերջին 7 օրում</label>
+        <div class="crow">
+          <input id="cq" name="cq" placeholder="Անուն Ազգանուն կամ ընկերություն" autocomplete="off" maxlength="60" required>
+          <button class="btn yellow" type="submit">Ստուգել</button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Օրինակներ"><span>Օրինակ՝</span><button type="button" data-q="Ազգային ժողով">Ազգային ժողով</button><button type="button" data-q="Կենտրոնական բանկ">Կենտրոնական բանկ</button><button type="button" data-q="Երևանի քաղաքապետարան">Երևանի քաղաքապետարան</button></div>
+      <a class="btn line trial" href="#join">Փորձել 7 օր անվճար</a>
+      <p class="small">Վահանակի անունն ու նյութերը հորինված են։ Ստուգումը ցույց է տալիս միայն քանակը, առանց համանունների զտման։</p>
     </div>
   </div>
 </section>
@@ -192,9 +198,17 @@ a{color:inherit}
 .check .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .check h2{font-size:clamp(34px,4.4vw,56px)}
 .check .lead{color:var(--nmute);font-size:18px;margin-top:16px;max-width:44ch}
-.cform{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.cform input{flex:1 1 260px;min-height:56px;font-size:17px}
-.cres{border:1px solid var(--nline);border-radius:18px;padding:clamp(22px,3vw,34px);background:#111;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+form.cform{display:block;background:none;border:0;border-radius:0;padding:0;margin-top:30px}
+form.cform .btn{grid-column:auto;margin-top:0}
+.cform label{display:block;font-size:15px;font-weight:600;color:var(--nink);margin-bottom:10px}
+.crow{display:flex;gap:10px;flex-wrap:wrap}
+.crow input{flex:1 1 240px;min-height:56px;font-size:17px}
+.hero .trial{margin-top:22px}
+.cres{position:absolute;inset:0;z-index:3;background:#141414;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center;animation:cin .35s ease-out}
+.cres[hidden]{display:none}
+@keyframes cin{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.cres .back{position:absolute;top:14px;right:14px;font:600 13px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;color:var(--nmute);background:transparent;border:1px solid var(--nline);border-radius:999px;padding:8px 12px;cursor:pointer}
+.cres .back:hover{color:var(--nink)}
 .cres .big{font:900 clamp(56px,8vw,96px)/1 "Noto Serif Armenian","Noto Serif",Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .cres .sub{color:var(--nmute);margin-top:8px;font-size:16px}
 .cres .split{display:flex;gap:4px;height:12px;margin:22px 0 10px;border-radius:6px;overflow:hidden}
@@ -210,32 +224,12 @@ a{color:inherit}
 .chips button{font:inherit;color:var(--nink);background:transparent;border:1px solid var(--nline);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .chips button:hover{border-color:var(--mark)}
 .chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:900px){.cres{min-height:0}}
+
 .livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:8px;vertical-align:middle;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-@media(max-width:900px){.check .cgrid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
-<section class="band check" id="check">
-  <div class="wrap cgrid">
-    <div class="rv">
-      <h2>Ստուգեք, թե որքան են գրում Ձեր մասին</h2>
-      <p class="lead">Գրեք հանրային անձի կամ կազմակերպության անունը հայերեն։ Կտեսնեք, թե վերջին 7 օրում քանի նյութ է գտել MamulAI-ը մեր աղբյուրներում։</p>
-      <form class="cform" id="cform">
-        <label class="sr" for="cq">Անուն և ազգանուն կամ կազմակերպության անվանում</label>
-        <input id="cq" name="cq" placeholder="Անուն Ազգանուն կամ ընկերություն" autocomplete="off" maxlength="60" required>
-        <button class="btn yellow" type="submit">Ստուգել</button>
-      </form>
-      <div class="chips" aria-label="Օրինակներ"><span>Օրինակ՝</span><button type="button" data-q="Ազգային ժողով">Ազգային ժողով</button><button type="button" data-q="Կենտրոնական բանկ">Կենտրոնական բանկ</button><button type="button" data-q="Երևանի քաղաքապետարան">Երևանի քաղաքապետարան</button></div>
-      <p class="small" style="color:var(--nmute);margin-top:12px">Ցույց ենք տալիս միայն քանակը։ Ամբողջական վերլուծությունը՝ համանունների զտումով և տոնայնությամբ, բաժանորդների համար է։</p>
-    </div>
-    <div class="cres rv" id="cres" aria-live="polite">
-      <div class="big ghost" aria-hidden="true">0</div>
-      <p class="sub">նյութ վերջին 7 օրում՝ կայքերում, Telegram-ում և YouTube-ում</p>
-      <div class="split ghost" aria-hidden="true"><i style="flex:5"></i><i style="flex:3"></i><i style="flex:1"></i></div>
-      <p class="hint">Գրեք անուն կամ ընտրեք օրինակներից մեկը։</p>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .how{background:var(--soft);border-block:1px solid var(--line)}
@@ -785,22 +779,28 @@ footer a:hover{color:var(--nink)}
     e.preventDefault();
     const q = document.getElementById('cq').value.trim().replace(/\s+/g, ' ');
     const esc = v => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    if (q.length < 3) { cres.innerHTML = '<p class="hint">Գրեք առնվազն 3 տառ։</p>'; return; }
-    cres.innerHTML = '<p class="hint">Ստուգում ենք…</p>';
+    const show = html => {
+      cres.innerHTML = '<button type="button" class="back" id="cback">Փակել</button>' + html;
+      cres.hidden = false;
+      document.getElementById('cback').addEventListener('click', () => { cres.hidden = true; document.getElementById('cq').focus(); });
+      if (matchMedia('(max-width:940px)').matches) cres.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    if (q.length < 3) { show('<p class="hint">Գրեք առնվազն 3 տառ։</p>'); return; }
+    show('<p class="hint">Ստուգում ենք…</p>');
     const d = await rpc('name_check', { q }).catch(() => null);
-    if (!d || d.error) { cres.innerHTML = '<p class="hint">Չհաջողվեց ստուգել։ Փորձեք մի փոքր ուշ կամ գրեք ավելի կարճ։</p>'; return; }
+    if (!d || d.error) { show('<p class="hint">Չհաջողվեց ստուգել։ Փորձեք մի փոքր ուշ կամ գրեք ավելի կարճ։</p>'); return; }
     if (!d.articles) {
-      cres.innerHTML = `<div class="big">0</div><p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում</p>
-        <p class="hint" style="margin-top:14px">Ստուգեք ուղղագրությունը։ Բաժանորդների համար որոնում ենք նաև լատինատառ և ռուսերեն տարբերակները։</p>`;
+      show(`<div class="big">0</div><p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում</p>
+        <p class="hint" style="margin-top:14px">Ստուգեք ուղղագրությունը։ Բաժանորդների համար որոնում ենք նաև լատինատառ և ռուսերեն տարբերակները։</p>`);
       return;
     }
     const tot = d.sites + d.telegram + d.youtube;
     const part = [['Կայքեր', d.sites, '#7da0ff'], ['Telegram', d.telegram, '#ffdf2e'], ['YouTube', d.youtube, '#ff6b60']].filter(p => p[1]);
-    cres.innerHTML = `<div class="big">${fmt(d.articles)}</div>
+    show(`<div class="big">${fmt(d.articles)}</div>
       <p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում, ${fmt(d.sources)} տարբեր աղբյուրում</p>
       <div class="split">${part.map(p => `<i style="flex:${p[1] / tot};background:${p[2]}"></i>`).join('')}</div>
       <div class="leg">${part.map(p => `<span style="--c:${p[2]}">${p[0]} <b>${fmt(p[1])}</b></span>`).join('')}</div>
-      <a class="btn yellow go" href="#join" id="cgo">Ստանալ ամեն առավոտ՝ 7 օր անվճար</a>`;
+      <a class="btn yellow go" href="#join" id="cgo">Ստանալ ամեն առավոտ՝ 7 օր անվճար</a>`);
     document.getElementById('cgo').addEventListener('click', () => {
       const n = document.querySelector('#nlist .nname');
       if (n && !n.value) n.value = q;
