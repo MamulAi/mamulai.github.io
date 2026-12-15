@@ -251,10 +251,40 @@ form.cform .btn{grid-column:auto;margin-top:0}
 @media(max-width:780px){.route{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:46px;gap:34px}.route::before,.route .fill{top:6px;bottom:6px;left:16px;right:auto;width:4px;height:auto}.route .fill{display:none}.stop::before{top:2px;left:-41px}}
 .js .route:not(.in) .fill{width:0}
 </style>
+<style>
+/* DEPTH: four product pictures live in 3D space. Each [data-d3] element has a resting pose (rotateY,rotateX,rotateZ),
+   eases toward the viewer as it reaches the middle of the screen, and follows the pointer on devices that have one.
+   Children with --z float at their own depth. Without motion (prefers-reduced-motion) the resting pose stays still. */
+[data-d3]{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+[data-d3].live{transition:transform .12s linear}
+[data-d3] [style*="--z"]{transform:translateZ(calc(var(--z) * 1px));transform-style:preserve-3d}
+.mail[data-d3]{overflow:visible;box-shadow:0 50px 90px -30px color-mix(in srgb,var(--ink) 35%,transparent)}
+.mail[data-d3] .mhead{background:var(--paper);border-radius:18px 18px 0 0}
+.mail[data-d3] .story{background:var(--paper);border-radius:12px;padding:14px 14px;margin-inline:-14px;box-shadow:0 18px 30px -22px color-mix(in srgb,var(--ink) 45%,transparent)}
+.pdf[data-d3]{background:transparent;border:0;box-shadow:none}
+.pdf[data-d3]::after{display:none}
+.pdf[data-d3] img{position:relative;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.pdf .sheet{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.pdf .sheet:nth-child(1){translate:22px 18px}.pdf .sheet:nth-child(2){translate:11px 9px}
+.shot[data-d3]{overflow:visible;box-shadow:0 60px 100px -40px color-mix(in srgb,var(--ink) 45%,transparent)}
+.shotimg{position:relative;transform-style:preserve-3d;border-radius:0 0 14px 14px;transform:translateZ(1px)}
+.shot[data-d3] .chrome{transform:translateZ(1px)}
+.shotimg>img:first-child{border-radius:0 0 14px 14px}
+.shot .pop{position:absolute;left:14.1%;width:71.9%;height:auto;border-radius:9px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);pointer-events:none}
+.shot .pop.kpi{top:20.5%}
+.shot .pop.neg{top:64.8%;border-radius:8px;box-shadow:0 40px 60px -20px rgba(236,70,71,.45),0 0 0 1px rgba(236,70,71,.25)}
+.route[data-d3] .stop{transform:translateZ(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.route[data-d3].in .stop{transform:translateZ(22px)}
+.route[data-d3].in .stop:nth-of-type(2){transition-delay:.15s}.route[data-d3].in .stop:nth-of-type(3){transition-delay:.3s}.route[data-d3].in .stop:nth-of-type(4){transition-delay:.45s}
+.route[data-d3] .stop::before{background:radial-gradient(circle at 35% 30%,#fff7b8 0 18%,var(--mark) 48%,#c9a400 100%);box-shadow:0 10px 16px -6px rgba(0,0,0,.45)}
+.route[data-d3]::before,.route[data-d3] .fill{box-shadow:0 8px 14px -6px rgba(0,0,0,.35)}
+@media(max-width:780px){.shot .pop.kpi{display:none}}
+</style>
+
 <section class="band how" id="how">
   <div class="wrap">
     <h2 class="rv">Չորս քայլ, և մամուլը Ձեզ է հասնում ինքը</h2>
-    <div class="route" id="route">
+    <div class="route" id="route" data-d3="0,8,0">
       <span class="fill" aria-hidden="true"></span>
       <div class="stop rv"><h3>Գրանցվեք</h3><p>Ստեղծեք օգտանուն և նշեք, թե ում կամ ինչի մասին եք ուզում իմանալ՝ անձ, կազմակերպություն կամ երկուսը։</p></div>
       <div class="stop rv"><h3>Հաստատեք</h3><p>Ցույց ենք տալիս վերջին 30 օրվա հիշատակումները, դուք նշում եք՝ որոնք են իսկապես Ձեր մասին։</p></div>
@@ -299,17 +329,18 @@ form.cform .btn{grid-column:auto;margin-top:0}
         <li>Հղում յուրաքանչյուր բնօրինակին</li>
       </ul>
     </div>
-    <div class="mail rv">
-      <div class="mhead"><b>Մամուլը Ձեր մասին · երեկ</b>MamulAI · 08:00 · email և Telegram</div>
+    <div class="mail rv" data-d3="-12,6,0">
+      <div class="mhead" style="--z:18"><b>Մամուլը Ձեր մասին · երեկ</b>MamulAI · 08:00 · email և Telegram</div>
       <div class="mbody">
-        <p class="count"><strong>12 հիշատակում</strong> 9 աղբյուրում</p>
+        <div class="dlayer" style="--z:46"><p class="count"><strong>12 հիշատակում</strong> 9 աղբյուրում</p>
         <div class="bar" id="bar" role="img" aria-label="7 չեզոք, 3 դրական, 2 քննադատական">
           <i style="width:58.3%;background:var(--blue)"></i><i style="width:25%;background:var(--green)"></i><i style="width:16.7%;background:var(--red)"></i>
         </div>
         <div class="legend"><span style="color:var(--blue)">Չեզոք 7</span><span style="color:var(--green)">Դրական 3</span><span style="color:var(--red)">Քննադատական 2</span></div>
-        <div class="story"><h4><span class="tag t-neg">Քննադատական</span>Հարցեր գերատեսչության գնումների վերաբերյալ</h4><p>Պատգամավորը հարցադրում է արել երկու մրցույթի մասին։ Տարածել է 6 աղբյուր։</p></div>
-        <div class="story"><h4><span class="tag t-pos">Դրական</span>Նոր ծրագիր գյուղացիական տնտեսությունների համար</h4><p>Ներկայացվել են դրամաշնորհների պայմանները։ Տարածել է 4 աղբյուր։</p></div>
-        <div class="story"><h4><span class="tag t-neu">Չեզոք</span>Հարցազրույց մարզային ճանապարհների մասին</h4><p>Քննարկվել են ժամկետներն ու ֆինանսավորումը։ 1 աղբյուր։</p></div>
+        </div>
+        <div class="story" style="--z:78"><h4><span class="tag t-neg">Քննադատական</span>Հարցեր գերատեսչության գնումների վերաբերյալ</h4><p>Պատգամավորը հարցադրում է արել երկու մրցույթի մասին։ Տարածել է 6 աղբյուր։</p></div>
+        <div class="story" style="--z:34"><h4><span class="tag t-pos">Դրական</span>Նոր ծրագիր գյուղացիական տնտեսությունների համար</h4><p>Ներկայացվել են դրամաշնորհների պայմանները։ Տարածել է 4 աղբյուր։</p></div>
+        <div class="story" style="--z:22"><h4><span class="tag t-neu">Չեզոք</span>Հարցազրույց մարզային ճանապարհների մասին</h4><p>Քննարկվել են ժամկետներն ու ֆինանսավորումը։ 1 աղբյուր։</p></div>
       </div>
     </div>
   </div>
@@ -340,7 +371,7 @@ form.cform .btn{grid-column:auto;margin-top:0}
 </style>
 <section class="band" id="weekly">
   <div class="wrap pgrid">
-    <div class="pdf rv"><img src="img/report.webp" width="1100" height="963" loading="lazy" alt="Շաբաթական PDF հաշվետվության իրական էջ՝ օրինակային տվյալներով. նյութերն ըստ օրերի, տոնայնություն, ամենաակտիվ աղբյուրները"></div>
+    <div class="pdf rv" data-d3="20,10,-3"><i class="sheet" style="--z:-70" aria-hidden="true"></i><i class="sheet" style="--z:-35" aria-hidden="true"></i><img style="--z:1" src="img/report.webp" width="1100" height="963" loading="lazy" alt="Շաբաթական PDF հաշվետվության իրական էջ՝ օրինակային տվյալներով. նյութերն ըստ օրերի, տոնայնություն, ամենաակտիվ աղբյուրները"></div>
     <div class="rv">
       <h2>Երկուշաբթի առավոտյան՝ շաբաթը մեկ PDF-ում</h2>
       <p class="lead">Ամեն երկուշաբթի 09:00-ին ստանում եք գրաֆիկներով հաշվետվություն՝ Telegram-ով և email-ով։ Այն պատրաստ է ղեկավարությանը կամ թիմին փոխանցելու համար։</p>
@@ -402,8 +433,10 @@ form.cform .btn{grid-column:auto;margin-top:0}
       </ul>
     </div>
     <figure class="rv" style="margin:0">
-      <div class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>mamulai.github.io/cabinet</span></div>
-        <img src="img/cabinet.webp" width="1600" height="1093" loading="lazy" alt="MamulAI անձնական կաբինետ. հիշատակումների ցանկ՝ տոնայնությամբ, աղբյուրներով և ֆիլտրերով"></div>
+      <div class="shot" data-d3="-18,8,0"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>mamulai.github.io/cabinet</span></div>
+        <div class="shotimg"><img src="img/cabinet.webp" width="1600" height="1093" loading="lazy" alt="MamulAI անձնական կաբինետ. հիշատակումների ցանկ՝ տոնայնությամբ, աղբյուրներով և ֆիլտրերով">
+          <img class="pop kpi" style="--z:60" src="img/card-kpi.webp" width="1100" height="106" loading="lazy" alt="">
+          <img class="pop neg" style="--z:110" src="img/card-neg.webp" width="1100" height="180" loading="lazy" alt=""></div></div>
       <figcaption class="small" style="margin-top:12px">Իրական կաբինետ, անունն ու նյութերը հորինված են։</figcaption>
     </figure>
   </div>
@@ -897,5 +930,42 @@ footer a:hover{color:var(--nink)}
 }
 </script>
 
+
+<script>
+{
+  const els = [...document.querySelectorAll('[data-d3]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const st = new Map(els.map(el => [el, { pose: el.dataset.d3.split(',').map(Number), px: 0, py: 0, k: 1 }]));
+  const narrow = () => innerWidth < 780;
+  const draw = el => {
+    const s = st.get(el), m = narrow() ? .45 : 1;
+    const [ry, rx, rz] = s.pose.map(v => v * s.k * m);
+    el.style.transform = `perspective(1600px) rotateX(${rx - s.py * 7}deg) rotateY(${ry + s.px * 9}deg) rotateZ(${rz}deg)`;
+  };
+  const onScroll = () => {
+    const vh = innerHeight;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const d = Math.min(1, Math.abs(r.top + r.height / 2 - vh / 2) / vh);
+      st.get(el).k = still ? 1 : .4 + .6 * d;   // flattest when centred in the screen
+      draw(el);
+    });
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+  if (fine && !still) els.forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), s = st.get(el);
+      s.px = (e.clientX - r.left) / r.width * 2 - 1; s.py = (e.clientY - r.top) / r.height * 2 - 1;
+      el.classList.add('live'); draw(el);
+    });
+    el.addEventListener('pointerleave', () => { const s = st.get(el); s.px = s.py = 0; el.classList.remove('live'); draw(el); });
+  });
+}
+</script>
 </body>
 </html>
