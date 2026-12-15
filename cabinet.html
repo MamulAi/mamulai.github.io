@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>MamulAI · Իմ էջը</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<meta name="theme-color" content="#0c0c0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MamulAI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE a quiet reading room for one subscriber: what the press wrote about them, and their settings
@@ -62,6 +71,9 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 .switch{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
 .switch input{width:22px;height:22px;min-height:0;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.inst{display:flex;gap:12px;align-items:center;border:1px dashed var(--line,#d9d6cc);border-radius:12px;padding:12px 14px;margin:14px 0}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.in-tg header{padding-top:8px;padding-bottom:8px}.in-tg .logo{pointer-events:none}
 </style>
 </head>
 <body>
@@ -69,6 +81,11 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 
 <section class="card login" id="login" hidden>
   <h1>Մուտք Ձեր անձնական էջ</h1>
+  <div id="tglogin" hidden>
+    <p class="small">Մուտքի համար բոտը կուղարկի «Բացել իմ էջը» կոճակը։ Այն գործում է մեկ անգամ և մեկ ժամ։</p>
+    <button class="btn y" id="tgask" type="button">Ստանալ մուտքի կոճակը</button>
+    <p class="small" style="margin-top:14px">Կամ մուտք գործեք email-ով.</p>
+  </div>
   <p class="small">Գրեք այն email-ը, որով գրանցվել եք։ Կուղարկենք մուտքի հղում, գաղտնաբառ պետք չէ։ Մուտքը հասանելի է հայտը հաստատելուց հետո։</p>
   <label>Email<input id="em" type="email" autocomplete="email"></label>
   <button class="btn y" id="send">Ուղարկել մուտքի հղում</button>
@@ -110,6 +127,67 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
   const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 4], org: ['Կազմակերպություն', 10] };
+  const tgApp = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+  if (tgApp) {
+    tgApp.ready(); tgApp.expand();
+    document.documentElement.classList.add('in-tg');
+    try { tgApp.setHeaderColor('#0c0c0c'); tgApp.setBackgroundColor(getComputedStyle(document.body).backgroundColor); } catch (_) {}
+    $('tglogin').hidden = false;
+    $('tgask').addEventListener('click', () => { tgApp.openTelegramLink('https://t.me/MamulAI_bot?start=ej'); tgApp.close(); });
+  }
+  // The bot's "Բացել իմ էջը" button carries a one-time sign-in token (?th=...): sign in without email.
+  const th = new URLSearchParams(location.search).get('th');
+  if (th) {
+    history.replaceState(null, '', location.pathname);
+    sb.auth.verifyOtp({ token_hash: th, type: 'magiclink' }).then(({ error }) => {
+      if (error) $('lmsg').textContent = 'Մուտքի կոճակն արդեն օգտագործվել է կամ հնացել է։ Ստացեք նորը բոտից՝ /ej։';
+    });
+  }
+  // Installable app and push notifications
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  let installEvt = null;
+  if ('serviceWorker' in navigator && !tgApp) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (s) renderSettings(); });
+  addEventListener('appinstalled', () => { installEvt = null; if (s) renderSettings(); });
+  const b64ToBytes = b => { const p = '='.repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+  let pushOn = false;
+  async function pushState() {
+    if (!canPush) return false;
+    const reg = await navigator.serviceWorker.getRegistration('/');
+    const sub = reg && await reg.pushManager.getSubscription();
+    return !!sub && Notification.permission === 'granted';
+  }
+  function deviceHtml() {
+    const installed = standalone ? '<p class="small">Հավելվածը տեղադրված է այս սարքում։</p>'
+      : installEvt ? `<div class="inst"><img src="/img/icon-192.png" alt=""><div style="flex:1"><b>MamulAI-ը գլխավոր էկրանին</b><br><span class="small">Բացվում է որպես առանձին հավելված, առանց բրաուզերի։</span></div><button class="btn y sm" id="install" type="button">Տեղադրել</button></div>`
+      : isIOS ? `<div class="inst"><img src="/img/icon-192.png" alt=""><div><b>Ավելացրեք MamulAI-ը գլխավոր էկրանին</b><br><span class="small">Safari-ում սեղմեք «Կիսվել» կոճակը, ապա «Ավելացնել գլխավոր էկրանին»։ Ծանուցումները iPhone-ում աշխատում են միայն այդ դեպքում։</span></div></div>`
+      : `<div class="inst"><img src="/img/icon-192.png" alt=""><div><b>Ավելացրեք MamulAI-ը գլխավոր էկրանին</b><br><span class="small">Բրաուզերի ընտրացանկում ընտրեք «Տեղադրել հավելվածը» կամ «Ավելացնել գլխավոր էկրանին»։</span></div></div>`;
+    const push = !canPush || (isIOS && !standalone) ? ''
+      : `<label class="switch"><input type="checkbox" id="push" ${pushOn ? 'checked' : ''}>
+          <span><b>Ծանուցումներ այս սարքում</b><br><span class="small">Նոր հիշատակումները և առավոտյան ամփոփումը կհայտնվեն հեռախոսի կամ համակարգչի ծանուցումներում։</span></span></label>`;
+    return `<h2 style="margin-top:18px">Այս սարքը</h2>${installed}${push}<p id="dmsg" class="small msg" role="status"></p>`;
+  }
+  async function setPush(on) {
+    const msg = t => { const m = $('dmsg'); if (m) m.textContent = t; };
+    try {
+      const reg = await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+      if (on) {
+        if (await Notification.requestPermission() !== 'granted') { msg('Ծանուցումները արգելված են բրաուզերի կարգավորումներում։'); return false; }
+        const { data: key, error: kerr } = await sb.rpc('vapid_public');
+        if (kerr || !key) { msg('Ծանուցումները դեռ պատրաստ չեն։ Փորձեք մի փոքր ուշ։'); return false; }
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
+        const j = sub.toJSON();
+        const { data: ok, error } = await sb.rpc('my_add_push', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ua: navigator.userAgent });
+        if (error || !ok) { msg('Չհաջողվեց միացնել։'); return false; }
+        msg('Ծանուցումները միացված են այս սարքում։'); return true;
+      }
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) { await sb.rpc('my_remove_push', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); }
+      msg('Ծանուցումները անջատված են այս սարքում։'); return false;
+    } catch (_) { msg('Չհաջողվեց։ Ստուգեք բրաուզերի թույլտվությունները։'); return false; }
+  }
   const ERR = { recipient_limit: 'Ձեր փաթեթի ստացողների սահմանը լրացել է։', bad_email: 'Email-ը սխալ է գրված։', plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
   const errText = e => ERR[Object.keys(ERR).find(k => (e?.message || '').includes(k))] || 'Չհաջողվեց։ Փորձեք կրկին։';
   const day = d => new Date(d).toLocaleString('hy-AM', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -233,7 +311,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   function recipientsHtml() {
     const lim = RLIM[s.plan] || 1, rec = s.recipients || [];
     if (lim < 2) return '<p class="small">Անհատական փաթեթում ամփոփումները ստանում եք միայն դուք։ Գործընկերներին ավելացնելու համար ընտրեք Թիմ կամ Կազմակերպություն փաթեթը (գրեք բոտին /contact)։</p>';
-    return `<p class="small">Ամփոփումները և նոր հիշատակումները կստանան նաև ձեր ավելացրած մարդիկ՝ email-ով և/կամ Telegram-ով։ Ձեր փաթեթում՝ մինչև ${lim} ստացող, ներառյալ դուք (${rec.length + 1} / ${lim})։</p>
+    return `<p class="small">Ամփոփումները և նոր հիշատակումները կստանան նաև Ձեր ավելացրած մարդիկ՝ email-ով և/կամ Telegram-ով։ Ձեր փաթեթում՝ մինչև ${lim} ստացող, ներառյալ դուք (${rec.length + 1} / ${lim})։</p>
       ${rec.map(r => `<div class="name"><div><b>${esc(r.name)}</b> <span class="small">${r.email ? esc(r.email) : 'առանց email-ի'} · ${r.tg ? 'Telegram-ը միացված է' : 'Telegram-ը միացված չէ'}</span>
         ${r.tg ? '' : `<div class="small">Telegram-ով ստանալու համար ուղարկեք այս հղումը՝ <a href="${inviteLink(r.code)}" target="_blank" rel="noopener">${inviteLink(r.code)}</a> <button class="btn sm" data-copy="${inviteLink(r.code)}">Պատճենել</button></div>`}</div>
         <button class="btn sm r" data-rdel="${esc(r.code)}">Հեռացնել</button></div>`).join('')}
@@ -250,17 +328,19 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       <label class="switch"><input type="checkbox" id="alerts" ${on ? 'checked' : ''}>
         <span><b>Նոր հիշատակումների ծանուցումներ Telegram-ով</b><br><span class="small">Նոր նյութը գալիս է հայտնաբերվելուն պես, օրական մի քանի անգամ։ Քննադատական նյութերը, որտեղ դուք հիմնական թեման եք, նշվում են որպես շտապ։ 23:00–08:00 չեն գալիս։ Անջատելու դեպքում կստանաք միայն առավոտյան 08:00-ի ամփոփումը։</span></span></label>
       <label class="switch"><input type="checkbox" id="mail" ${mail ? 'checked' : ''}>
-        <span><b>Առավոտյան ամփոփում email-ով</b><br><span class="small">Ամեն առավոտ 08:00-ին նույն ամփոփումը, ինչ Telegram-ում, գալիս է նաև ձեր email-ին։</span></span></label>
+        <span><b>Առավոտյան ամփոփում email-ով</b><br><span class="small">Ամեն առավոտ 08:00-ին նույն ամփոփումը, ինչ Telegram-ում, գալիս է նաև Ձեր email-ին։</span></span></label>
       <p id="smsg" class="small msg" role="status"></p>
+      ${tgApp ? '' : deviceHtml()}
       <h2 style="margin-top:18px">Ստացողներ</h2>
       ${recipientsHtml()}
       <h2 style="margin-top:18px">Կոնտակտներ</h2>
       <p class="small">Email-ը, հեռախոսը կամ փաթեթը փոխելու համար գրեք @MamulAI_bot-ին <code>/contact</code> հրամանով, և մենք կթարմացնենք նույն օրը։</p>
       <h2 style="margin-top:18px">Վճարում</h2>
-      <p class="small">Քարտով առցանց վճարումը շուտով կհասանելի լինի այստեղ։ Մինչ այդ վճարման մասին կտեղեկացնենք Telegram-ով։</p>`;
+      <p class="small">Քարտով առցանց վճարումը շուտով կհասանելի լինի այստեղ։ Մինչ այդ վճարման մասին կտեղեկացնենք Telegram-ով։</p>`;    if (!tgApp) pushState().then(v => { pushOn = v; const c = $('push'); if (c) c.checked = v; }).catch(() => {});
   }
 
   $('app').addEventListener('click', async e => {
+    if (e.target.id === 'install' && installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; renderSettings(); return; }
     const t = e.target;
     if (t.dataset.v) {
       view = t.dataset.v;
@@ -326,6 +406,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       if (!error) s.notify = { ...(s.notify || {}), email: on_ };
       return;
     }
+    if (e.target.id === 'push') { const want = e.target.checked; e.target.disabled = true; pushOn = await setPush(want); e.target.checked = pushOn; e.target.disabled = false; return; }
     if (e.target.id === 'pick') return choose(+e.target.value);
     if (['fName', 'fTone', 'fDays'].includes(e.target.id)) renderFeed();
   });

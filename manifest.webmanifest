@@ -1,0 +1,16 @@
+{
+  "name": "MamulAI · Մամուլի մոնիթորինգ",
+  "short_name": "MamulAI",
+  "description": "Ինչ է գրում մամուլը Ձեր մասին՝ ամեն առավոտ և անմիջապես կարևոր նյութերի դեպքում։",
+  "lang": "hy",
+  "start_url": "/cabinet.html?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#0c0c0c",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
