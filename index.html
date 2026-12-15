@@ -200,9 +200,14 @@ a{color:inherit}
 .check .lead{color:var(--nmute);font-size:18px;margin-top:16px;max-width:44ch}
 form.cform{display:block;background:none;border:0;border-radius:0;padding:0;margin-top:30px}
 form.cform .btn{grid-column:auto;margin-top:0}
-.cform label{display:block;font-size:15px;font-weight:600;color:var(--nink);margin-bottom:10px}
-.crow{display:flex;gap:10px;flex-wrap:wrap}
-.crow input{flex:1 1 240px;min-height:56px;font-size:17px}
+.cform label{display:block;font-size:clamp(18px,1.6vw,21px);font-weight:700;line-height:1.35;color:var(--nink);margin-bottom:14px}
+.crow{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;background:#161616;border:2px solid var(--mark);border-radius:999px;
+  box-shadow:0 0 0 6px rgba(255,223,46,.12),0 20px 60px rgba(255,223,46,.14);transition:box-shadow .2s}
+.crow:focus-within{box-shadow:0 0 0 8px rgba(255,223,46,.22),0 20px 60px rgba(255,223,46,.2)}
+.crow input{flex:1 1 auto;min-width:0;min-height:56px;font-size:18px;background:transparent;border:0;padding:0 16px;color:var(--nink)}
+.crow input:focus-visible{outline:none}
+.crow .btn{min-height:56px;padding:0 30px;font-size:17px;box-shadow:none;border-color:var(--mark)}
+@media(max-width:420px){.crow input{font-size:16px;padding:0 10px}.crow .btn{padding:0 18px}}
 .hero .trial{margin-top:22px}
 .cres{position:absolute;inset:0;z-index:3;background:#141414;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center;animation:cin .35s ease-out}
 .cres[hidden]{display:none}
@@ -771,6 +776,7 @@ footer a:hover{color:var(--nink)}
     document.getElementById('statSrcL').textContent = `աղբյուր՝ ${a} կայք, ${t} Telegram և ${y} YouTube ալիք`;
   }).catch(() => {});
   const cres = document.getElementById('cres');
+  if (matchMedia('(max-width:480px)').matches) document.getElementById('cq').placeholder = 'Անուն Ազգանուն';
   document.querySelectorAll('.chips button').forEach(c => c.addEventListener('click', () => {
     document.getElementById('cq').value = c.dataset.q;
     document.getElementById('cform').requestSubmit();
