@@ -127,7 +127,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
-  const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 4], org: ['Կազմակերպություն', 10] };
+  const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 5], org: ['Կազմակերպություն', 15] };
   const tgApp = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
   if (tgApp) {
     tgApp.ready(); tgApp.expand();
@@ -238,7 +238,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   }
 
   function header() {
-    const [plan, lim] = PLAN[s.plan] || ['—', 10];
+    const [plan, lim] = PLAN[s.plan] || ['—', 15];
     $('hello').textContent = 'Բարև, ' + s.username;
     const paid = s.paid_until ? new Date(s.paid_until) : null;
     const left = paid ? Math.ceil((paid - Date.now()) / 864e5) : null;
@@ -286,7 +286,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   }
 
   function renderNames() {
-    const [plan, lim] = PLAN[s.plan] || ['—', 10];
+    const [plan, lim] = PLAN[s.plan] || ['—', 15];
     const pend = changes.filter(c => c.status === 'pending');
     const canAdd = s.names.length + pend.filter(c => c.action === 'add').length < lim;
     $('names').innerHTML = `<h2>Ձեր անունները</h2>
@@ -307,7 +307,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       <button class="btn y">${act === 'add' ? 'Ուղարկել' : 'Ուղարկել ուղղումը'}</button>
     </form>`;
 
-  const RLIM = { individual: 1, team: 4, org: 10 };
+  const RLIM = { individual: 1, team: 5, org: 15 };
   const inviteLink = c => 'https://t.me/MamulAI_bot?start=r_' + c;
   function recipientsHtml() {
     const lim = RLIM[s.plan] || 1, rec = s.recipients || [];

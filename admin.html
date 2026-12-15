@@ -99,12 +99,12 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   let view = 'new', signups = [], mentions = [], sources = null;
   // plan, period and the monthly or yearly amount this subscriber pays (launch price for the first 25)
-  const PRICE = { individual: [19900, 25900], team: [34900, 44900], org: [69900, 89900] };
+  const PRICE = { individual: [12900, 14900], team: [19900, 24900], org: [39900, 49900] };
   const planCell = s => {
     const [launch, base] = PRICE[s.plan] || [0, 0], m = s.launch_price ? launch : base, y = s.period === 'year';
     return `<b>${esc({ individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' }[s.plan] || '—')}</b>`
       + `<div class="small">${(y ? m * 10 : m).toLocaleString('en-US')} ֏ / ${y ? 'տարի' : 'ամիս'}${s.launch_price ? ' · մեկնարկային' : ''}</div>`
-      + `<div class="small">${(s.names || []).length} / ${({ individual: 1, team: 4, org: 10 })[s.plan] || 10} անուն · ${1 + (s.recipients || []).length} ստացող</div>`
+      + `<div class="small">${(s.names || []).length} / ${({ individual: 1, team: 5, org: 15 })[s.plan] || 15} անուն · ${1 + (s.recipients || []).length} ստացող</div>`
       + trialLine(s);
   };
   const today = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);  // Yerevan date
@@ -171,7 +171,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     const rows = signups.filter(s => s.status === view && (!q || JSON.stringify([s.username, s.email, s.phone, s.org_name, s.names]).toLowerCase().includes(q)));
     $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Փաթեթ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
       <tr data-id="${s.id}"><td data-l="#">${s.id}<div class="small">${esc(fmt(s.created_at))}</div></td>
-      <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}${s.launch_price ? ' · մեկնարկային գին' : ''} · ${(s.names || []).length}/${({individual:1,team:4,org:10})[s.plan] || 10} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
+      <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}${s.launch_price ? ' · մեկնարկային գին' : ''} · ${(s.names || []).length}/${({individual:1,team:5,org:15})[s.plan] || 15} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
         ${s.subscriber_type === 'org' ? `<div class="small">${esc(s.org_name)} · ՀՎՀՀ ${esc(s.tin)}</div>` : ''}</td>
       <td data-l="Փաթեթ">${planCell(s)}</td>
       <td data-l="Ում է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
@@ -195,7 +195,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     e.preventDefault();
     const f = e.target, id = +f.dataset.id, old = signups.find(x => x.id === id);
     const v = { email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim(), plan: f.plan.value, period: f.period.value };
-    const lim = { individual: 1, team: 4, org: 10 }[v.plan];
+    const lim = { individual: 1, team: 5, org: 15 }[v.plan];
     if ((old.names || []).length > lim) { f.querySelector('.emsg').textContent = `Այս փաթեթում առավելագույնը ${lim} անուն է, իսկ բաժանորդն ունի ${old.names.length}։ Նախ հեռացրեք ավելորդները։`; return; }
     if (v.email !== (old.email || '').toLowerCase()) v.auth_ready = false;  // the engine makes a sign-in account for the new email
     const { error } = await sb.from('signups').update(v).eq('id', id);
