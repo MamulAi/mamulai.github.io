@@ -74,6 +74,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 .inst{display:flex;gap:12px;align-items:center;border:1px dashed var(--line,#d9d6cc);border-radius:12px;padding:12px 14px;margin:14px 0}
 .inst img{width:44px;height:44px;border-radius:10px;flex:none}
 .in-tg header{padding-top:8px;padding-bottom:8px}.in-tg .logo{pointer-events:none}
+.decl{background:#fff1c2;color:#7a4f00;border-radius:999px;padding:1px 8px;font-weight:700}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   <section id="feed">
     <div class="filters">
       <select id="fName" aria-label="Անուն"></select>
-      <select id="fTone" aria-label="Տոն"><option value="">Բոլոր տոները</option><option value="neg">Քննադատական</option><option value="neu">Չեզոք</option><option value="pos">Դրական</option></select>
+      <select id="fTone" aria-label="Տոն և թեմա"><option value="">Բոլոր նյութերը</option><option value="decl">Հայտարարագիր և գույք</option><option value="neg">Քննադատական</option><option value="neu">Չեզոք</option><option value="pos">Դրական</option></select>
       <select id="fDays" aria-label="Ժամանակահատված"><option value="1">Վերջին 24 ժամ</option><option value="7" selected>Վերջին 7 օր</option><option value="30">Վերջին 30 օր</option></select>
     </div>
     <div id="list"></div>
@@ -228,7 +229,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     s = subs.find(x => x.id === id); $('pick').value = id;
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
     const [m, c] = await Promise.all([
-      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,created_at,articles(title,url,source)')
+      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,topic,created_at,articles(title,url,source)')
         .eq('signup_id', id).gte('created_at', since).or('relevant.is.true,relevant.is.null').order('id', { ascending: false }).limit(2000),
       sb.from('name_changes').select('id,action,idx,name,status,created_at').eq('signup_id', id).order('id', { ascending: false }).limit(20)
     ]);
@@ -269,12 +270,12 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   function renderFeed() {
     const days = +$('fDays').value, nm = $('fName').value, tone = $('fTone').value;
     const ms = mentions.filter(m => Date.now() - new Date(m.created_at) < days * 864e5 && (!nm || m.subject === nm));
-    const groups = stories(ms).filter(g => !tone || g[0].sentiment === tone);
+    const groups = stories(ms).filter(g => !tone || (tone === 'decl' ? g.some(x => x.topic === 'decl') : g[0].sentiment === tone));
     $('list').innerHTML = groups.length ? groups.map(g => {
       const m = g.find(x => x.role === 'main') || g[0], a = m.articles || {};
       const others = g.filter(x => x !== m);
       return `<article class="story ${esc(m.sentiment)}">
-        <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span><span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
+        <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>${g.some(x => x.topic === 'decl') ? '<span class="decl">Հայտարարագիր և գույք</span>' : ''}<span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
         <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
         ${m.summary ? `<p style="margin:0">${esc(m.summary)}</p>` : ''}
         <div class="row"><span class="small">${esc(host(a.source))}${others.length ? ` և ևս ${others.length} աղբյուր` : ''}</span>
