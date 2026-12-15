@@ -256,7 +256,7 @@ form.cform .btn{grid-column:auto;margin-top:0}
    eases toward the viewer as it reaches the middle of the screen, and follows the pointer on devices that have one.
    Children with --z float at their own depth. Without motion (prefers-reduced-motion) the resting pose stays still. */
 [data-d3]{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-[data-d3].live{transition:transform .12s linear}
+[data-d3].d3-live{transition:transform .12s linear}
 [data-d3] [style*="--z"]{transform:translateZ(calc(var(--z) * 1px));transform-style:preserve-3d}
 .mail[data-d3]{overflow:visible;box-shadow:0 50px 90px -30px color-mix(in srgb,var(--ink) 35%,transparent)}
 .mail[data-d3] .mhead{background:var(--paper);border-radius:18px 18px 0 0}
@@ -961,9 +961,9 @@ footer a:hover{color:var(--nink)}
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect(), s = st.get(el);
       s.px = (e.clientX - r.left) / r.width * 2 - 1; s.py = (e.clientY - r.top) / r.height * 2 - 1;
-      el.classList.add('live'); draw(el);
+      el.classList.add('d3-live'); draw(el);
     });
-    el.addEventListener('pointerleave', () => { const s = st.get(el); s.px = s.py = 0; el.classList.remove('live'); draw(el); });
+    el.addEventListener('pointerleave', () => { const s = st.get(el); s.px = s.py = 0; el.classList.remove('d3-live'); draw(el); });
   });
 }
 </script>
