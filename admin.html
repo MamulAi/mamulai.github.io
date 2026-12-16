@@ -203,6 +203,8 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     const v = { email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim(), plan: f.plan.value, period: f.period.value };
     const lim = { individual: 1, team: 5, org: 15 }[v.plan];
     if ((old.names || []).length > lim) { f.querySelector('.emsg').textContent = `Այս փաթեթում առավելագույնը ${lim} անուն է, իսկ բաժանորդն ունի ${old.names.length}։ Նախ հեռացրեք ավելորդները։`; return; }
+    const rc = (old.recipients || []).length + 1;  // the subscriber plus added recipients
+    if (rc > lim) { f.querySelector('.emsg').textContent = `Այս փաթեթում առավելագույնը ${lim} ստացող է, իսկ բաժանորդն ունի ${rc}։ Թող բաժանորդը նախ իր անձնական էջից հեռացնի ավելորդ ստացողներին։`; return; }
     if (v.email !== (old.email || '').toLowerCase()) v.auth_ready = false;  // the engine makes a sign-in account for the new email
     const { error } = await sb.from('signups').update(v).eq('id', id);
     if (error) { f.querySelector('.emsg').textContent = 'Չհաջողվեց պահել։'; return; }
