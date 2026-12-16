@@ -110,6 +110,12 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
   const today = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);  // Yerevan date
   const trialLine = s => (s.suspended ? '<div class="small" style="color:var(--red,#e0372b);font-weight:700">Դադարեցված է (ժամկետն անցել է)</div>' : '') + trialDate(s);
   const trialDate = s => {
+    const paid = s.paid_until && (!s.trial_until || s.paid_until >= s.trial_until);
+    if (paid) {
+      const pl = Math.round((new Date(s.paid_until) - new Date(today())) / 864e5);
+      return `<div class="small" style="color:${pl >= 0 ? 'var(--green,#11804a)' : 'var(--red,#e0372b)'}">`
+        + (pl >= 0 ? `Վճարված է մինչև ${esc(new Date(s.paid_until).toLocaleDateString('hy-AM'))} (${pl} օր)` : `Վճարված ժամկետն ավարտվել է ${esc(new Date(s.paid_until).toLocaleDateString('hy-AM'))}`) + '</div>';
+    }
     if (!s.trial_until) return '';
     const left = Math.round((new Date(s.trial_until) - new Date(today())) / 864e5);
     return `<div class="small" style="color:${left >= 0 ? 'var(--green,#11804a)' : 'var(--red,#e0372b)'}">`
