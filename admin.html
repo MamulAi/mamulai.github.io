@@ -248,13 +248,18 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     const email = $('em').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) { $('lmsg').textContent = 'Գրեք ճիշտ email։'; return; }
     $('send').disabled = true;
-    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.github.io' + location.pathname } });
     $('send').disabled = false;
     $('lmsg').textContent = error ? 'Չհաջողվեց ուղարկել։ Միայն ադմինի email-ը կարող է մուտք գործել, իսկ հաճախակի փորձերը սահմանափակված են (սպասեք մի քանի րոպե)։' : 'Հղումն ուղարկված է։ Բացեք նամակը այս բրաուզերում։';
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
 
-  sb.auth.onAuthStateChange((_ev, session) => {
+  sb.auth.onAuthStateChange(async (_ev, session) => {
+    if (session) {
+      // a subscriber who lands here (e.g. from a sign-in link) goes to their own personal page
+      const { data, error } = await sb.rpc('is_admin');
+      if (!error && data === false) { location.replace('cabinet.html' + location.hash); return; }
+    }
     const on = !!session;
     $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on;
     $('who').textContent = on ? session.user.email : '';
