@@ -416,7 +416,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     const email = $('em').value.trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) { $('lmsg').textContent = 'Գրեք ճիշտ email։'; return; }
     $('send').disabled = true;
-    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.github.io' + location.pathname } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.am' + location.pathname } });
     $('send').disabled = false;
     $('lmsg').textContent = error
       ? (/rate|seconds/i.test(error.message) ? 'Նույն հասցեով մուտքի նամակ կարելի է խնդրել րոպեն մեկ անգամ։ Սպասեք 1 րոպե և փորձեք կրկին, կամ բացեք արդեն եկած նամակը։' : 'Այս email-ով հաստատված հաշիվ չկա։ Ստուգեք հասցեն կամ սպասեք հայտի հաստատմանը։')
