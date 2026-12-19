@@ -311,8 +311,8 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const inviteLink = c => 'https://t.me/MamulAI_bot?start=r_' + c;
   function recipientsHtml() {
     const lim = RLIM[s.plan] || 1, rec = s.recipients || [];
-    if (lim < 2) return '<p class="small">Անհատական փաթեթում ամփոփումները ստանում եք միայն դուք։ Գործընկերներին ավելացնելու համար ընտրեք Թիմ կամ Կազմակերպություն փաթեթը (գրեք բոտին /contact)։</p>';
-    return `<p class="small">Ամփոփումները և նոր հիշատակումները կստանան նաև Ձեր ավելացրած մարդիկ՝ email-ով և/կամ Telegram-ով։ Ձեր փաթեթում՝ մինչև ${lim} ստացող, ներառյալ դուք (${rec.length + 1} / ${lim})։</p>
+    if (lim < 2) return '<p class="small">Անհատական փաթեթում ամփոփումները ստանում եք միայն Դուք։ Գործընկերներին ավելացնելու համար ընտրեք Թիմ կամ Կազմակերպություն փաթեթը (գրեք բոտին /contact)։</p>';
+    return `<p class="small">Ամփոփումները և նոր հիշատակումները կստանան նաև Ձեր ավելացրած մարդիկ՝ email-ով և/կամ Telegram-ով։ Ձեր փաթեթում՝ մինչև ${lim} ստացող, ներառյալ Դուք (${rec.length + 1} / ${lim})։</p>
       ${rec.map(r => `<div class="name"><div><b>${esc(r.name)}</b> <span class="small">${r.email ? esc(r.email) : 'առանց email-ի'} · ${r.tg ? 'Telegram-ը միացված է' : 'Telegram-ը միացված չէ'}</span>
         ${r.tg ? '' : `<div class="small">Telegram-ով ստանալու համար ուղարկեք այս հղումը՝ <a href="${inviteLink(r.code)}" target="_blank" rel="noopener">${inviteLink(r.code)}</a> <button class="btn sm" data-copy="${inviteLink(r.code)}">Պատճենել</button></div>`}</div>
         <button class="btn sm r" data-rdel="${esc(r.code)}">Հեռացնել</button></div>`).join('')}
@@ -327,7 +327,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     const on = (s.notify || {}).instant !== false, mail = (s.notify || {}).email !== false;
     $('settings').innerHTML = `<h2>Կարգավորումներ</h2>
       <label class="switch"><input type="checkbox" id="alerts" ${on ? 'checked' : ''}>
-        <span><b>Նոր հիշատակումների ծանուցումներ Telegram-ով</b><br><span class="small">Նոր նյութը գալիս է հայտնաբերվելուն պես, օրական մի քանի անգամ։ Քննադատական նյութերը, որտեղ դուք հիմնական թեման եք, նշվում են որպես շտապ։ 23:00–08:00 չեն գալիս։ Անջատելու դեպքում կստանաք միայն առավոտյան 08:00-ի ամփոփումը։</span></span></label>
+        <span><b>Նոր հիշատակումների ծանուցումներ Telegram-ով</b><br><span class="small">Նոր նյութը գալիս է հայտնաբերվելուն պես, օրական մի քանի անգամ։ Քննադատական նյութերը, որտեղ Դուք հիմնական թեման եք, նշվում են որպես շտապ։ 23:00–08:00 չեն գալիս։ Անջատելու դեպքում կստանաք միայն առավոտյան 08:00-ի ամփոփումը։</span></span></label>
       <label class="switch"><input type="checkbox" id="mail" ${mail ? 'checked' : ''}>
         <span><b>Առավոտյան ամփոփում email-ով</b><br><span class="small">Ամեն առավոտ 08:00-ին նույն ամփոփումը, ինչ Telegram-ում, գալիս է նաև Ձեր email-ին։</span></span></label>
       <p id="smsg" class="small msg" role="status"></p>
@@ -419,7 +419,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.github.io' + location.pathname } });
     $('send').disabled = false;
     $('lmsg').textContent = error
-      ? (/rate|seconds/i.test(error.message) ? 'Չափազանց հաճախ եք փորձում։ Սպասեք մի քանի րոպե։' : 'Այս email-ով հաստատված հաշիվ չկա։ Ստուգեք հասցեն կամ սպասեք հայտի հաստատմանը։')
+      ? (/rate|seconds/i.test(error.message) ? 'Նույն հասցեով մուտքի նամակ կարելի է խնդրել րոպեն մեկ անգամ։ Սպասեք 1 րոպե և փորձեք կրկին, կամ բացեք արդեն եկած նամակը։' : 'Այս email-ով հաստատված հաշիվ չկա։ Ստուգեք հասցեն կամ սպասեք հայտի հաստատմանը։')
       : 'Հղումն ուղարկված է։ Բացեք նամակը և սեղմեք հղումը (ստուգեք նաև «Սպամ» թղթապանակը)։';
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });

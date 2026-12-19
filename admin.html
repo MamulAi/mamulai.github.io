@@ -250,7 +250,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     $('send').disabled = true;
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.github.io' + location.pathname } });
     $('send').disabled = false;
-    $('lmsg').textContent = error ? 'Չհաջողվեց ուղարկել։ Միայն ադմինի email-ը կարող է մուտք գործել, իսկ հաճախակի փորձերը սահմանափակված են (սպասեք մի քանի րոպե)։' : 'Հղումն ուղարկված է։ Բացեք նամակը այս բրաուզերում։';
+    $('lmsg').textContent = error ? (/rate|seconds/i.test(error.message) ? 'Նույն հասցեով մուտքի նամակ կարելի է խնդրել րոպեն մեկ անգամ։ Սպասեք 1 րոպե և փորձեք կրկին, կամ բացեք արդեն եկած նամակը։' : 'Չհաջողվեց ուղարկել։ Ստուգեք email-ը։') : 'Հղումն ուղարկված է։ Բացեք նամակը այս բրաուզերում։';
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
 
