@@ -258,7 +258,8 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     $('lmsg').textContent = 'Այս մուտքի հղումն արդեն օգտագործվել է կամ ժամկետանց է։ Խնդրեք նոր հղում և բացեք այն մեկ անգամ։';
     history.replaceState(null, '', location.pathname);
   }
-  sb.auth.onAuthStateChange(async (_ev, session) => {
+  sb.auth.onAuthStateChange((_ev, session) => setTimeout(() => onSession(session), 0));
+  async function onSession(session) {
     if (session) {
       // a subscriber who lands here (e.g. from a sign-in link) goes to their own personal page
       const { data, error } = await sb.rpc('is_admin');
@@ -268,7 +269,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on;
     $('who').textContent = on ? session.user.email : '';
     if (on) load();
-  });
+  }
   setInterval(() => { if (!$('app').hidden && !document.querySelector('tr.edit:not([hidden])')) load(); }, 60000);
 }
 </script>

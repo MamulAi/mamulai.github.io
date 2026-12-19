@@ -428,7 +428,8 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     $('lmsg').textContent = 'Այս մուտքի հղումն արդեն օգտագործվել է կամ ժամկետանց է։ Խնդրեք նոր հղում և բացեք այն մեկ անգամ։';
     history.replaceState(null, '', location.pathname);
   }
-  sb.auth.onAuthStateChange(async (_ev, session) => {
+  sb.auth.onAuthStateChange((_ev, session) => setTimeout(() => onSession(session), 0));
+  async function onSession(session) {
     if (session && !subs.length) {
       // the admin has no subscription: send them to the admin page
       const { data, error } = await sb.rpc('is_admin');
@@ -439,7 +440,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     $('who').textContent = on ? session.user.email : '';
     me = on ? (session.user.email || '').toLowerCase() : '';
     if (on && !subs.length) load();
-  });
+  }
 }
 </script>
 </body>
