@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<style id="fg">html{display:none}</style>
+<script>
+// do not let other sites show this page inside a frame (clickjacking); Telegram's own web app is allowed
+(function () {
+  var ok = self === top;
+  if (!ok) { try { var a = location.ancestorOrigins, o = a && a.length ? a[a.length - 1] : document.referrer;
+    ok = /^https:\/\/([a-z0-9-]+\.)?(telegram\.org|t\.me)(\/|$)/.test(o); } catch (e) {} }
+  if (ok) { var s = document.getElementById('fg'); if (s) s.remove(); } else { try { top.location = self.location.href; } catch (e) {} }
+})();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <title>MamulAI ադմին</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +56,7 @@ input,select,textarea{min-height:40px;border:1px solid var(--line);border-radius
 <section class="login" id="login" hidden>
   <h1>Մուտք</h1>
   <p class="small">Մուտքի հղումը կգա ադմինի email-ին։ Այլ հասցեներով մուտքն արգելված է։</p>
-  <label>Email<input id="em" type="email" autocomplete="email" value="santayour818@gmail.com"></label>
+  <label>Email<input id="em" type="email" autocomplete="email" placeholder="admin@…"></label>
   <button class="btn y" id="send">Ուղարկել մուտքի հղում</button>
   <p id="lmsg" class="small" role="status"></p>
 </section>
@@ -83,6 +94,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     <button class="btn" data-v="rejected" aria-pressed="false">Մերժված</button>
     <button class="btn" data-v="mentions" aria-pressed="false">Հիշատակումներ</button>
     <button class="btn" data-v="sources" aria-pressed="false">Աղբյուրներ</button>
+    <button class="btn" data-v="visits" aria-pressed="false">Այցելություններ</button>
     <input id="q" type="search" placeholder="Որոնում՝ օգտանուն, անուն, email" aria-label="Որոնում">
   </div>
   <div class="tbl" id="list"></div>
@@ -97,7 +109,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ST = { new: 'Սպասող', approved: 'Հաստատված', rejected: 'Մերժված' };
   const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
-  let view = 'new', signups = [], mentions = [], sources = null;
+  let view = 'new', signups = [], mentions = [], sources = null, visits = null;
   // plan, period and the monthly or yearly amount this subscriber pays (launch price for the first 25)
   const PRICE = { individual: [12900, 14900], team: [19900, 24900], org: [39900, 49900] };
   const planCell = s => {
@@ -154,6 +166,21 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
 
   function render() {
     const q = $('q').value.trim().toLowerCase();
+    if (view === 'visits') {
+      if (!visits) { $('list').innerHTML = '<div class="empty">Բեռնվում է…</div>'; sb.rpc('admin_views').then(r => { visits = r.data || []; render(); }); return; }
+      const PAGE = { '/': 'Գլխավոր', '/index.html': 'Գլխավոր', '/terms.html': 'Պայմաններ', '/privacy.html': 'Գաղտնիություն', '/refund.html': 'Վերադարձ', '/404': 'Չգտնված էջ (404)' };
+      const day0 = today(), ago = n => new Date(Date.parse(day0) - n * 864e5).toISOString().slice(0, 10);
+      const sum = rows => rows.reduce((a, r) => a + r.n, 0);
+      const group = (rows, key) => Object.entries(rows.reduce((a, r) => (a[key(r)] = (a[key(r)] || 0) + r.n, a), {})).sort((a, b) => b[1] - a[1]);
+      const days = group(visits, r => r.day).sort((a, b) => b[0].localeCompare(a[0]));
+      const refs = group(visits.filter(r => r.ref), r => r.ref).slice(0, 12);
+      const pages = group(visits, r => PAGE[r.path] || r.path).slice(0, 8);
+      $('list').innerHTML = `<p class="small" style="padding:0 14px">Այսօր՝ <b>${sum(visits.filter(r => r.day === day0))}</b> · 7 օրում՝ <b>${sum(visits.filter(r => r.day > ago(7)))}</b> · 30 օրում՝ <b>${sum(visits)}</b> այցելություն։ Հաշվում ենք առանց cookie-ի, ուստի նույն մարդու կրկնակի մուտքը նույնպես հաշվվում է։</p>
+        <table><thead><tr><th>Որտեղից են գալիս (30 օր)</th><th>Այց</th></tr></thead><tbody>${refs.map(([k, v]) => `<tr><td data-l="Աղբյուր">${esc(k.startsWith('utm:') ? 'Արշավ՝ ' + k.slice(4) : k)}</td><td data-l="Այց">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="small">Բոլորը եկել են ուղիղ կամ հղման աղբյուրն անհայտ է։</td></tr>'}</tbody></table>
+        <table><thead><tr><th>Էջ (30 օր)</th><th>Այց</th></tr></thead><tbody>${pages.map(([k, v]) => `<tr><td data-l="Էջ">${esc(k)}</td><td data-l="Այց">${v}</td></tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>Օր</th><th>Այց</th></tr></thead><tbody>${days.map(([k, v]) => `<tr><td data-l="Օր">${esc(new Date(k).toLocaleDateString('hy-AM'))}</td><td data-l="Այց">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="small">Դեռ այցելություններ չկան։</td></tr>'}</tbody></table>`;
+      return;
+    }
     if (view === 'sources') {
       if (!sources) { $('list').innerHTML = '<div class="empty">Բեռնվում է…</div>'; loadSources(); return; }
       const rows = sources.filter(r => !q || r.src.toLowerCase().includes(q));

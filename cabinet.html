@@ -4,10 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<style id="fg">html{display:none}</style>
+<script>
+// do not let other sites show this page inside a frame (clickjacking); Telegram's own web app is allowed
+(function () {
+  var ok = self === top;
+  if (!ok) { try { var a = location.ancestorOrigins, o = a && a.length ? a[a.length - 1] : document.referrer;
+    ok = /^https:\/\/([a-z0-9-]+\.)?(telegram\.org|t\.me)(\/|$)/.test(o); } catch (e) {} }
+  if (ok) { var s = document.getElementById('fg'); if (s) s.remove(); } else { try { top.location = self.location.href; } catch (e) {} }
+})();
+</script>
 <title>MamulAI · Իմ էջը</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0c0c0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,7 +88,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 </style>
 </head>
 <body>
-<header><a class="logo" href="./"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a><span style="color:#a5a29a">Իմ էջը</span><span class="who" id="who"></span><button class="btn sm" id="out" hidden>Ելք</button></header>
+<header><a class="logo" href="/"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a><span style="color:#a5a29a">Իմ էջը</span><span class="who" id="who"></span><button class="btn sm" id="out" hidden>Ելք</button></header>
 
 <section class="card login" id="login" hidden>
   <h1>Մուտք Ձեր անձնական էջ</h1>

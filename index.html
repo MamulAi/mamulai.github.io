@@ -9,10 +9,18 @@
 <meta property="og:url" content="https://mamulai.am/">
 <meta property="og:title" content="MamulAI · Ինչ է գրում մամուլը Ձեր մասին">
 <meta property="og:description" content="Հայկական կայքեր, Telegram և YouTube՝ մեկ առավոտյան ամփոփման մեջ։ Տոնայնություն, աղբյուրներ, շաբաթական PDF հաշվետվություն։">
-<meta property="og:image" content="https://mamulai.am/img/report.webp">
+<meta property="og:image" content="https://mamulai.am/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MamulAI. Ինչ է գրում մամուլը Ձեր մասին">
+<meta property="og:site_name" content="MamulAI">
+<meta property="og:locale" content="hy_AM">
+<meta name="twitter:image" content="https://mamulai.am/img/og.png">
+<link rel="canonical" href="https://mamulai.am/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffdf2e'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='40' fill='%23111'%3E%D5%84%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://pjflnxpitqzwrtrnnsda.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@700;800;900&family=Noto+Serif:wght@700;800;900&display=swap" rel="stylesheet">
@@ -640,6 +648,7 @@ form .btn{grid-column:1/-1;margin-top:4px}
     <form id="f" novalidate class="rv">
       <label>Օգտանուն<input id="fuser" name="fuser" autocomplete="username" required></label>
       <label>Հեռախոս<input id="fphone" name="fphone" type="tel" autocomplete="tel" placeholder="+374" required></label>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Կայք<input id="fsite" name="fsite" tabindex="-1" autocomplete="off"></label></div>
       <label class="full">Email<input id="femail" name="femail" type="email" autocomplete="email" required></label>
       <fieldset class="full seg plansel"><legend>Փաթեթ</legend>
         <label class="opt"><input type="radio" name="fplan" value="individual" checked> Անհատական<small>1 անուն</small></label>
@@ -921,10 +930,16 @@ footer a:hover{color:var(--nink)}
     const code = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
     const data = { link_code: code, username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, plan: form.fplan.value, period: bY.getAttribute('aria-pressed') === 'true' ? 'year' : 'month', org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
     const btn = form.querySelector('button[type=submit]');
+    if (document.getElementById('fsite').value) { msg.textContent = 'Հայտն ընդունված է։'; return; }  // honeypot filled: a bot
     btn.disabled = true; msg.textContent = 'Ուղարկվում է…';
     try {
       const r = await fetch(SB_URL + '/rest/v1/signups', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error();
+      if (!r.ok) {
+        const t = await r.text().catch(() => '');
+        if (t.includes('duplicate_signup')) { msg.textContent = 'Այս email-ով հայտն արդեն ստացել ենք և շուտով կհաստատենք։ Հարցերի համար գրեք info@mamulai.am։'; return; }
+        if (t.includes('too_many_signups')) { msg.textContent = 'Այս պահին շատ հայտեր կան։ Փորձեք մի քանի րոպեից կամ գրեք info@mamulai.am։'; return; }
+        throw new Error();
+      }
       form.reset(); nlist.innerHTML = ''; addRow(); orgf.hidden = true; syncPlan();
       msg.textContent = 'Հայտն ընդունված է։ Վերջին քայլը՝ միացրեք Telegram-ը, որ ամփոփումները ստանաք այնտեղ. ';
       const a = document.createElement('a');
@@ -972,6 +987,18 @@ footer a:hover{color:var(--nink)}
     el.addEventListener('pointerleave', () => { const s = st.get(el); s.px = s.py = 0; el.classList.remove('d3-live'); draw(el); });
   });
 }
+</script>
+<script>
+// visit counter: page and referring site only, no cookies, no IP, nothing personal
+try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {
+  let r = '';
+  try { const u = new URL(document.referrer); if (u.host !== location.host) r = u.host.replace(/^www\./, ''); } catch (e) {}
+  const q = new URLSearchParams(location.search), c = q.get('utm_source') || q.get('ref');
+  if (c) r = 'utm:' + c.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30);
+  fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/track_view', { method: 'POST', keepalive: true,
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p: (document.documentElement.dataset.page || location.pathname).toLowerCase(), r }) }).catch(() => {});
+} } catch (e) {}
 </script>
 </body>
 </html>

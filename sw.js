@@ -1,6 +1,6 @@
 // MamulAI service worker: makes the personal page installable, works offline with the last copy,
 // and shows push notifications sent by the engine.
-const CACHE = 'mamulai-v1';
+const CACHE = 'mamulai-v2';
 const SHELL = ['/cabinet.html', '/img/icon-192.png', '/img/badge-96.png'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', e => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
   }).catch(() => caches.match(e.request, { ignoreSearch: true })
-    .then(hit => hit || (e.request.mode === 'navigate' ? caches.match('/cabinet.html') : undefined))));
+    // offline: the cached copy of that same page; only the personal page falls back to its last copy
+    .then(hit => hit || (e.request.mode === 'navigate' && url.pathname.startsWith('/cabinet') ? caches.match('/cabinet.html') : Response.error()))));
 });
 
 self.addEventListener('push', e => {
