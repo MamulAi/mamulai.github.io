@@ -254,6 +254,10 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
 
+  if (/error_code=|error=/.test(location.hash)) {
+    $('lmsg').textContent = 'Այս մուտքի հղումն արդեն օգտագործվել է կամ ժամկետանց է։ Խնդրեք նոր հղում և բացեք այն մեկ անգամ։';
+    history.replaceState(null, '', location.pathname);
+  }
   sb.auth.onAuthStateChange(async (_ev, session) => {
     if (session) {
       // a subscriber who lands here (e.g. from a sign-in link) goes to their own personal page
