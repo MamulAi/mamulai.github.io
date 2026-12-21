@@ -333,7 +333,7 @@ form .btn{grid-column:1/-1;margin-top:4px}
   .links a[aria-current=page]{box-shadow:none;color:var(--mark)}
 }
 .nav .btn .bs{display:none}
-@media(max-width:780px){.nav .btn .bl{display:none}.nav .btn .bs{display:inline}.menu{padding:0 12px}.nav .wrap{gap:8px}.nav .logo{font-size:21px}.nav .btn{padding:0 14px;min-height:42px}.menu{min-height:42px}}
+@media(max-width:780px){.nav .btn .bl{display:none}.nav .btn .bs{display:inline}.menu{padding:0 12px}.nav .wrap{gap:8px}.nav .logo{font-size:21px}.nav .btn{padding:0 14px;min-height:42px}.menu{min-height:42px}.nav .logo{margin-right:auto}.nav .btn{order:2;margin-left:0}.menu{order:3;margin-left:0}}
 @media(max-width:340px){.menu{font-size:0;gap:0}}
 
 .phead{background:var(--night);color:var(--nink);position:relative;overflow:hidden;padding-block:clamp(44px,7vw,96px) clamp(40px,5vw,72px)}
