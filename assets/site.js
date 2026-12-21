@@ -1,0 +1,315 @@
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const items = [
+    ['07:12', 'Լրատվական կայք · 1 հիշատակում'],
+    ['07:40', 'Telegram ալիք · քննադատական'],
+    ['07:58', '6 աղբյուր միավորվեց մեկ պատմության մեջ'],
+    ['08:00', 'Առավոտյան ամփոփումն ուղարկված է'],
+    ['08:05', 'YouTube · նոր հարցազրույց'],
+    ['09:20', 'Լրատվական կայք · դրական'],
+    ['11:24', 'Շտապ ծանուցում · արագ տարածում']
+  ];
+  const row = items.map(([t, s]) => '<span><b>' + t + '</b>' + s + '</span>').join('');
+  if (document.getElementById('belt')) document.getElementById('belt').innerHTML = row + row;
+
+  const stories = [
+    ['Լրատվական կայք', '<mark>Արմենյանը</mark> հանդիպել է Սյունիքի համայնքների ղեկավարների հետ', 'neu'],
+    ['Telegram ալիք', 'Փորձագետը կասկածի տակ է դրել <mark>Արմենյանի</mark> ներկայացրած թվերը', 'neg'],
+    ['Լրատվական կայք', 'Կառավարությունը հավանություն է տվել <mark>Արմեն Արմենյանի</mark> զեկույցին', 'pos'],
+    ['YouTube', 'Ուղիղ եթեր. <mark>Արմենյանը</mark> պատասխանել է քաղաքացիների հարցերին', 'neu'],
+    ['Telegram ալիք', '<mark>Արմենյանի</mark> գերատեսչությունը չի պատասխանել լրագրողների հարցմանը', 'neg'],
+    ['Լրատվական կայք', '<mark>Արմեն Արմենյանը</mark> մասնակցել է նոր դպրոցի բացմանը', 'pos']
+  ];
+  const label = { pos: 'Դրական', neg: 'Քննադատական', neu: 'Չեզոք' };
+  const tally = { neu: 4, pos: 3, neg: 2 };
+  const feed = document.getElementById('feed');
+  if (feed) {
+  const kCount = document.getElementById('kCount');
+  const kSrc = document.getElementById('kSrc');
+  const tone = document.getElementById('tone').children;
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  let n = 0, mins = 9 * 60 + 14, count = 9, src = 7;
+  const pad = v => String(v).padStart(2, '0');
+
+  const paintTone = () => {
+    const total = tally.neu + tally.pos + tally.neg;
+    tone[0].style.width = (tally.neu / total * 100) + '%';
+    tone[1].style.width = (tally.pos / total * 100) + '%';
+    tone[2].style.width = (tally.neg / total * 100) + '%';
+  };
+
+  const addStory = () => {
+    const [s, text, kind] = stories[n % stories.length];
+    n++;
+    mins += 4 + (n * 7) % 9;
+    const time = pad(Math.floor(mins / 60) % 24) + ':' + pad(mins % 60);
+    const li = document.createElement('li');
+    li.className = 'item new';
+    li.innerHTML = '<div class="meta"><span>' + s + '</span><span>' + time + '</span></div><p>' + text + '</p><span class="sent s-' + kind + '">' + label[kind] + '</span>';
+    feed.prepend(li);
+    while (feed.children.length > 5) feed.lastElementChild.remove();
+    count++; kCount.textContent = count;
+    if (n % 2) { src++; kSrc.textContent = src; }
+    tally[kind]++; paintTone();
+    if (kind === 'neg') {
+      toastText.textContent = s + '. քննադատական նյութ, արագ տարածվում է';
+      toast.classList.add('on');
+      setTimeout(() => toast.classList.remove('on'), 3800);
+    }
+  };
+  if (!reduce) setInterval(addStory, 3200);
+  }
+
+  const countUp = el => {
+    const end = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(end * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const targets = document.querySelectorAll('.rv, #route, #bar');
+  const showAll = () => targets.forEach(el => el.classList.add('in'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+    setTimeout(showAll, 6000);
+  }
+
+  const bM = document.getElementById('bMonth'), bY = document.getElementById('bYear');
+  if (bM) {
+  const setPeriod = y => {
+    bM.setAttribute('aria-pressed', !y); bY.setAttribute('aria-pressed', y);
+    document.querySelectorAll('#plans [data-m]').forEach(el => {
+      const v = y ? el.dataset.y : el.dataset.m;
+      el.textContent = el.tagName === 'B' ? v + ' ֏' : el.classList.contains('reg') ? `26-րդ բաժանորդից՝ ${v} ֏` : v;
+    });
+    // the plan buttons open the signup page with the chosen plan and payment period
+    document.querySelectorAll('[data-plan]').forEach(a => { a.href = '/signup.html?plan=' + a.dataset.plan + (y ? '&period=year' : ''); });
+  };
+  // how many launch-price places are left (public count, no personal data)
+  fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/launch_spots_left', { method: 'POST',
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => r.ok ? r.json() : null).then(n => {
+      if (n === null) return;
+      if (n > 0) document.getElementById('spots').textContent = `Մնաց ${n} տեղ։`;
+      else {  // launch places are gone: show the regular prices only
+        document.getElementById('launch').hidden = true;
+        document.querySelectorAll('#plans .plan').forEach(p => {
+          const r = p.querySelector('.reg'), b = p.querySelector('.price b');
+          if (!r) return;
+          b.dataset.m = r.dataset.m; b.dataset.y = r.dataset.y; r.remove();
+        });
+        document.querySelectorAll('#plans .save').forEach(e => { e.dataset.m = ''; e.dataset.y = ''; });
+        setPeriod(bY.getAttribute('aria-pressed') === 'true');
+      }
+    }).catch(() => {});
+  bM.addEventListener('click', () => setPeriod(false));
+  bY.addEventListener('click', () => setPeriod(true));
+  }
+
+
+  // "Check your name" demo and live counters: public counts only (Supabase RPC, no article data)
+  const rpc = (fn, body) => fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+    .then(r => r.ok ? r.json() : null);
+  const fmt = n => Number(n).toLocaleString('en-US');
+  if (document.getElementById('statToday')) rpc('public_stats').then(d => { if (d) document.getElementById('statToday').textContent = fmt(d.today); }).catch(() => {});
+  if (document.getElementById('statSrc') || document.getElementById('lSites')) fetch('https://raw.githubusercontent.com/MamulAi/engine/main/scripts/sources.json').then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    if (window.renderSources) window.renderSources(j);
+    const a = (j.sites || []).length, t = (j.telegram || []).length, y = (j.youtube || []).length;
+    const el = document.getElementById('statSrc');
+    if (!el) return;
+    el.dataset.count = a + t + y; el.textContent = a + t + y;
+    document.getElementById('statSrcL').textContent = `աղբյուր՝ ${a} կայք, ${t} Telegram և ${y} YouTube ալիք`;
+  }).catch(() => {});
+  const cres = document.getElementById('cres');
+  if (cres) {
+  if (matchMedia('(max-width:480px)').matches) document.getElementById('cq').placeholder = 'Անուն Ազգանուն';
+  document.querySelectorAll('.chips button').forEach(c => c.addEventListener('click', () => {
+    document.getElementById('cq').value = c.dataset.q;
+    document.getElementById('cform').requestSubmit();
+  }));
+  document.getElementById('cform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = document.getElementById('cq').value.trim().replace(/\s+/g, ' ');
+    const esc = v => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const show = html => {
+      cres.innerHTML = '<button type="button" class="back" id="cback">Փակել</button>' + html;
+      cres.hidden = false;
+      document.getElementById('cback').addEventListener('click', () => { cres.hidden = true; document.getElementById('cq').focus(); });
+      if (matchMedia('(max-width:940px)').matches) cres.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    if (q.length < 3) { show('<p class="hint">Գրեք առնվազն 3 տառ։</p>'); return; }
+    show('<p class="hint">Ստուգում ենք…</p>');
+    const d = await rpc('name_check', { q }).catch(() => null);
+    if (!d || d.error) { show('<p class="hint">Չհաջողվեց ստուգել։ Փորձեք մի փոքր ուշ կամ գրեք ավելի կարճ։</p>'); return; }
+    if (!d.articles) {
+      show(`<div class="big">0</div><p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում</p>
+        <p class="hint" style="margin-top:14px">Ստուգեք ուղղագրությունը։ Բաժանորդների համար որոնում ենք նաև լատինատառ և ռուսերեն տարբերակները։</p>`);
+      return;
+    }
+    const tot = d.sites + d.telegram + d.youtube;
+    const part = [['Կայքեր', d.sites, '#7da0ff'], ['Telegram', d.telegram, '#ffdf2e'], ['YouTube', d.youtube, '#ff6b60']].filter(p => p[1]);
+    show(`<div class="big">${fmt(d.articles)}</div>
+      <p class="sub">նյութ «${esc(q)}» անունով վերջին 7 օրում, ${fmt(d.sources)} տարբեր աղբյուրում</p>
+      <div class="split">${part.map(p => `<i style="flex:${p[1] / tot};background:${p[2]}"></i>`).join('')}</div>
+      <div class="leg">${part.map(p => `<span style="--c:${p[2]}">${p[0]} <b>${fmt(p[1])}</b></span>`).join('')}</div>
+      <a class="btn yellow go" href="/signup.html?name=${encodeURIComponent(q)}" id="cgo">Ստանալ ամեն առավոտ՝ 7 օր անվճար</a>`);
+  });
+  }
+
+  // Հայտերը պահվում են Supabase-ում։ Կայքը կարող է միայն ավելացնել հայտ, կարդալ չի կարող (RLS)։
+  const SB_URL = 'https://pjflnxpitqzwrtrnnsda.supabase.co';
+  const SB_KEY = 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO';
+  const form = document.getElementById('f');
+  if (form) {
+  const msg = document.getElementById('msg');
+  const nlist = document.getElementById('nlist');
+  const orgf = document.getElementById('orgf');
+  const LIMIT = { individual: 1, team: 5, org: 15 };
+  const PLAN_NAME = { individual: 'Անհատական', team: 'Թիմ', org: 'Կազմակերպություն' };
+  const addBtn = document.getElementById('addName');
+  const ncount = document.getElementById('ncount');
+  const maxN = () => LIMIT[form.fplan.value] || 1;
+  const filled = () => [...nlist.children].filter(r => r.querySelector('.nname').value.trim()).length;
+  // the "add" button and the counter follow the chosen plan
+  const syncPlan = () => {
+    const max = maxN(), n = nlist.children.length;
+    // switching to a smaller plan drops empty extra rows; filled ones stay and block sending until removed
+    [...nlist.children].reverse().forEach(r => { if (nlist.children.length > max && !r.querySelector('.nname').value.trim()) r.remove(); });
+    addBtn.hidden = nlist.children.length >= max;
+    ncount.textContent = max === 1 ? '(1 անուն)' : `(${nlist.children.length} / ${max})`;
+    if (filled() > max) msg.textContent = `«${PLAN_NAME[form.fplan.value]}» փաթեթում առավելագույնը ${max} անուն։ Հեռացրեք ավելորդները կամ ընտրեք ավելի մեծ փաթեթ։`;
+    else if (msg.textContent.includes('փաթեթում առավելագույնը')) msg.textContent = '';
+    nlist.querySelectorAll('.del').forEach(b => b.hidden = nlist.children.length < 2);
+  };
+  let nid = 0;
+  const addRow = () => {
+    if (nlist.children.length >= maxN()) { syncPlan(); return; }
+    nid++;
+    const row = document.createElement('div');
+    row.className = 'nrow';
+    row.innerHTML = '<select id="nt' + nid + '" aria-label="Տեսակ"><option value="person">Անձ</option><option value="org">Կազմակերպություն</option></select>' +
+      '<input id="nn' + nid + '" class="nname" aria-label="Անուն կամ անվանում" placeholder="Անուն, ազգանուն">' +
+      '<input id="nd' + nid + '" class="ndet" aria-label="Պաշտոն կամ ոլորտ" placeholder="Պաշտոն, աշխատավայր">' +
+      '<button type="button" class="del" aria-label="Հեռացնել">×</button>';
+    const sel = row.querySelector('select'), nn = row.querySelector('.nname'), nd = row.querySelector('.ndet');
+    sel.addEventListener('change', () => {
+      const org = sel.value === 'org';
+      nn.placeholder = org ? 'Անվանում, օր.՝ Ամերիաբանկ' : 'Անուն, ազգանուն';
+      nd.placeholder = org ? 'Ոլորտ, օր.՝ բանկ' : 'Պաշտոն, աշխատավայր';
+    });
+    row.querySelector('.del').addEventListener('click', () => { if (nlist.children.length > 1) { row.remove(); syncPlan(); } });
+    nlist.appendChild(row);
+    syncPlan();
+  };
+  addRow();
+  document.getElementById('addName').addEventListener('click', addRow);
+  form.querySelectorAll('input[name=ftype]').forEach(r => r.addEventListener('change', () => { orgf.hidden = form.ftype.value !== 'org'; }));
+  form.querySelectorAll('input[name=fplan]').forEach(r => r.addEventListener('change', syncPlan));
+  // plan, period and name can arrive from the pricing page or the name check: /signup.html?plan=team&period=year&name=...
+  const qs = new URLSearchParams(location.search);
+  const qp = qs.get('plan');
+  if (LIMIT[qp]) {
+    form.querySelector(`input[name=fplan][value="${qp}"]`).checked = true;
+    if (qp === 'org') { form.querySelector('input[name=ftype][value="org"]').checked = true; orgf.hidden = false; }
+    syncPlan();
+  }
+  if (qs.get('period') === 'year') form.querySelector('input[name=fperiod][value="year"]').checked = true;
+  if (qs.get('name')) nlist.querySelector('.nname').value = qs.get('name').slice(0, 80);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const need = ['fuser', 'fphone', 'femail'];
+    if (form.ftype.value === 'org') need.push('forgname', 'ftin');
+    const empty = need.find(id => !document.getElementById(id).value.trim());
+    if (empty) { msg.textContent = 'Լրացրեք բոլոր պարտադիր դաշտերը։'; document.getElementById(empty).focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(document.getElementById('femail').value.trim())) { msg.textContent = 'Email-ի հասցեն սխալ է։'; return; }
+    if (form.ftype.value === 'org' && !/^\d{8}$/.test(document.getElementById('ftin').value.trim())) { msg.textContent = 'ՀՎՀՀ-ն պետք է լինի 8 թիվ։'; return; }
+    const names = [...nlist.children].map(r => ({ type: r.querySelector('select').value, name: r.querySelector('.nname').value.trim(), details: r.querySelector('.ndet').value.trim() })).filter(n => n.name);
+    if (!names.length) { msg.textContent = 'Նշեք առնվազն մեկ անուն, որին ուզում եք հետևել։'; nlist.querySelector('.nname').focus(); return; }
+    if (names.length > maxN()) { syncPlan(); return; }
+    const isOrg = form.ftype.value === 'org';
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
+    const data = { link_code: code, username: form.fuser.value.trim(), phone: form.fphone.value.trim(), email: form.femail.value.trim(), subscriber_type: form.ftype.value, plan: form.fplan.value, period: form.fperiod.value, org_name: isOrg ? form.forgname.value.trim() : null, tin: isOrg ? form.ftin.value.trim() : null, names };
+    const btn = form.querySelector('button[type=submit]');
+    if (document.getElementById('fsite').value) { msg.textContent = 'Հայտն ընդունված է։'; return; }  // honeypot filled: a bot
+    btn.disabled = true; msg.textContent = 'Ուղարկվում է…';
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/signups', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) });
+      if (!r.ok) {
+        const t = await r.text().catch(() => '');
+        if (t.includes('duplicate_signup')) { msg.textContent = 'Այս email-ով հայտն արդեն ստացել ենք և շուտով կհաստատենք։ Հարցերի համար գրեք info@mamulai.am։'; return; }
+        if (t.includes('too_many_signups')) { msg.textContent = 'Այս պահին շատ հայտեր կան։ Փորձեք մի քանի րոպեից կամ գրեք info@mamulai.am։'; return; }
+        throw new Error();
+      }
+      form.reset(); nlist.innerHTML = ''; addRow(); orgf.hidden = true; syncPlan();
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      msg.textContent = 'Հայտն ընդունված է։ Վերջին քայլը՝ միացրեք Telegram-ը, որ ամփոփումները ստանաք այնտեղ. ';
+      const a = document.createElement('a');
+      a.href = 'https://t.me/MamulAI_bot?start=' + code; a.textContent = 'Բացել @MamulAI_bot'; a.style.color = 'inherit'; a.style.fontWeight = '800';
+      msg.appendChild(a);
+    } catch { msg.textContent = 'Չհաջողվեց ուղարկել։ Ստուգեք դաշտերը և փորձեք կրկին։'; }
+    finally { btn.disabled = false; }
+  });
+  }
+}
+
+{
+  const els = [...document.querySelectorAll('[data-d3]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const st = new Map(els.map(el => [el, { pose: el.dataset.d3.split(',').map(Number), px: 0, py: 0, k: 1 }]));
+  const narrow = () => innerWidth < 780;
+  const draw = el => {
+    const s = st.get(el), m = narrow() ? .45 : 1;
+    const [ry, rx, rz] = s.pose.map(v => v * s.k * m);
+    el.style.transform = `perspective(1600px) rotateX(${rx - s.py * 7}deg) rotateY(${ry + s.px * 9}deg) rotateZ(${rz}deg)`;
+  };
+  const onScroll = () => {
+    const vh = innerHeight;
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const d = Math.min(1, Math.abs(r.top + r.height / 2 - vh / 2) / vh);
+      st.get(el).k = still ? 1 : .4 + .6 * d;   // flattest when centred in the screen
+      draw(el);
+    });
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+  if (fine && !still) els.forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), s = st.get(el);
+      s.px = (e.clientX - r.left) / r.width * 2 - 1; s.py = (e.clientY - r.top) / r.height * 2 - 1;
+      el.classList.add('d3-live'); draw(el);
+    });
+    el.addEventListener('pointerleave', () => { const s = st.get(el); s.px = s.py = 0; el.classList.remove('d3-live'); draw(el); });
+  });
+}
+
+
+{
+  // mobile menu
+  const nav = document.querySelector('.nav'), mb = document.querySelector('.menu');
+  if (nav && mb) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // old one-page links (mamulai.am/#plans) now live on their own pages
+  const OLD = { '#how': '/how.html', '#digest': '/how.html#digest', '#weekly': '/how.html#weekly', '#cabinet': '/how.html#cabinet', '#plans': '/pricing.html', '#faq': '/faq.html', '#join': '/signup.html' };
+  if ((location.pathname === '/' || location.pathname === '/index.html') && OLD[location.hash]) location.replace(OLD[location.hash]);
+}
