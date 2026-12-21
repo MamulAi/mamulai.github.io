@@ -332,8 +332,9 @@ form .btn{grid-column:1/-1;margin-top:4px}
   .links a{padding:14px 2px;border-top:1px solid var(--nline);font-size:17px;color:var(--nink)}
   .links a[aria-current=page]{box-shadow:none;color:var(--mark)}
 }
-.links .mcta{display:none}
-@media(max-width:420px){.nav .btn{display:none}.links .mcta{display:block;margin-top:10px;border:1px solid #111;border-radius:999px;background:var(--mark);color:#111;text-align:center;font-weight:700}}
+.nav .btn .bs{display:none}
+@media(max-width:780px){.nav .btn .bl{display:none}.nav .btn .bs{display:inline}.menu{padding:0 12px}.nav .wrap{gap:8px}.nav .logo{font-size:21px}.nav .btn{padding:0 14px;min-height:42px}.menu{min-height:42px}}
+@media(max-width:340px){.menu{font-size:0;gap:0}}
 
 .phead{background:var(--night);color:var(--nink);position:relative;overflow:hidden;padding-block:clamp(44px,7vw,96px) clamp(40px,5vw,72px)}
 .phead::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 70% at 92% 10%,rgba(255,223,46,.10),transparent 70%);pointer-events:none}
