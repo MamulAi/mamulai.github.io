@@ -5,23 +5,34 @@
 <link rel="canonical" href="https://mamulai.am/terms.html">
 <meta property="og:title" content="Օգտագործման պայմաններ · MamulAI"><meta property="og:description" content="MamulAI մամուլի մոնիթորինգի ծառայության օգտագործման պայմանները՝ փաթեթներ, գներ, վճարում և պատասխանատվություն։"><meta property="og:image" content="https://mamulai.am/img/og.png"><meta property="og:url" content="https://mamulai.am/terms.html">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@700;800;900&family=Noto+Serif:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#0f0f0f,#f2f0e9);--mute:light-dark(#5a5a5a,#a8a59d);--line:light-dark(#e3e1da,#2c2c2c);--mark:#ffdf2e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans Armenian",system-ui,sans-serif}
-header{background:#0c0c0c;padding:14px max(5vw,16px)}
-.logo{display:inline-flex;align-items:center;font:800 22px/1 "Noto Serif Armenian",serif;color:#f3f1ea;text-decoration:none}
-.logo .lm{background:var(--mark);color:#111;padding:2px 7px 4px;transform:skewX(-8deg);display:inline-block}.logo .lm span{display:inline-block;transform:skewX(8deg)}
-.logo b{font:800 .86em "Noto Sans Armenian",sans-serif;margin-left:4px}
 main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}
 h1{font:800 clamp(30px,5vw,42px)/1.1 "Noto Serif Armenian",serif;margin:0 0 8px}
 h2{font:800 21px/1.3 "Noto Serif Armenian",serif;margin:32px 0 8px}
 p,li{color:var(--ink)}.meta{color:var(--mute);font-size:15px}
 a{color:inherit}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 @media(max-width:600px){table{display:block;overflow-x:auto;font-size:13.5px}td,th{padding:7px 5px;overflow-wrap:anywhere}}
-footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
 </style></head><body>
-<header><a class="logo" href="/"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a></header>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="MamulAI գլխավոր էջ"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
+    <nav class="links" id="mainnav" aria-label="Գլխավոր">
+      <a href="/how.html">Ինչպես է աշխատում</a>
+      <a href="/pricing.html">Գներ</a>
+      <a href="/sources.html">Աղբյուրներ</a>
+      <a href="/faq.html">Հարցեր</a>
+      <a href="/about.html">Մեր մասին</a>
+      <a href="/cabinet.html">Մուտք</a>
+      <a class="mcta" href="/signup.html">Փորձել 7 օր անվճար</a>
+    </nav>
+    <button class="menu" type="button" aria-controls="mainnav" aria-expanded="false"><i aria-hidden="true"></i>Մենյու</button>
+    <a class="btn yellow" href="/signup.html">Փորձել անվճար</a>
+  </div>
+</header>
 <main><h1>Օգտագործման պայմաններ</h1><p class="meta">Վերջին թարմացում՝ 2026 թ. դեկտեմբերի 11</p>
 
 <p>MamulAI-ն մասնավոր ծառայություն է, որը հետևում է հայկական առցանց մամուլին և հանրային Telegram ալիքներին և բաժանորդին ուղարկում է նշված անունների հիշատակումների ամփոփումը։ Գրանցվելով՝ Դուք ընդունում եք այս պայմանները։</p>
@@ -47,7 +58,27 @@ footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14p
 <h2>Փոփոխություններ</h2>
 <p>Պայմանների էական փոփոխության մասին կտեղեկացնենք բաժանորդներին առնվազն 14 օր առաջ։</p>
 <h2>Կապ</h2><p>Հարցերի և պահանջների համար գրեք <a href="mailto:info@mamulai.am">info@mamulai.am</a> հասցեին կամ Telegram-ով՝ <a href="https://t.me/MamulAI_bot">@MamulAI_bot</a>։</p></main>
-<footer><a href="/">Գլխավոր</a><a href="privacy.html">Գաղտնիության քաղաքականություն</a><a href="terms.html">Օգտագործման պայմաններ</a><a href="refund.html">Վերադարձի քաղաքականություն</a><span>© 2026 MamulAI</span></footer>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="/"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
+        <p>Հայկական մամուլի մոնիթորինգ հանրային անձանց և կազմակերպությունների համար։ Ամփոփում ամեն առավոտ 08:00-ին։</p>
+      </div>
+      <div><h3>Ծառայություն</h3><ul>
+        <li><a href="/how.html">Ինչպես է աշխատում</a></li><li><a href="/pricing.html">Գներ</a></li>
+        <li><a href="/sources.html">Աղբյուրներ</a></li><li><a href="/signup.html">Գրանցում</a></li><li><a href="/cabinet.html">Իմ էջը</a></li></ul></div>
+      <div><h3>MamulAI</h3><ul>
+        <li><a href="/about.html">Մեր մասին</a></li><li><a href="/faq.html">Հարցեր</a></li>
+        <li><a href="mailto:info@mamulai.am">info@mamulai.am</a></li><li><a href="https://t.me/MamulAI_bot">Telegram՝ @MamulAI_bot</a></li></ul></div>
+      <div><h3>Իրավական</h3><ul>
+        <li><a href="/privacy.html">Գաղտնիության քաղաքականություն</a></li><li><a href="/terms.html">Օգտագործման պայմաններ</a></li>
+        <li><a href="/refund.html">Վերադարձի քաղաքականություն</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 MamulAI · մասնավոր ծառայություն</span><span>Միայն հանրային անձինք և բաց աղբյուրներ</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
 <script>
 // visit counter: page and referring site only, no cookies, no IP, nothing personal
 try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {

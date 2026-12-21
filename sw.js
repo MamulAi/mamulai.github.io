@@ -1,6 +1,6 @@
 // MamulAI service worker: makes the personal page installable, works offline with the last copy,
 // and shows push notifications sent by the engine.
-const CACHE = 'mamulai-v2';
+const CACHE = 'mamulai-v3';
 const SHELL = ['/cabinet.html', '/img/icon-192.png', '/img/badge-96.png'];
 
 self.addEventListener('install', e => {

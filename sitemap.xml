@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mamulai.am/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://mamulai.am/terms.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mamulai.am/privacy.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mamulai.am/refund.html</loc><lastmod>2026-12-20</lastmod><priority>0.3</priority></url>
+  <url><loc>https://mamulai.am/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mamulai.am/how.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mamulai.am/pricing.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mamulai.am/sources.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mamulai.am/faq.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mamulai.am/about.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mamulai.am/signup.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mamulai.am/terms.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
+  <url><loc>https://mamulai.am/privacy.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
+  <url><loc>https://mamulai.am/refund.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
 </urlset>
