@@ -513,3 +513,5 @@ form .btn{grid-column:1/-1;margin-top:4px}
 .cta .btn.yellow::after,.cta-band .btn.yellow::after{animation-delay:.7s}
 @media (prefers-reduced-motion:reduce){.btn.yellow::after,.hero .btn.trial::after{animation:none;display:none}.hero .btn.trial{animation:none}}
 @media (forced-colors:active){.btn.yellow::after,.hero .btn.trial::after{display:none}}
+.hero .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>.wrap{position:relative;z-index:1}

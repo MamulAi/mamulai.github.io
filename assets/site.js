@@ -379,3 +379,28 @@
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
   chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
 })();
+
+/* Seasonal snow in the hero: Dec 15 – Jan 14 only */
+(function(){
+  var d=new Date(),m=d.getMonth(),day=d.getDate();
+  if(!((m===11&&day>=15)||(m===0&&day<=14)))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var hero=document.querySelector('.hero');if(!hero)return;
+  var c=document.createElement('canvas');c.className='snow';c.setAttribute('aria-hidden','true');
+  hero.insertBefore(c,hero.firstChild);
+  var x=c.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),flakes=[],run=true,vis=true,raf=0;
+  function size(){W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(60,Math.max(22,W/22)));
+    while(flakes.length<n)flakes.push(mk(true));flakes.length=n;}
+  function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-8,r:.8+Math.random()*2.2,s:.25+Math.random()*.6,w:Math.random()*6.28,a:.35+Math.random()*.5}}
+  function tick(){x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;
+      if(f.y>H+6){flakes[i]=mk(false);continue}
+      x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='#fff';x.fill();}
+    x.globalAlpha=1;raf=(run&&vis)?requestAnimationFrame(tick):0;}
+  function go(){if(!raf&&run&&vis)raf=requestAnimationFrame(tick)}
+  size();addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){vis=!document.hidden;go()});
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){run=e[0].isIntersecting;go()}).observe(hero);
+  go();
+})();
