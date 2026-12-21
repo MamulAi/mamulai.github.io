@@ -127,7 +127,9 @@
     headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
     .then(r => r.ok ? r.json() : null);
   const fmt = n => Number(n).toLocaleString('en-US');
-  if (document.getElementById('statToday')) rpc('public_stats').then(d => { if (d) document.getElementById('statToday').textContent = fmt(d.today); }).catch(() => {});
+  if (document.getElementById('statToday')) rpc('public_stats').then(d => {
+    if (d && d.today > 0) { document.getElementById('statToday').textContent = fmt(d.today); document.getElementById('statTodayL').textContent = 'նյութ է ստուգվել այսօր'; }
+  }).catch(() => {});
   if (document.getElementById('statSrc') || document.getElementById('lSites')) fetch('https://raw.githubusercontent.com/MamulAi/engine/main/scripts/sources.json').then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     if (window.renderSources) window.renderSources(j);
@@ -207,7 +209,7 @@
     row.innerHTML = '<select id="nt' + nid + '" aria-label="Տեսակ"><option value="person">Անձ</option><option value="org">Կազմակերպություն</option></select>' +
       '<input id="nn' + nid + '" class="nname" aria-label="Անուն կամ անվանում" placeholder="Անուն, ազգանուն">' +
       '<input id="nd' + nid + '" class="ndet" aria-label="Պաշտոն կամ ոլորտ" placeholder="Պաշտոն, աշխատավայր">' +
-      '<button type="button" class="del" aria-label="Հեռացնել">×</button>';
+      '<button type="button" class="del" aria-label="Հեռացնել"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
     const sel = row.querySelector('select'), nn = row.querySelector('.nname'), nd = row.querySelector('.ndet');
     sel.addEventListener('change', () => {
       const org = sel.value === 'org';
