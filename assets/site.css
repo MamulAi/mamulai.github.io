@@ -502,6 +502,15 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
 .ask-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ask-chips::-webkit-scrollbar{display:none}.ask-chips button{flex:none}.ask.kb .ask-chips{padding-top:6px;padding-bottom:6px}.ask.kb .ask-note{display:none}.ask.kb .ask-form{padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.ask-dot,.ask-panel,.ask-log .m{animation:none}}
 
+.ask-trial{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 14px 10px 18px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,var(--mark-hi) -60%,var(--mark) 50%,#f5c800);color:var(--k);text-decoration:none;border:2px solid var(--k);box-shadow:3px 3px 0 var(--k);font:700 15px/1.2 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;transition:transform .15s,box-shadow .15s;animation:askIn .3s ease-out}
+.ask-trial[hidden]{display:none}
+.ask-trial span{font-weight:500;font-size:13px;opacity:.75}
+.ask-trial:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--k)}
+.ask-trial:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@keyframes askIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.ask.kb .ask-trial{padding:7px 14px;font-size:14px}.ask.kb .ask-trial span{display:none}}
+@media (prefers-reduced-motion:reduce){.ask-trial{animation:none}}
+
 /* Call-to-action shine */
 .btn.yellow,.hero .btn.trial{position:relative;overflow:hidden;isolation:isolate}
 .btn.yellow{background:linear-gradient(180deg,var(--mark-hi) -40%,var(--mark) 45%,#f5c800 100%)}

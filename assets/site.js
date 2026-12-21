@@ -340,6 +340,7 @@
           <p>Գներ, աղբյուրներ, փորձաշրջան։ Պատասխանում եմ հայերեն, ռուսերեն և անգլերեն։</p></div>
       </div>
       <div class="ask-chips"><button type="button">Ինչ արժե</button><button type="button">Ինչ աղբյուրներ եք ստուգում</button><button type="button">Ինչպես է աշխատում փորձաշրջանը</button><button type="button">Ինչպես վճարել</button></div>
+      <a class="ask-trial" href="/signup.html" hidden><b>Փորձել 7 օր անվճար</b><span>առանց քարտի</span></a>
       <form class="ask-form"><label class="sr" for="askQ">Ձեր հարցը</label><input id="askQ" maxlength="500" autocomplete="off" placeholder="Գրեք Ձեր հարցը">
         <button type="submit" aria-label="Ուղարկել"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
       <p class="ask-note">Պատասխանները AI-ից են և կարող են անճշտություններ պարունակել։ Ճշգրիտ տեղեկության համար՝ <a href="mailto:info@mamulai.am">info@mamulai.am</a></p>
@@ -387,7 +388,7 @@
         body: JSON.stringify({ q, history: history.slice(-6) }) });
       const d = await r.json().catch(() => ({}));
       wait.remove();
-      if (r.ok && d.answer) { add('a', linkify(d.answer)); history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer }); }
+      if (r.ok && d.answer) { add('a', linkify(d.answer)); if (!/signup/.test(location.pathname)) box.querySelector('.ask-trial').hidden = false; history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer }); }
       else add('a err', linkify(ERR[d.error] || 'Չհաջողվեց պատասխանել։ Փորձեք մի փոքր ուշ կամ գրեք info@mamulai.am։'));
     } catch (e) { wait.remove(); add('a err', linkify('Կապ չկա։ Ստուգեք ինտերնետը և փորձեք կրկին։')); }
     busy = false; if (!mob()) input.focus(); else input.blur();
