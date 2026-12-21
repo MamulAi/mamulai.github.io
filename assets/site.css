@@ -520,3 +520,11 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
 @media (forced-colors:active){.btn.yellow::after,.hero .btn.trial::after{display:none}}
 .hero .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hero>.wrap{position:relative;z-index:1}
+/* Hero: tighter top, title and card start together */
+.hero.band{padding-top:clamp(40px,5vw,72px)}
+@media(min-width:941px){
+  .hgrid{align-items:start;row-gap:clamp(20px,2.5vw,32px)}
+  .htitle{align-self:start}
+  .hero h1{font-size:clamp(42px,4.4vw,66px)}
+  .hero .console{align-self:start;margin-top:8px}
+}
