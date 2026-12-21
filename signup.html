@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://pjflnxpitqzwrtrnnsda.supabase.co" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-sans-armenian-armenian-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/noto-serif-armenian-armenian-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -44,6 +44,9 @@
   </div>
 </header>
 <main id="main">
+@media(max-width:820px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section class="band join" id="join">
   <div class="wrap jgrid">
     <div class="rv">
@@ -81,10 +84,7 @@
       </div>
       <p class="full" style="font-size:14px;color:var(--nmute);margin:0">Ուղարկելով հայտը՝ համաձայնում եք <a href="/terms.html">օգտագործման պայմաններին</a> և <a href="/privacy.html">գաղտնիության քաղաքականությանը</a>։</p>
       <button class="btn yellow" type="submit">Ուղարկել հայտը</button>
-      <p id="msg" role="status"></p>
-    </form>
-  </div>
-</section></main>
+      <p id="msg" role="status"></p></main>
 <footer class="sitefoot">
   <div class="wrap">
     <div class="fgrid">
@@ -105,7 +105,7 @@
     <div class="fbot"><span>© 2026 MamulAI · մասնավոր ծառայություն</span><span>Միայն հանրային անձինք և բաց աղբյուրներ</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 <script>
 // visit counter: page and referring site only, no cookies, no IP, nothing personal
 try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {
