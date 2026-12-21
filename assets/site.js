@@ -348,7 +348,23 @@
   const fab = box.querySelector('.ask-fab'), panel = box.querySelector('.ask-panel'), log = box.querySelector('.ask-log'),
     form = box.querySelector('.ask-form'), input = box.querySelector('#askQ'), chips = box.querySelector('.ask-chips');
   const history = [];
-  const open = o => { panel.hidden = !o; fab.setAttribute('aria-expanded', o); box.classList.toggle('on', o); if (o) setTimeout(() => input.focus(), 50); };
+  const mob = () => window.matchMedia('(max-width:520px)').matches;
+  const vv = window.visualViewport;
+  /* phone: fit the panel to the visible area above the keyboard */
+  const fit = () => {
+    if (panel.hidden || !mob() || !vv) { panel.style.top = panel.style.height = ''; box.classList.remove('kb'); return; }
+    const kb = vv.height < window.innerHeight * 0.8;
+    box.classList.toggle('kb', kb);
+    const h = kb ? vv.height - 12 : Math.min(vv.height * 0.86, 640);
+    panel.style.height = h + 'px';
+    panel.style.top = (vv.offsetTop + vv.height - h - 6) + 'px';
+    log.scrollTop = log.scrollHeight;
+  };
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  window.addEventListener('resize', fit);
+  const open = o => { panel.hidden = !o; fab.setAttribute('aria-expanded', o); box.classList.toggle('on', o);
+    document.documentElement.classList.toggle('ask-lock', o && mob()); fit();
+    if (o && !mob()) setTimeout(() => input.focus(), 50); };
   fab.addEventListener('click', () => open(panel.hidden));
   box.querySelector('.ask-x').addEventListener('click', () => { open(false); fab.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
@@ -374,7 +390,7 @@
       if (r.ok && d.answer) { add('a', linkify(d.answer)); history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer }); }
       else add('a err', linkify(ERR[d.error] || 'Չհաջողվեց պատասխանել։ Փորձեք մի փոքր ուշ կամ գրեք info@mamulai.am։'));
     } catch (e) { wait.remove(); add('a err', linkify('Կապ չկա։ Ստուգեք ինտերնետը և փորձեք կրկին։')); }
-    busy = false; input.focus();
+    busy = false; if (!mob()) input.focus(); else input.blur();
   };
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
   chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));

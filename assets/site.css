@@ -494,7 +494,12 @@ form .btn{grid-column:1/-1;margin-top:4px}
 .ask-form button svg{width:18px;height:18px}
 .ask-note{font-size:12px;line-height:1.45;color:var(--mute);padding:2px 18px 14px;margin:0;background:var(--paper)}
 .ask-note a{color:inherit}
-@media(max-width:520px){.ask-panel{position:fixed;right:8px;left:8px;bottom:8px;width:auto;height:min(82vh,640px)}.ask-h{font-size:27px}}
+@media(max-width:520px){.ask-panel{position:fixed;right:8px;left:8px;bottom:8px;top:auto;width:auto;height:min(82dvh,640px);max-height:calc(100dvh - 16px)}.ask-h{font-size:27px}
+.ask.on .ask-fab{display:none}
+html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
+.ask.kb .ask-panel header{padding:8px 10px 8px 14px}.ask.kb .ask-panel header .ask-live{display:none}
+.ask.kb .ask-hero{padding-top:8px;padding-bottom:4px}.ask.kb .ask-hero p{display:none}.ask.kb .ask-h{font-size:21px}
+.ask-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ask-chips::-webkit-scrollbar{display:none}.ask-chips button{flex:none}.ask.kb .ask-chips{padding-top:6px;padding-bottom:6px}.ask.kb .ask-note{display:none}.ask.kb .ask-form{padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.ask-dot,.ask-panel,.ask-log .m{animation:none}}
 
 /* Call-to-action shine */
