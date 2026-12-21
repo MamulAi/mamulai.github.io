@@ -24,10 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@700;800;900&family=Noto+Serif:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="/" aria-label="MamulAI գլխավոր էջ"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
@@ -43,7 +44,7 @@
     <a class="btn yellow" href="/signup.html"><span class="bl">Փորձել անվճար</span><span class="bs">Փորձել</span></a>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="phead band">
   <div class="wrap">
     <p class="crumb"><a href="/">Գլխավոր</a> / Ինչպես է աշխատում</p>
@@ -82,11 +83,11 @@
         <div class="bar" id="bar" role="img" aria-label="7 չեզոք, 3 դրական, 2 քննադատական">
           <i style="width:58.3%;background:var(--blue)"></i><i style="width:25%;background:var(--green)"></i><i style="width:16.7%;background:var(--red)"></i>
         </div>
-        <div class="legend"><span style="color:var(--blue)">Չեզոք 7</span><span style="color:var(--green)">Դրական 3</span><span style="color:var(--red)">Քննադատական 2</span></div>
+        <div class="legend"><span style="color:var(--blue)">Չեզոք 7</span><span style="color:var(--green)">Դրական 3</span><span style="color:var(--red-ink)">Քննադատական 2</span></div>
         </div>
-        <div class="story" style="--z:78"><h4><span class="tag t-neg">Քննադատական</span>Հարցեր գերատեսչության գնումների վերաբերյալ</h4><p>Պատգամավորը հարցադրում է արել երկու մրցույթի մասին։ Տարածել է 6 աղբյուր։</p></div>
-        <div class="story" style="--z:34"><h4><span class="tag t-pos">Դրական</span>Նոր ծրագիր գյուղացիական տնտեսությունների համար</h4><p>Ներկայացվել են դրամաշնորհների պայմանները։ Տարածել է 4 աղբյուր։</p></div>
-        <div class="story" style="--z:22"><h4><span class="tag t-neu">Չեզոք</span>Հարցազրույց մարզային ճանապարհների մասին</h4><p>Քննարկվել են ժամկետներն ու ֆինանսավորումը։ 1 աղբյուր։</p></div>
+        <div class="story" style="--z:78"><h3><span class="tag t-neg">Քննադատական</span>Հարցեր գերատեսչության գնումների վերաբերյալ</h3><p>Պատգամավորը հարցադրում է արել երկու մրցույթի մասին։ Տարածել է 6 աղբյուր։</p></div>
+        <div class="story" style="--z:34"><h3><span class="tag t-pos">Դրական</span>Նոր ծրագիր գյուղացիական տնտեսությունների համար</h3><p>Ներկայացվել են դրամաշնորհների պայմանները։ Տարածել է 4 աղբյուր։</p></div>
+        <div class="story" style="--z:22"><h3><span class="tag t-neu">Չեզոք</span>Հարցազրույց մարզային ճանապարհների մասին</h3><p>Քննարկվել են ժամկետներն ու ֆինանսավորումը։ 1 աղբյուր։</p></div>
       </div>
     </div>
   </div>
@@ -172,7 +173,7 @@
     <div class="fbot"><span>© 2026 MamulAI · մասնավոր ծառայություն</span><span>Միայն հանրային անձինք և բաց աղբյուրներ</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 <script>
 // visit counter: page and referring site only, no cookies, no IP, nothing personal
 try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {
