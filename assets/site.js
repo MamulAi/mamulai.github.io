@@ -315,3 +315,59 @@
   const OLD = { '#how': '/how.html', '#digest': '/how.html#digest', '#weekly': '/how.html#weekly', '#cabinet': '/how.html#cabinet', '#plans': '/pricing.html', '#faq': '/faq.html', '#join': '/signup.html' };
   if ((location.pathname === '/' || location.pathname === '/index.html') && OLD[location.hash]) location.replace(OLD[location.hash]);
 }
+
+(() => {
+  // site assistant: round button bottom-right, answers questions about MamulAI (Supabase Edge Function "ask")
+  if (!document.querySelector('.sitefoot')) return;
+  const URL_ = 'https://pjflnxpitqzwrtrnnsda.supabase.co/functions/v1/ask';
+  const KEY = 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+|mamulai\.am\/[a-z0-9._#-]+|info@mamulai\.am|@MamulAI_bot)/gi, m => {
+    if (m === 'info@mamulai.am') return '<a href="mailto:info@mamulai.am">info@mamulai.am</a>';
+    if (m.toLowerCase() === '@mamulai_bot') return '<a href="https://t.me/MamulAI_bot" target="_blank" rel="noopener">@MamulAI_bot</a>';
+    const href = m.startsWith('http') ? m : 'https://' + m;
+    return /^https:\/\/(www\.)?mamulai\.am(\/|$)/i.test(href) ? `<a href="${href.replace(/^https:\/\/(www\.)?mamulai\.am/i, '')}">${m}</a>` : m;
+  }).replace(/\n/g, '<br>');
+  const box = document.createElement('div');
+  box.className = 'ask';
+  box.innerHTML = `
+    <button class="ask-fab" type="button" aria-expanded="false" aria-controls="askPanel" aria-label="Հարց տվեք MamulAI օգնականին"><span>AI</span></button>
+    <section class="ask-panel" id="askPanel" role="dialog" aria-label="MamulAI օգնական" hidden>
+      <header><div><b>MamulAI օգնական</b><small>Պատասխանում է հայերեն, ռուսերեն և անգլերեն</small></div>
+        <button class="ask-x" type="button" aria-label="Փակել"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+      <div class="ask-log" aria-live="polite"><p class="m a">Բարև Ձեզ։ Հարցրեք MamulAI-ի մասին՝ գներ, աղբյուրներ, ինչպես սկսել։</p></div>
+      <div class="ask-chips"><button type="button">Ինչ արժե</button><button type="button">Ինչ աղբյուրներ եք ստուգում</button><button type="button">Ինչպես է աշխատում փորձաշրջանը</button><button type="button">Ինչպես վճարել</button></div>
+      <form class="ask-form"><label class="sr" for="askQ">Ձեր հարցը</label><input id="askQ" maxlength="500" autocomplete="off" placeholder="Գրեք Ձեր հարցը">
+        <button type="submit" aria-label="Ուղարկել"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+      <p class="ask-note">Պատասխանները AI-ից են և կարող են անճշտություններ պարունակել։ Ճշգրիտ տեղեկության համար՝ <a href="mailto:info@mamulai.am">info@mamulai.am</a></p>
+    </section>`;
+  document.body.appendChild(box);
+  const fab = box.querySelector('.ask-fab'), panel = box.querySelector('.ask-panel'), log = box.querySelector('.ask-log'),
+    form = box.querySelector('.ask-form'), input = box.querySelector('#askQ'), chips = box.querySelector('.ask-chips');
+  const history = [];
+  const open = o => { panel.hidden = !o; fab.setAttribute('aria-expanded', o); box.classList.toggle('on', o); if (o) setTimeout(() => input.focus(), 50); };
+  fab.addEventListener('click', () => open(panel.hidden));
+  box.querySelector('.ask-x').addEventListener('click', () => { open(false); fab.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
+  const add = (cls, html) => { const p = document.createElement('p'); p.className = 'm ' + cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
+  const ERR = { not_configured: 'Օգնականը դեռ կարգավորվում է։ Մինչ այդ գրեք info@mamulai.am հասցեին։',
+    too_many: 'Շատ հարցեր եք տվել կարճ ժամանակում։ Փորձեք մեկ ժամից կամ գրեք info@mamulai.am։',
+    busy: 'Այսօր օգնականը շատ է զբաղված։ Գրեք info@mamulai.am, կպատասխանենք։' };
+  let busy = false;
+  const ask = async q => {
+    q = q.trim(); if (!q || busy) return;
+    busy = true; chips.hidden = true; add('u', esc(q)); input.value = '';
+    const wait = add('a wait', '<i></i><i></i><i></i>');
+    try {
+      const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+        body: JSON.stringify({ q, history: history.slice(-6) }) });
+      const d = await r.json().catch(() => ({}));
+      wait.remove();
+      if (r.ok && d.answer) { add('a', linkify(d.answer)); history.push({ role: 'user', content: q }, { role: 'assistant', content: d.answer }); }
+      else add('a err', linkify(ERR[d.error] || 'Չհաջողվեց պատասխանել։ Փորձեք մի փոքր ուշ կամ գրեք info@mamulai.am։'));
+    } catch (e) { wait.remove(); add('a err', linkify('Կապ չկա։ Ստուգեք ինտերնետը և փորձեք կրկին։')); }
+    busy = false; input.focus();
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+})();
