@@ -526,5 +526,6 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
   .hgrid{align-items:start;row-gap:clamp(20px,2.5vw,32px)}
   .htitle{align-self:start}
   .hero h1{font-size:clamp(42px,4.4vw,66px)}
-  .hero .console{align-self:start;margin-top:8px}
+  .hero .console{align-self:stretch;margin-top:8px;display:flex;flex-direction:column}
+  .hero .feed{flex:1 1 auto;height:auto;min-height:338px}
 }

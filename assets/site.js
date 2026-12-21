@@ -49,7 +49,7 @@
     li.className = 'item new';
     li.innerHTML = '<div class="meta"><span>' + s + '</span><span>' + time + '</span></div><p>' + text + '</p><span class="sent s-' + kind + '">' + label[kind] + '</span>';
     feed.prepend(li);
-    while (feed.children.length > 5) feed.lastElementChild.remove();
+    while (feed.children.length > 9) feed.lastElementChild.remove();
     count++; kCount.textContent = count;
     if (n % 2) { src++; kSrc.textContent = src; }
     tally[kind]++; paintTone();
