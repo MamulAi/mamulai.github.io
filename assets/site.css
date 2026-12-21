@@ -425,39 +425,74 @@ form .btn{grid-column:1/-1;margin-top:4px}
 .sitefoot a{display:inline-flex;align-items:center;min-height:28px}
 [data-d3].d3-live{will-change:transform}
 
-/* ===== site assistant ===== */
+/* ===== site assistant: the night desk's helper ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ask{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;font-family:"Noto Sans Armenian","Noto Sans",system-ui,sans-serif}
-.ask-fab{width:58px;height:58px;border-radius:50%;border:2px solid var(--k);background:var(--mark);color:var(--k);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform .15s}
-.ask-fab span{font:800 19px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;transform:skewX(-8deg)}
-.ask-fab:hover{transform:translateY(-2px)}
+.ask{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;font-family:"Noto Sans Armenian","Noto Sans",system-ui,sans-serif}
+.ask-fab{position:relative;display:flex;align-items:center;gap:10px;height:60px;min-width:60px;padding:0 9px;border-radius:999px;border:2px solid var(--mark);background:var(--night);color:var(--nink);cursor:pointer;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--mark) 14%,transparent),0 18px 40px -12px rgba(0,0,0,.6);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.ask-fab:hover{transform:translateY(-2px);box-shadow:0 0 0 9px color-mix(in srgb,var(--mark) 20%,transparent),0 22px 44px -12px rgba(0,0,0,.65)}
+.ask-tag{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--mark-hi),var(--mark) 55%,var(--mark-lo));color:var(--k);font:800 16px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.ask-cta{font:700 15px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;padding-right:10px;white-space:nowrap}
+.ask-dot{position:absolute;top:4px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--live);border:2px solid var(--night);animation:askpulse 2.2s infinite}
+@keyframes askpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .ask.on .ask-fab{display:none}
-.ask-panel{position:absolute;right:0;bottom:0;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden}
+@media(max-width:780px){.ask-cta{display:none}.ask-fab{width:58px;height:58px;padding:0;justify-content:center}.ask-dot{top:1px;right:1px}}
+
+.ask-panel{position:absolute;right:0;bottom:0;width:min(400px,calc(100vw - 36px));height:min(600px,calc(100vh - 36px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);
+  border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:22px;overflow:hidden;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--mark) 10%,transparent),0 40px 90px -25px rgba(0,0,0,.55);animation:askin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes askin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .ask-panel[hidden]{display:none}
-.ask-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--night);color:var(--nink);padding:14px 16px}
-.ask-panel header b{display:block;font-size:16px}
-.ask-panel header small{display:block;font-size:12.5px;color:var(--nmute);margin-top:2px}
-.ask-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--nline);background:none;color:var(--nink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ask-panel header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--night);color:var(--nink);padding:14px 14px 14px 18px;
+  background-image:radial-gradient(60% 140% at 100% 0%,color-mix(in srgb,var(--mark) 16%,transparent),transparent 70%)}
+.ask-panel header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,var(--mark) 0 26px,transparent 26px 32px);opacity:.9}
+.ask-mast{display:flex;flex-direction:column;gap:7px}
+.ask-logo{display:inline-flex;align-items:center;font:800 19px/1 "Noto Serif Armenian","Noto Serif",Georgia,serif;letter-spacing:-.02em}
+.ask-logo .lm{background:var(--mark);color:var(--k);padding:2px 7px 4px;display:inline-block;transform:skewX(-8deg)}
+.ask-logo .lm span{display:inline-block;transform:skewX(8deg)}
+.ask-logo b{font:800 .86em "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;margin-left:5px}
+.ask-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--nmute)}
+.ask-live i{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent)}
+.ask-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--nline);background:color-mix(in srgb,var(--nink) 6%,transparent);color:var(--nink);display:grid;place-items:center;cursor:pointer;flex:none;transition:background .15s}
+.ask-x:hover{background:color-mix(in srgb,var(--nink) 14%,transparent)}
 .ask-x svg{width:14px;height:14px}
-.ask-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.ask-log .m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.ask-log .a{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:6px}
-.ask-log .u{align-self:flex-end;background:var(--night);color:var(--nink);border-bottom-right-radius:6px}
-.ask-log .err{border-color:color-mix(in srgb,var(--red) 40%,transparent)}
-.ask-log a{color:inherit;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:3px}
-.ask-log .wait{display:flex;gap:5px;padding:14px}
-.ask-log .wait i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:askdot 1s infinite}
-.ask-log .wait i:nth-child(2){animation-delay:.15s}.ask-log .wait i:nth-child(3){animation-delay:.3s}
-@keyframes askdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
-.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+
+.ask-log{flex:1;overflow-y:auto;padding:18px 18px 12px;display:flex;flex-direction:column;gap:14px;
+  background:var(--paper)}
+.ask-hero{padding:4px 2px 2px;transition:opacity .3s}
+.ask-kick{font-size:13px;color:var(--mute);margin:0 0 6px}
+.ask-h{font:800 30px/1.08 "Noto Serif Armenian","Noto Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.ask-hero p:last-child{font-size:14.5px;line-height:1.5;color:var(--mute);margin:0}
+.ask-hero.small{display:none}
+.ask-log .m{max-width:90%;display:flex;flex-direction:column;gap:4px;animation:askmsg .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes askmsg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ask-log .by{font-size:11.5px;color:var(--mute);padding:0 4px}
+.ask-log .tx{padding:11px 15px;border-radius:16px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.ask-log .a{align-self:flex-start}
+.ask-log .a .tx{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-top-left-radius:5px;box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
+.ask-log .u{align-self:flex-end;align-items:flex-end}
+.ask-log .u .tx{background:light-dark(var(--night),#2e2e2e);color:var(--nink);border-top-right-radius:5px}
+.ask-log .err .tx{border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,var(--paper))}
+.ask-log a{color:inherit;text-decoration:none;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--mark) 70%,transparent) 62%);padding:0 1px}
+.ask-log a:hover{background:linear-gradient(transparent 0%,var(--mark) 0%);color:var(--k)}
+.ask-log .wait .tx{display:flex;align-items:center;gap:6px;background:none;border:0;box-shadow:none;padding:6px 4px;color:var(--mute);font-size:13px}
+.ask-log .wait .wt{margin-right:4px}
+.ask-log .wait i{width:6px;height:6px;border-radius:50%;background:var(--mark-lo);animation:askdot 1s infinite}
+.ask-log .wait i:nth-of-type(2){animation-delay:.15s}.ask-log .wait i:nth-of-type(3){animation-delay:.3s}
+@keyframes askdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 14px}
 .ask-chips[hidden]{display:none}
-.ask-chips button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 14px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;cursor:pointer}
-.ask-chips button:hover{border-color:var(--ink)}
-.ask-form{display:flex;gap:8px;padding:12px 16px 6px;border-top:1px solid var(--line)}
-.ask-form input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink);font:400 16px "Noto Sans Armenian","Noto Sans",system-ui,sans-serif}
-.ask-form input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-.ask-form button{width:46px;height:46px;border-radius:50%;border:2px solid var(--k);background:var(--mark);color:var(--k);display:grid;place-items:center;cursor:pointer;flex:none}
+.ask-chips button{min-height:38px;padding:0 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--paper);color:var(--ink);font:600 14px/1 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.ask-chips button:hover{background:var(--mark);border-color:var(--k);color:var(--k)}
+.ask-form{display:flex;gap:8px;padding:12px 14px 8px 18px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--paper);margin:0}
+.ask-form input{flex:1;min-height:48px;border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:999px;padding:0 18px;background:var(--bg);color:var(--ink);font:400 16px "Noto Sans Armenian","Noto Sans",system-ui,sans-serif;transition:border-color .15s}
+.ask-form input:focus{border-color:var(--ink)}
+.ask-form input:focus-visible{outline:3px solid color-mix(in srgb,var(--mark) 70%,transparent);outline-offset:1px}
+.ask-form button{width:48px;height:48px;border-radius:50%;border:2px solid var(--k);background:var(--mark);color:var(--k);display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:3px 3px 0 var(--k);transition:transform .15s,box-shadow .15s}
+.ask-form button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--k)}
 .ask-form button svg{width:18px;height:18px}
-.ask-note{font-size:12.5px;line-height:1.45;color:var(--mute);padding:4px 16px 14px;margin:0}
+.ask-note{font-size:12px;line-height:1.45;color:var(--mute);padding:2px 18px 14px;margin:0;background:var(--paper)}
 .ask-note a{color:inherit}
-@media(max-width:520px){.ask-panel{position:fixed;right:8px;left:8px;bottom:8px;width:auto;height:min(78vh,620px)}}
+@media(max-width:520px){.ask-panel{position:fixed;right:8px;left:8px;bottom:8px;width:auto;height:min(82vh,640px)}.ask-h{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.ask-dot,.ask-panel,.ask-log .m{animation:none}}

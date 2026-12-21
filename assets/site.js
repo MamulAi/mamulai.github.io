@@ -331,11 +331,14 @@
   const box = document.createElement('div');
   box.className = 'ask';
   box.innerHTML = `
-    <button class="ask-fab" type="button" aria-expanded="false" aria-controls="askPanel" aria-label="Հարց տվեք MamulAI օգնականին"><span>AI</span></button>
+    <button class="ask-fab" type="button" aria-expanded="false" aria-controls="askPanel" aria-label="Հարց տվեք MamulAI օգնականին"><span class="ask-tag">AI</span><span class="ask-cta">Հարց ունե՞ք</span><i class="ask-dot" aria-hidden="true"></i></button>
     <section class="ask-panel" id="askPanel" role="dialog" aria-label="MamulAI օգնական" hidden>
-      <header><div><b>MamulAI օգնական</b><small>Պատասխանում է հայերեն, ռուսերեն և անգլերեն</small></div>
+      <header><div class="ask-mast"><span class="ask-logo" aria-hidden="true"><span class="lm"><span>Մամուլ</span></span><b>AI</b></span><span class="ask-live"><i></i>Օգնականը առցանց է</span></div>
         <button class="ask-x" type="button" aria-label="Փակել"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
-      <div class="ask-log" aria-live="polite"><p class="m a">Բարև Ձեզ։ Հարցրեք MamulAI-ի մասին՝ գներ, աղբյուրներ, ինչպես սկսել։</p></div>
+      <div class="ask-log" aria-live="polite">
+        <div class="ask-hero"><p class="ask-kick">Բարև Ձեզ</p><h2 class="ask-h">Ի՞նչ կուզենայիք <span class="hl">իմանալ</span></h2>
+          <p>Գներ, աղբյուրներ, փորձաշրջան։ Պատասխանում եմ հայերեն, ռուսերեն և անգլերեն։</p></div>
+      </div>
       <div class="ask-chips"><button type="button">Ինչ արժե</button><button type="button">Ինչ աղբյուրներ եք ստուգում</button><button type="button">Ինչպես է աշխատում փորձաշրջանը</button><button type="button">Ինչպես վճարել</button></div>
       <form class="ask-form"><label class="sr" for="askQ">Ձեր հարցը</label><input id="askQ" maxlength="500" autocomplete="off" placeholder="Գրեք Ձեր հարցը">
         <button type="submit" aria-label="Ուղարկել"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
@@ -349,15 +352,20 @@
   fab.addEventListener('click', () => open(panel.hidden));
   box.querySelector('.ask-x').addEventListener('click', () => { open(false); fab.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
-  const add = (cls, html) => { const p = document.createElement('p'); p.className = 'm ' + cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
+  const hm = () => new Date().toLocaleTimeString('hy-AM', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const add = (cls, html) => {
+    const p = document.createElement('div'); p.className = 'm ' + cls;
+    p.innerHTML = (cls.startsWith('u') ? '<span class="by">Դուք · ' + hm() + '</span>' : cls.includes('wait') ? '' : '<span class="by">MamulAI · ' + hm() + '</span>') + '<div class="tx">' + html + '</div>';
+    log.appendChild(p); log.scrollTop = log.scrollHeight; return p;
+  };
   const ERR = { not_configured: 'Օգնականը դեռ կարգավորվում է։ Մինչ այդ գրեք info@mamulai.am հասցեին։',
     too_many: 'Շատ հարցեր եք տվել կարճ ժամանակում։ Փորձեք մեկ ժամից կամ գրեք info@mamulai.am։',
     busy: 'Այսօր օգնականը շատ է զբաղված։ Գրեք info@mamulai.am, կպատասխանենք։' };
   let busy = false;
   const ask = async q => {
     q = q.trim(); if (!q || busy) return;
-    busy = true; chips.hidden = true; add('u', esc(q)); input.value = '';
-    const wait = add('a wait', '<i></i><i></i><i></i>');
+    busy = true; chips.hidden = true; box.querySelector('.ask-hero')?.classList.add('small'); add('u', esc(q)); input.value = '';
+    const wait = add('a wait', '<span class="wt">MamulAI-ը գրում է</span><i></i><i></i><i></i>');
     try {
       const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
         body: JSON.stringify({ q, history: history.slice(-6) }) });
