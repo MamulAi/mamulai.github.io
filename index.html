@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@700;800;900&family=Noto+Serif:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -38,10 +38,9 @@
       <a href="/faq.html">Հարցեր</a>
       <a href="/about.html">Մեր մասին</a>
       <a href="/cabinet.html">Մուտք</a>
-      <a class="mcta" href="/signup.html">Փորձել 7 օր անվճար</a>
     </nav>
     <button class="menu" type="button" aria-controls="mainnav" aria-expanded="false"><i aria-hidden="true"></i>Մենյու</button>
-    <a class="btn yellow" href="/signup.html">Փորձել անվճար</a>
+    <a class="btn yellow" href="/signup.html"><span class="bl">Փորձել անվճար</span><span class="bs">Փորձել</span></a>
   </div>
 </header>
 <main>
@@ -116,13 +115,63 @@
     </div>
   </div>
 </section>
+<section class="band" id="plans">
+  <div class="wrap">
+    <div class="ptop">
+      <div class="rv">
+        <h2>Փաթեթներ</h2>
+        <p class="small" style="font-size:17px;margin-top:14px">Անունը կարող է լինել անձ կամ կազմակերպություն, օրինակ՝ Դուք և Ձեր ընկերությունը։ Սկիզբը՝ 7 օր անվճար։</p>
+        <p class="launch" id="launch"><b>Մեկնարկային գին առաջին 25 բաժանորդի համար՝ ընդմիշտ։</b> <span id="spots"></span></p>
+      </div>
+      <div class="switch" role="group" aria-label="Վճարման պարբերականություն">
+        <button type="button" id="bMonth" aria-pressed="true">Ամսական</button>
+        <button type="button" id="bYear" aria-pressed="false">Տարեկան<em>2 ամիս նվեր</em></button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Անհատական</h3><p class="small">1 անուն՝ անձ կամ կազմակերպություն, 1 ստացող</p>
+        <div class="price"><b data-m="12,900" data-y="129,000">12,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="" data-y="Խնայում եք 25,800 ֏"></p>
+        <p class="reg" data-m="14,900" data-y="149,000">26-րդ բաժանորդից՝ 14,900 ֏</p>
+        <ul><li>Կայքեր, Telegram, YouTube, Google News</li><li>Առավոտյան ամփոփում և նոր նյութերն անմիջապես</li><li>Email և Telegram</li><li>Շաբաթական PDF հաշվետվություն՝ գրաֆիկներով</li><li>Հայտարարագրի և գույքի մասին նյութերը՝ շտապ և առանձին</li><li>Արխիվ անձնական էջում</li></ul>
+        <a class="btn line" href="/signup.html" data-plan="individual">Սկսել անվճար</a>
+      </div>
+      <div class="plan best rv">
+        <span class="pill">Առաջարկում ենք</span>
+        <h3>Թիմ</h3><p class="small">Մինչև 5 անուն, մինչև 5 ստացող</p>
+        <div class="price"><b data-m="19,900" data-y="199,000">19,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="Մոտ 4,000 ֏ մեկ անվան համար" data-y="Խնայում եք 39,800 ֏">Մոտ 4,000 ֏ մեկ անվան համար</p>
+        <p class="reg" data-m="24,900" data-y="249,000">26-րդ բաժանորդից՝ 24,900 ֏</p>
+        <ul><li>Ամեն ինչ Անհատականից</li><li>Ամփոփում յուրաքանչյուր անվան համար</li><li>Ընդհանուր թիմային ամփոփում</li></ul>
+        <a class="btn" href="/signup.html" data-plan="team">Սկսել անվճար</a>
+      </div>
+      <div class="plan rv">
+        <h3>Կազմակերպություն</h3><p class="small">Մինչև 15 անուն, մինչև 15 ստացող</p>
+        <div class="price"><b data-m="39,900" data-y="399,000">39,900 ֏</b><span data-m="ամսական" data-y="տարեկան">ամսական</span></div>
+        <p class="save" data-m="Մոտ 2,700 ֏ մեկ անվան համար" data-y="Խնայում եք 79,800 ֏">Մոտ 2,700 ֏ մեկ անվան համար</p>
+        <p class="reg" data-m="49,900" data-y="499,000">26-րդ բաժանորդից՝ 49,900 ֏</p>
+        <ul><li>Ամեն ինչ Թիմից</li><li>Հաշիվ-ապրանքագիր և պայմանագիր</li></ul>
+        <a class="btn line" href="/signup.html" data-plan="org">Սկսել անվճար</a>
+      </div>
+    </div>
+    <div class="gov rv">
+      <div>
+        <h3>Պետական մարմինների համար</h3>
+        <p>Աշխատում ենք գնումների ընթացակարգով՝ պայմանագիր և հաշիվ-ապրանքագիր։ Կտրամադրենք պատրաստի տեխնիկական բնութագիր և գնային առաջարկ։</p>
+      </div>
+      <a class="btn line" href="/signup.html" data-plan="org">Ստանալ առաջարկ</a>
+    </div>
+    <p class="small" style="margin-top:16px">Վճարում՝ քարտով կամ հաշիվ-ապրանքագրով։ Լրացուցիչ անուն՝ 3,900 ֏ ամսական (Կազմակերպությունում՝ 2,900 ֏)։ Յուրաքանչյուր անուն ներառում է նաև նրա ռուսերեն և անգլերեն գրությունները։ Մեկնարկային գինը պահպանվում է, քանի դեռ բաժանորդագրությունը չի դադարեցվել։</p>
+  </div>
+</section>
 <section class="band">
   <div class="wrap">
     <h2 class="rv">Ավելին MamulAI-ի մասին</h2>
     <div class="tease">
       <a class="rv" href="/how.html"><h3>Ինչպես է աշխատում</h3><p>Ինչ է գալիս առավոտյան email-ով և Telegram-ով, ինչ կա շաբաթական PDF-ում և անձնական էջում։</p><span class="more">Տեսնել օրինակները</span></a>
       <a class="rv" href="/sources.html"><h3>Աղբյուրներ</h3><p>Լրատվական կայքեր, Telegram և YouTube ալիքներ, որոնք ստուգում ենք ամեն 30 րոպեն մեկ։ Ամբողջ ցանկը բաց է։</p><span class="more">Դիտել ցանկը</span></a>
-      <a class="rv" href="/pricing.html"><h3>Գներ</h3><p>Երեք փաթեթ՝ 1, 5 և 15 անվան համար։ Սկիզբը՝ 7 օր անվճար, առանց քարտի։</p><span class="more">Համեմատել փաթեթները</span></a>
+      <a class="rv" href="/faq.html"><h3>Հարցեր</h3><p>Ինչպես ենք տարբերում նույնանուն մարդկանց, երբ է գալիս ամփոփումը և ինչպես կարող է վճարել կազմակերպությունը։</p><span class="more">Կարդալ պատասխանները</span></a>
     </div>
   </div>
 </section>
@@ -156,7 +205,7 @@
     <div class="fbot"><span>© 2026 MamulAI · մասնավոր ծառայություն</span><span>Միայն հանրային անձինք և բաց աղբյուրներ</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 <script>
 // visit counter: page and referring site only, no cookies, no IP, nothing personal
 try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {
