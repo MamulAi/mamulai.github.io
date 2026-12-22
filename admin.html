@@ -154,7 +154,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       sb.from('mentions').select('id,signup_id,subject,sentiment,summary,relevant,role,confidence,created_at,articles(title,url,source)').order('id', { ascending: false }).limit(200),
       sb.rpc('admin_stats')
     ]);
-    if (s.error || !st.data) { $('list').innerHTML = '<div class="empty">Այս հաշիվը ադմին չէ կամ բազան հասանելի չէ։</div>'; return; }
+    if (s.error || !st.data) { $('list').innerHTML = '<div class="empty">Այս հաշիվն ադմին չէ կամ բազան հասանելի չէ։</div>'; return; }
     signups = s.data; mentions = m.data || [];
     const c = k => signups.filter(x => x.status === k).length;
     $('stats').innerHTML = [
@@ -176,7 +176,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       const refs = group(visits.filter(r => r.ref), r => r.ref).slice(0, 12);
       const pages = group(visits, r => PAGE[r.path] || r.path).slice(0, 8);
       $('list').innerHTML = `<p class="small" style="padding:0 14px">Այսօր՝ <b>${sum(visits.filter(r => r.day === day0))}</b> · 7 օրում՝ <b>${sum(visits.filter(r => r.day > ago(7)))}</b> · 30 օրում՝ <b>${sum(visits)}</b> այցելություն։ Հաշվում ենք առանց cookie-ի, ուստի նույն մարդու կրկնակի մուտքը նույնպես հաշվվում է։</p>
-        <table><thead><tr><th>Որտեղից են գալիս (30 օր)</th><th>Այց</th></tr></thead><tbody>${refs.map(([k, v]) => `<tr><td data-l="Աղբյուր">${esc(k.startsWith('utm:') ? 'Արշավ՝ ' + k.slice(4) : k)}</td><td data-l="Այց">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="small">Բոլորը եկել են ուղիղ կամ հղման աղբյուրն անհայտ է։</td></tr>'}</tbody></table>
+        <table><thead><tr><th>Որտեղից են գալիս (30 օր)</th><th>Այց</th></tr></thead><tbody>${refs.map(([k, v]) => `<tr><td data-l="Աղբյուր">${esc(k.startsWith('utm:') ? 'Արշավ՝ ' + k.slice(4) : k)}</td><td data-l="Այց">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="small">Բոլորը եկել են ուղիղ, կամ հղման աղբյուրն անհայտ է։</td></tr>'}</tbody></table>
         <table><thead><tr><th>Էջ (30 օր)</th><th>Այց</th></tr></thead><tbody>${pages.map(([k, v]) => `<tr><td data-l="Էջ">${esc(k)}</td><td data-l="Այց">${v}</td></tr>`).join('')}</tbody></table>
         <table><thead><tr><th>Օր</th><th>Այց</th></tr></thead><tbody>${days.map(([k, v]) => `<tr><td data-l="Օր">${esc(new Date(k).toLocaleDateString('hy-AM'))}</td><td data-l="Այց">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="small">Դեռ այցելություններ չկան։</td></tr>'}</tbody></table>`;
       return;
@@ -202,12 +202,12 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
       return;
     }
     const rows = signups.filter(s => s.status === view && (!q || JSON.stringify([s.username, s.email, s.phone, s.org_name, s.names]).toLowerCase().includes(q)));
-    $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Փաթեթ</th><th>Ում է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
+    $('list').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Բաժանորդ</th><th>Փաթեթ</th><th>Ո՞ւմ է հետևում</th><th>Telegram</th><th>Վճարված մինչև</th><th></th></tr></thead><tbody>${rows.map(s => `
       <tr data-id="${s.id}"><td data-l="#">${s.id}<div class="small">${esc(fmt(s.created_at))}</div></td>
       <td data-l="Բաժանորդ"><b>${esc(s.username)}</b> <span class="badge s-${esc(s.status)}">${esc(ST[s.status])}</span><div class="small">${esc({individual:'Անհատական',team:'Թիմ',org:'Կազմակերպություն'}[s.plan] || '')} · ${s.period === 'year' ? 'տարեկան' : 'ամսական'}${s.launch_price ? ' · մեկնարկային գին' : ''} · ${(s.names || []).length}/${({individual:1,team:5,org:15})[s.plan] || 15} անուն</div><div class="small">${esc(s.email)} · ${esc(s.phone)}</div>
         ${s.subscriber_type === 'org' ? `<div class="small">${esc(s.org_name)} · ՀՎՀՀ ${esc(s.tin)}</div>` : ''}</td>
       <td data-l="Փաթեթ">${planCell(s)}</td>
-      <td data-l="Ում է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
+      <td data-l="Ո՞ւմ է հետևում" class="names">${(s.names || []).map(n => `<div>${esc(n.name)} <span class="small">${n.type === 'org' ? 'կազմ.' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>`).join('')}</td>
       <td data-l="Telegram">${s.telegram_chat_id ? 'Միացված' : '<span class="small">Չի միացրել</span>'}</td>
       <td data-l="Վճարված մինչև"><input type="date" class="paid" value="${esc(s.paid_until || '')}" aria-label="Վճարված մինչև"></td>
       <td><div class="acts">${s.status !== 'approved' ? '<button class="btn y" data-a="approved">Հաստատել</button>' : ''}
@@ -277,7 +277,7 @@ tr.edit td{background:light-dark(#fbfaf5,#141414)}
     $('send').disabled = true;
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: 'https://mamulai.am' + location.pathname } });
     $('send').disabled = false;
-    $('lmsg').textContent = error ? (/rate|seconds/i.test(error.message) ? 'Նույն հասցեով մուտքի նամակ կարելի է խնդրել րոպեն մեկ անգամ։ Սպասեք 1 րոպե և փորձեք կրկին, կամ բացեք արդեն եկած նամակը։' : 'Չհաջողվեց ուղարկել։ Ստուգեք email-ը։') : 'Հղումն ուղարկված է։ Բացեք նամակը այս բրաուզերում։';
+    $('lmsg').textContent = error ? (/rate|seconds/i.test(error.message) ? 'Նույն հասցեով մուտքի նամակ կարելի է խնդրել րոպեն մեկ անգամ։ Սպասեք 1 րոպե և փորձեք կրկին, կամ բացեք արդեն եկած նամակը։' : 'Չհաջողվեց ուղարկել։ Ստուգեք email-ը։') : 'Հղումն ուղարկված է։ Բացեք նամակն այս բրաուզերում։';
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
 

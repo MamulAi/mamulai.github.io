@@ -95,7 +95,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   <div id="tglogin" hidden>
     <p class="small">Մուտքի համար բոտը կուղարկի «Բացել իմ էջը» կոճակը։ Այն գործում է մեկ անգամ և մեկ ժամ։</p>
     <button class="btn y" id="tgask" type="button">Ստանալ մուտքի կոճակը</button>
-    <p class="small" style="margin-top:14px">Կամ մուտք գործեք email-ով.</p>
+    <p class="small" style="margin-top:14px">Կամ մուտք գործեք email-ով։</p>
   </div>
   <p class="small">Գրեք այն email-ը, որով գրանցվել եք։ Կուղարկենք մուտքի հղում, գաղտնաբառ պետք չէ։ Մուտքը հասանելի է հայտը հաստատելուց հետո։</p>
   <label>Email<input id="em" type="email" autocomplete="email"></label>
@@ -185,7 +185,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     try {
       const reg = await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
       if (on) {
-        if (await Notification.requestPermission() !== 'granted') { msg('Ծանուցումները արգելված են բրաուզերի կարգավորումներում։'); return false; }
+        if (await Notification.requestPermission() !== 'granted') { msg('Ծանուցումներն արգելված են բրաուզերի կարգավորումներում։'); return false; }
         const { data: key, error: kerr } = await sb.rpc('vapid_public');
         if (kerr || !key) { msg('Ծանուցումները դեռ պատրաստ չեն։ Փորձեք մի փոքր ուշ։'); return false; }
         const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
@@ -196,7 +196,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       }
       const sub = await reg.pushManager.getSubscription();
       if (sub) { await sb.rpc('my_remove_push', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); }
-      msg('Ծանուցումները անջատված են այս սարքում։'); return false;
+      msg('Ծանուցումներն անջատված են այս սարքում։'); return false;
     } catch (_) { msg('Չհաջողվեց։ Ստուգեք բրաուզերի թույլտվությունները։'); return false; }
   }
   const ERR = { recipient_limit: 'Ձեր փաթեթի ստացողների սահմանը լրացել է։', bad_email: 'Email-ը սխալ է գրված։', plan_limit: 'Ձեր փաթեթի անունների սահմանը լրացել է։ Ավելիի համար ընտրեք ավելի մեծ փաթեթ։', bad_name: 'Անունը պետք է լինի 3–120 նիշ։', last_name: 'Առնվազն մեկ անուն պետք է մնա։' };
@@ -300,7 +300,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     const pend = changes.filter(c => c.status === 'pending');
     const canAdd = s.names.length + pend.filter(c => c.action === 'add').length < lim;
     $('names').innerHTML = `<h2>Ձեր անունները</h2>
-      <p class="small">«${esc(plan)}» փաթեթ՝ մինչև ${lim} անուն։ Նոր և ուղղված անունները ակտիվանում են MamulAI-ի ստուգումից հետո, սովորաբար նույն օրը։ Հեռացումը կատարվում է անմիջապես։</p>
+      <p class="small">«${esc(plan)}» փաթեթ՝ մինչև ${lim} անուն։ Նոր և ուղղված անուններն ակտիվանում են MamulAI-ի ստուգումից հետո, սովորաբար նույն օրը։ Հեռացումը կատարվում է անմիջապես։</p>
       <div>${s.names.map((n, i) => `<div class="name" data-i="${i + 1}">
         <div><b>${esc(n.name)}</b> <span class="small">${n.type === 'org' ? 'կազմակերպություն' : 'անձ'}${n.details ? ' · ' + esc(n.details) : ''}</span></div>
         <div style="display:flex;gap:6px"><button class="btn sm" data-fix="${i + 1}">Ուղղել</button>${s.names.length > 1 ? `<button class="btn sm r" data-del="${i + 1}">Հեռացնել</button>` : ''}</div>
@@ -347,7 +347,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       <h2 style="margin-top:18px">Կոնտակտներ</h2>
       <p class="small">Email-ը, հեռախոսը կամ փաթեթը փոխելու համար գրեք @MamulAI_bot-ին <code>/contact</code> հրամանով, և մենք կթարմացնենք նույն օրը։</p>
       <h2 style="margin-top:18px">Վճարում</h2>
-      <p class="small">Քարտով առցանց վճարումը շուտով կհասանելի լինի այստեղ։ Մինչ այդ վճարման մասին կտեղեկացնենք Telegram-ով։</p>`;    if (!tgApp) pushState().then(v => { pushOn = v; const c = $('push'); if (c) c.checked = v; }).catch(() => {});
+      <p class="small">Քարտով առցանց վճարումը շուտով հասանելի կլինի այստեղ։ Մինչ այդ վճարման մասին կտեղեկացնենք Telegram-ով։</p>`;    if (!tgApp) pushState().then(v => { pushOn = v; const c = $('push'); if (c) c.checked = v; }).catch(() => {});
   }
 
   $('app').addEventListener('click', async e => {
@@ -406,14 +406,14 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     if (e.target.id === 'alerts') {
       const on_ = e.target.checked;
       const { error } = await sb.rpc('my_set_alerts', { sid: s.id, on_ });
-      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Ծանուցումները միացված են։' : 'Ծանուցումները անջատված են, կստանաք միայն առավոտյան ամփոփումը։';
+      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Ծանուցումները միացված են։' : 'Ծանուցումներն անջատված են, կստանաք միայն առավոտյան ամփոփումը։';
       if (!error) s.notify = { ...(s.notify || {}), instant: on_ };
       return;
     }
     if (e.target.id === 'mail') {
       const on_ = e.target.checked;
       const { error } = await sb.rpc('my_set_email', { sid: s.id, on_ });
-      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Email ամփոփումը միացված է։' : 'Email ամփոփումը անջատված է։';
+      $('smsg').textContent = error ? 'Չհաջողվեց պահել։' : on_ ? 'Email ամփոփումը միացված է։' : 'Email ամփոփումն անջատված է։';
       if (!error) s.notify = { ...(s.notify || {}), email: on_ };
       return;
     }
