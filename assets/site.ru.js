@@ -417,9 +417,12 @@
       g.stroke();g.restore();}
     g.beginPath();g.arc(0,0,Math.max(1,R/6),0,6.283);g.fillStyle='#fff';g.fill();return s;}
   var sprites=[crystal(5,0),crystal(7,1),crystal(9,0),crystal(12,1)];
+  var boxes=[];
+  function measure(){var hr=hero.getBoundingClientRect();boxes=[].map.call(hero.querySelectorAll('h1, .lead, .hcta, .hero p, .console'),function(el){var r=el.getBoundingClientRect();return [r.left-hr.left-12,r.top-hr.top-12,r.right-hr.left+12,r.bottom-hr.top+12];});}
+  function overText(x,y){for(var i=0;i<boxes.length;i++){var b=boxes[i];if(x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])return true;}return false;}
   function size(){W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
     var n=Math.round(Math.min(34,Math.max(14,W/40)));
-    while(flakes.length<n)flakes.push(mk(true));flakes.length=n;}
+    while(flakes.length<n)flakes.push(mk(true));flakes.length=n;measure();}
   function mk(any){var t=Math.random(),i=t<.4?0:t<.7?1:t<.9?2:3;
     return{x:Math.random()*W,y:any?Math.random()*H:-20,i:i,s:.3+i*.12+Math.random()*.35,w:Math.random()*6.28,
       rot:Math.random()*6.28,vr:(Math.random()-.5)*.012,a:.45+Math.random()*.45}}
@@ -427,10 +430,10 @@
     for(var k=0;k<flakes.length;k++){var f=flakes[k];f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;f.rot+=f.vr;
       var sp=sprites[f.i],sz=sp.width/dpr;
       if(f.y>H+sz){flakes[k]=mk(false);continue}
-      x.globalAlpha=f.a;x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.drawImage(sp,-sz/2,-sz/2,sz,sz);x.restore();}
+      x.globalAlpha=overText(f.x,f.y)?f.a*0.12:f.a;x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.drawImage(sp,-sz/2,-sz/2,sz,sz);x.restore();}
     x.globalAlpha=1;raf=(run&&vis)?requestAnimationFrame(tick):0;}
   function go(){if(!raf&&run&&vis)raf=requestAnimationFrame(tick)}
-  size();addEventListener('resize',size);
+  size();addEventListener('resize',size);setTimeout(measure,1500);if(document.fonts)document.fonts.ready.then(measure);
   document.addEventListener('visibilitychange',function(){vis=!document.hidden;go()});
   if('IntersectionObserver'in window)new IntersectionObserver(function(e){run=e[0].isIntersecting;go()}).observe(hero);
   go();

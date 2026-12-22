@@ -558,3 +558,11 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
   .nav .btn{padding:0 14px;font-size:14px}
   .nav .btn .bl{display:none}.nav .btn .bs{display:inline}
 }
+.srcforeign{margin-top:28px}.srcforeign p{max-width:68ch;margin:6px 0 10px}
+/* Hero headline: keep the yellow marker clear of the descenders of the line above */
+.hero h1{line-height:1.1}
+.hero h1 .hl{background:linear-gradient(transparent 22%,var(--mark) 22%,var(--mark) 97%,transparent 97%)}
+/* Sign-up form: every block marked .full spans the whole form, and so do the submit button and status line */
+#f .full,#f>.btn,#f>#msg{grid-column:1/-1}
+#f .seg{min-width:0}
+#f .names #nlist{display:grid;gap:10px}
