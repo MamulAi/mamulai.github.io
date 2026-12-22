@@ -133,11 +133,11 @@
   if (document.getElementById('statSrc') || document.getElementById('lSites')) fetch('https://raw.githubusercontent.com/MamulAi/engine/main/scripts/sources.json').then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     if (window.renderSources) window.renderSources(j);
-    const a = (j.sites || []).length, t = (j.telegram || []).length, y = (j.youtube || []).length;
+    const a = (j.sites || []).length, t = (j.telegram || []).length, y = (j.youtube || []).length, f = (j.foreign || []).length;
     const el = document.getElementById('statSrc');
     if (!el) return;
-    el.dataset.count = a + t + y; el.textContent = a + t + y;
-    document.getElementById('statSrcL').textContent = `sources: ${a} sites, ${t} Telegram and ${y} YouTube channels`;
+    el.dataset.count = a + t + y + f; el.textContent = a + t + y + f;
+    document.getElementById('statSrcL').textContent = `sources: ${a} Armenian sites, ${f} Russian and international outlets, ${t} Telegram and ${y} YouTube channels`;
   }).catch(() => {});
   const cres = document.getElementById('cres');
   if (cres) {
