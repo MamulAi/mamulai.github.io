@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>MamulAI · Мониторинг прессы каждое утро</title>
+<meta content="MamulAI каждые 30 минут проверяет армянские сайты, Telegram-каналы и YouTube, находит ваше имя и утром присылает сводку." name="description"/>
+<link href="https://mamulai.am/ru/" rel="canonical"/><link href="https://mamulai.am/" hreflang="hy" rel="alternate"/><link href="https://mamulai.am/ru/" hreflang="ru" rel="alternate"/><link href="https://mamulai.am/en/" hreflang="en" rel="alternate"/><link href="https://mamulai.am/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="https://mamulai.am/ru/" property="og:url"/>
+<meta content="MamulAI · Мониторинг прессы каждое утро" property="og:title"/>
+<meta content="MamulAI каждые 30 минут проверяет армянские сайты, Telegram-каналы и YouTube, находит ваше имя и утром присылает сводку." property="og:description"/>
+<meta content="https://mamulai.am/img/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="MamulAI: что пишет о вас пресса" property="og:image:alt"/>
+<meta content="MamulAI" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://mamulai.am/img/og.png" name="twitter:image"/>
+<meta content="#0b0b0b" name="theme-color"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link crossorigin="" href="https://pjflnxpitqzwrtrnnsda.supabase.co" rel="preconnect"/>
+<link as="font" crossorigin="" href="/assets/fonts/noto-sans-armenian-armenian-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/noto-serif-armenian-armenian-800.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/site.css?v=16" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="nav">
+<div class="wrap">
+<a aria-label="Главная страница MamulAI" class="logo" href="/ru/"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
+<nav aria-label="Главная" class="links" id="mainnav"><a href="/ru/how.html">Как это работает</a> <a href="/ru/pricing.html">Цены</a> <a href="/ru/sources.html">Источники</a> <a href="/ru/faq.html">Вопросы</a> <a href="/ru/about.html">О нас</a> <a href="/cabinet.html">Вход</a><span class="lng"><a href="/" hreflang="hy" lang="hy">Հայ</a><a aria-current="true" href="/ru/" hreflang="ru" lang="ru">Рус</a><a href="/en/" hreflang="en" lang="en">Eng</a></span></nav>
+<button aria-controls="mainnav" aria-expanded="false" class="menu" type="button"><i aria-hidden="true"></i>Меню</button>
+<a class="btn yellow" href="/ru/signup.html"><span class="bl">Попробовать бесплатно</span><span class="bs">Попробовать</span></a>
+</div>
+</header>
+<main id="main">
+<section class="band hero" id="top">
+<div class="wrap hgrid">
+<div class="htitle">
+<h1>Каждое утро — всё, что пресса написала <span class="hl">о вас</span></h1>
+<p class="lead">MamulAI <strong>каждые 30 минут</strong> проверяет новостные сайты, Telegram-каналы и YouTube, находит ваше имя, обобщает написанное и <strong>в 08:00</strong> присылает сводку на email и в Telegram.</p>
+</div>
+<div aria-label="Пример панели мониторинга" class="console">
+<div class="chead"><b>Армен Арменян</b><span style="color:var(--nmute)">· сегодня</span><span class="live"><i></i>Онлайн</span></div>
+<div class="kpis">
+<div class="kpi"><b id="kCount">9</b><span>упоминаний</span></div>
+<div class="kpi"><b id="kSrc">7</b><span>источников</span></div>
+<div>
+<div class="tone" id="tone"><i style="width:44%;background:#8fb0ff"></i><i style="width:33%;background:#4fd18f"></i><i style="width:23%;background:#ff6b60"></i></div>
+<div class="tlab"><span style="color:#8fb0ff">Нейтрально</span><span style="color:#4fd18f">Позитивно</span><span style="color:#ff6b60">Критично</span></div>
+</div>
+</div>
+<ul class="feed" id="feed">
+<li class="item"><div class="meta"><span>Новостной сайт</span><span>09:14</span></div><p><mark>Армен Арменян</mark> представил новую программу поддержки фермерских хозяйств</p><span class="sent s-pos">Позитивно</span></li>
+<li class="item"><div class="meta"><span>Telegram-канал</span><span>09:02</span></div><p>Депутат раскритиковал закупки ведомства, которое возглавляет <mark>Арменян</mark></p><span class="sent s-neg">Критично</span></li>
+<li class="item"><div class="meta"><span>YouTube</span><span>08:47</span></div><p>Интервью: <mark>Армен Арменян</mark> о ремонте региональных дорог</p><span class="sent s-neu">Нейтрально</span></li>
+<li class="item"><div class="meta"><span>Новостной сайт</span><span>08:31</span></div><p><mark>Арменян</mark> встретился с главами общин</p><span class="sent s-neu">Нейтрально</span></li>
+<li class="item"><div class="meta"><span>Telegram-канал</span><span>08:12</span></div><p><mark>Арменян</mark> принял участие в совещании министерства</p><span class="sent s-neu">Нейтрально</span></li>
+<li class="item"><div class="meta"><span>Новостной сайт</span><span>07:55</span></div><p>Жители поблагодарили <mark>Армена Арменяна</mark> за ремонт школы</p><span class="sent s-pos">Позитивно</span></li>
+<li class="item"><div class="meta"><span>Новостной сайт</span><span>07:40</span></div><p>Обзор прессы: вчерашние заявления <mark>Арменяна</mark></p><span class="sent s-neu">Нейтрально</span></li>
+</ul>
+<div aria-live="polite" class="cres" hidden="" id="cres"></div>
+<div aria-live="polite" class="toast" id="toast" role="status"><small>MamulAI · Telegram</small><strong>Срочно.</strong> <span id="toastText">критичный материал, быстро распространяется</span></div>
+</div>
+<div class="hcta">
+<form class="cform" id="cform">
+<label for="cq">Проверьте, сколько материалов о вас вышло за последние 7 дней</label>
+<div class="crow">
+<input autocomplete="off" id="cq" maxlength="60" name="cq" placeholder="Имя Фамилия или компания" required=""/>
+<button class="btn yellow" type="submit">Проверить</button>
+</div>
+</form>
+<div aria-label="Примеры" class="chips"><span>Например:</span><button data-q="Ազգային ժողով" type="button">Национальное собрание</button><button data-q="Կենտրոնական բանկ" type="button">Центральный банк</button><button data-q="Երևանի քաղաքապետարան" type="button">Мэрия Еревана</button></div>
+<a class="btn line trial" href="/ru/signup.html">Попробовать 7 дней бесплатно</a>
+<p class="small">Имя и материалы на панели вымышлены. Проверка показывает только количество, без отсева однофамильцев.</p>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="ticker"><div class="belt" id="belt"></div></div>
+<section class="band" style="padding-block:clamp(44px,6vw,80px)">
+<div class="wrap facts">
+<div class="rv"><b><span data-count="114" id="statSrc">114</span></b><span id="statSrcL">источника: 57 сайтов, 44 Telegram- и 13 YouTube-каналов</span></div>
+<div class="rv"><b><span id="statToday">24/7</span></b><span><span id="statTodayL">источники проверяются постоянно</span><span aria-hidden="true" class="livedot"></span></span></div>
+<div class="rv"><b>08:00</b><span>утренняя сводка</span></div>
+<div class="rv"><b><span data-count="7">7</span> дней</b><span>бесплатный пробный период</span></div>
+</div>
+</section>
+<section class="band how" id="how">
+<div class="wrap">
+<h2 class="rv">Четыре шага — и пресса приходит к вам сама</h2>
+<div class="route" data-d3="0,8,0" id="route">
+<span aria-hidden="true" class="fill"></span>
+<div class="stop rv"><h3>Зарегистрируйтесь</h3><p>Создайте имя пользователя и укажите, о ком или о чём хотите знать: человек, организация или и то и другое.</p></div>
+<div class="stop rv"><h3>Подтвердите</h3><p>Мы показываем упоминания за последние 30 дней, вы отмечаете, какие действительно о вас.</p></div>
+<div class="stop rv"><h3>Получайте</h3><p>Каждое утро сводка на email и в Telegram, а важные материалы — сразу.</p></div>
+<div class="stop rv"><h3>Уточняйте</h3><p>Кнопка «Это не обо мне» с каждым днём делает систему точнее.</p></div>
+</div>
+</div>
+</section>
+<section class="band who">
+<div class="wrap">
+<h2 class="rv">Для кого</h2>
+<div class="wgrid">
+<div class="rv"><h3>Чиновники и депутаты</h3><p>Узнайте, что написали, раньше звонка журналиста.</p></div>
+<div class="rv"><h3>Пресс-секретари</h3><p>Готовая сводка вместо ручного просмотра по утрам.</p></div>
+<div class="rv"><h3>Организации</h3><p>Следите за упоминаниями компании, руководителей и бренда.</p></div>
+<div class="rv"><h3>PR-агентства</h3><p>Несколько клиентов, отдельная сводка для каждого.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="plans">
+<div class="wrap">
+<div class="ptop">
+<div class="rv">
+<h2>Тарифы</h2>
+<p class="small" style="font-size:17px;margin-top:14px">Имя может быть человеком или организацией, например вы и ваша компания. Начало — 7 дней бесплатно.</p>
+<p class="launch" id="launch"><b>Стартовая цена для первых 25 подписчиков — навсегда.</b> <span id="spots"></span></p>
+</div>
+<div aria-label="Период оплаты" class="switch" role="group">
+<button aria-pressed="true" id="bMonth" type="button">Помесячно</button>
+<button aria-pressed="false" id="bYear" type="button">Годовая<em>2 месяца в подарок</em></button>
+</div>
+</div>
+<div class="plans">
+<div class="plan rv">
+<h3>Индивидуальный</h3><p class="small">1 имя — человек или организация, 1 получатель</p>
+<div class="price"><b data-m="12,900" data-y="129,000">12,900 ֏</b><span data-m="в месяц" data-y="в год">в месяц</span></div>
+<p class="save" data-m="" data-y="Խնայում եք 25,800 ֏"></p>
+<p class="reg" data-m="14,900" data-y="149,000">С 26-го подписчика — 14,900 ֏</p>
+<ul><li>Сайты, Telegram, YouTube, Google News</li><li>Утренняя сводка и новые материалы сразу</li><li>Email и Telegram</li><li>Еженедельный PDF-отчёт с графиками</li><li>Материалы о декларации и имуществе — срочно и отдельно</li><li>Архив в личном кабинете</li></ul>
+<a class="btn line" data-plan="individual" href="/ru/signup.html">Начать бесплатно</a>
+</div>
+<div class="plan best rv">
+<span class="pill">Рекомендуем</span>
+<h3>Команда</h3><p class="small">До 5 имён, до 5 получателей</p>
+<div class="price"><b data-m="19,900" data-y="199,000">19,900 ֏</b><span data-m="в месяц" data-y="в год">в месяц</span></div>
+<p class="save" data-m="Մոտ 4,000 ֏ մեկ անվան համար" data-y="Խնայում եք 39,800 ֏">Около 4,000 ֏ за одно имя</p>
+<p class="reg" data-m="24,900" data-y="249,000">С 26-го подписчика — 24,900 ֏</p>
+<ul><li>Всё из Индивидуального</li><li>Сводка по каждому имени</li><li>Общая сводка для команды</li></ul>
+<a class="btn" data-plan="team" href="/ru/signup.html">Начать бесплатно</a>
+</div>
+<div class="plan rv">
+<h3>Организация</h3><p class="small">До 15 имён, до 15 получателей</p>
+<div class="price"><b data-m="39,900" data-y="399,000">39,900 ֏</b><span data-m="в месяц" data-y="в год">в месяц</span></div>
+<p class="save" data-m="Մոտ 2,700 ֏ մեկ անվան համար" data-y="Խնայում եք 79,800 ֏">Около 2,700 ֏ за одно имя</p>
+<p class="reg" data-m="49,900" data-y="499,000">С 26-го подписчика — 49,900 ֏</p>
+<ul><li>Всё из Команды</li><li>Счёт-фактура и договор</li></ul>
+<a class="btn line" data-plan="org" href="/ru/signup.html">Начать бесплатно</a>
+</div>
+</div>
+<div class="gov rv">
+<div>
+<h3>Для государственных органов</h3>
+<p>Работаем через процедуру закупок: договор и счёт-фактура. Предоставим готовое техническое задание и ценовое предложение.</p>
+</div>
+<a class="btn line" data-plan="org" href="/ru/signup.html">Получить предложение</a>
+</div>
+<p class="small" style="margin-top:16px">Оплата картой или по счёту-фактуре. Дополнительное имя — 3,900 ֏ в месяц (в тарифе Организация — 2,900 ֏). Каждое имя включает также его написание на русском и английском. Стартовая цена сохраняется, пока подписка не прервана.</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2 class="rv">Подробнее о MamulAI</h2>
+<div class="tease">
+<a class="rv" href="/ru/how.html"><h3>Как это работает</h3><p>Что приходит утром на email и в Telegram, что в еженедельном PDF и в личном кабинете.</p><span class="more">Посмотреть примеры</span></a>
+<a class="rv" href="/ru/sources.html"><h3>Источники</h3><p>Новостные сайты, Telegram- и YouTube-каналы, которые мы проверяем каждые 30 минут. Полный список открыт.</p><span class="more">Смотреть список</span></a>
+<a class="rv" href="/ru/faq.html"><h3>Вопросы</h3><p>Как мы отличаем однофамильцев, когда приходит сводка и как может оплатить организация.</p><span class="more">Читать ответы</span></a>
+</div>
+</div>
+</section>
+<section class="band cta-band">
+<div class="wrap">
+<div class="rv">
+<h2>Уже завтра утром узнайте, что пишут <span class="hl">о вас</span></h2>
+<p>7 дней бесплатно, без карты. Имя и фамилию не требуем.</p>
+</div>
+<div class="cta rv"><a class="btn yellow" href="/ru/signup.html">Попробовать 7 дней бесплатно</a><a class="btn line" href="/ru/how.html">Как это работает</a></div>
+</div>
+</section>
+</main>
+<footer class="sitefoot">
+<div class="wrap">
+<div class="fgrid">
+<div class="fbrand">
+<a class="logo" href="/ru/"><span class="lm"><span>Մամուլ</span></span><b>AI</b></a>
+<p>Мониторинг армянской прессы для публичных лиц и организаций. Сводка каждое утро в 08:00.</p>
+</div>
+<div><h2>Сервис</h2><ul>
+<li><a href="/ru/how.html">Как это работает</a></li><li><a href="/ru/pricing.html">Цены</a></li>
+<li><a href="/ru/sources.html">Источники</a></li><li><a href="/ru/signup.html">Регистрация</a></li><li><a href="/cabinet.html">Мой кабинет</a></li></ul></div>
+<div><h2>MamulAI</h2><ul>
+<li><a href="/ru/about.html">О нас</a></li><li><a href="/ru/faq.html">Вопросы</a></li>
+<li><a href="mailto:info@mamulai.am">info@mamulai.am</a></li><li><a href="https://t.me/MamulAI_bot">Telegram: @MamulAI_bot</a></li></ul></div>
+<div><h2>Правовая информация</h2><ul>
+<li><a href="/ru/privacy.html">Политика конфиденциальности</a></li><li><a href="/ru/terms.html">Условия использования</a></li>
+<li><a href="/ru/refund.html">Политика возврата</a></li></ul></div>
+</div>
+<div class="fbot"><span>© 2026 MamulAI · частный сервис</span><span>Только публичные лица и открытые источники</span></div><p class="fco">ИП Лена Маркосян · ИНН 76828414 · Ереван, проспект Комитаса 49/3<br/>Оплата картой: Visa, Mastercard, ArCa</p>
+</div>
+</footer>
+<script defer="" src="/assets/site.ru.js?v=16"></script>
+<script>
+// visit counter: page and referring site only, no cookies, no IP, nothing personal
+try { if (!navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) {
+  let r = '';
+  try { const u = new URL(document.referrer); if (u.host !== location.host) r = u.host.replace(/^www\./, ''); } catch (e) {}
+  const q = new URLSearchParams(location.search), c = q.get('utm_source') || q.get('ref');
+  if (c) r = 'utm:' + c.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30);
+  fetch('https://pjflnxpitqzwrtrnnsda.supabase.co/rest/v1/rpc/track_view', { method: 'POST', keepalive: true,
+    headers: { apikey: 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p: (document.documentElement.dataset.page || location.pathname).toLowerCase(), r }) }).catch(() => {});
+} } catch (e) {}
+</script>
+</body>
+</html>
