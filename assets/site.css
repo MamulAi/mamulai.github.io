@@ -545,3 +545,16 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
 .links .lng a[aria-current]{opacity:1;color:var(--mark);box-shadow:inset 0 -2px 0 var(--mark)}
 @media(max-width:780px){.links .lng{display:flex;margin:0;padding:10px 0 6px;border-left:0;border-top:1px solid var(--nline);gap:6px}.links .lng a{padding:8px 12px;border-top:0;font-size:15px}}
 .fco{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--nmute)}
+/* Desktop nav: keep logo, links, language and button on one line */
+@media(min-width:781px){
+  .nav .wrap{flex-wrap:nowrap}
+  .links{flex-wrap:nowrap;gap:clamp(12px,1.4vw,24px);white-space:nowrap}
+  .nav .btn{white-space:nowrap;flex:none}
+  .lng{margin-left:2px;padding-left:10px}
+}
+@media(min-width:781px) and (max-width:1180px){
+  .links a{font-size:14px}
+  .links .lng a{padding:4px 5px;font-size:12.5px}
+  .nav .btn{padding:0 14px;font-size:14px}
+  .nav .btn .bl{display:none}.nav .btn .bs{display:inline}
+}
