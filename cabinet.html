@@ -85,6 +85,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 .inst img{width:44px;height:44px;border-radius:10px;flex:none}
 .in-tg header{padding-top:8px;padding-bottom:8px}.in-tg .logo{pointer-events:none}
 .decl{background:#fff1c2;color:#7a4f00;border-radius:999px;padding:1px 8px;font-weight:700}
+.warnf{background:#fde8e4;color:#8a2a12;border-radius:999px;padding:1px 8px;font-weight:600}
 </style>
 </head>
 <body>
@@ -135,7 +136,8 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const sb = supabase.createClient('https://pjflnxpitqzwrtrnnsda.supabase.co', 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO');
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
+const FLAGS = {sensational: 'Սենսացիոն վերնագիր', unsourced: 'Պնդումներ առանց աղբյուրի', opinion: 'Կարծիք, ոչ լուր'};
+const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
   const PLAN = { individual: ['Անհատական', 1], team: ['Թիմ', 5], org: ['Կազմակերպություն', 15] };
   const tgApp = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -239,7 +241,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
     s = subs.find(x => x.id === id); $('pick').value = id;
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
     const [m, c] = await Promise.all([
-      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,topic,created_at,articles(title,url,source)')
+      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,topic,flags,created_at,articles(title,url,source)')
         .eq('signup_id', id).gte('created_at', since).or('relevant.is.true,relevant.is.null').order('id', { ascending: false }).limit(2000),
       sb.from('name_changes').select('id,action,idx,name,status,created_at').eq('signup_id', id).order('id', { ascending: false }).limit(20)
     ]);
@@ -285,7 +287,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
       const m = g.find(x => x.role === 'main') || g[0], a = m.articles || {};
       const others = g.filter(x => x !== m);
       return `<article class="story ${esc(m.sentiment)}">
-        <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>${g.some(x => x.topic === 'decl') ? '<span class="decl">Հայտարարագիր և գույք</span>' : ''}<span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
+        <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>${g.some(x => x.topic === 'decl') ? '<span class="decl">Հայտարարագիր և գույք</span>' : ''}${(m.flags || []).filter(f => FLAGS[f]).map(f => `<span class="warnf" title="Նյութի գրելաոճի նախազգուշացում, ոչ թե գնահատական լրատվամիջոցին">⚠ ${esc(FLAGS[f])}</span>`).join('')}<span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
         <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
         ${m.summary ? `<p style="margin:0">${esc(m.summary)}</p>` : ''}
         <div class="row"><span class="small">${esc(host(a.source))}${others.length ? ` և ևս ${others.length} աղբյուր` : ''}</span>
