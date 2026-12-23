@@ -85,6 +85,7 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
 .inst img{width:44px;height:44px;border-radius:10px;flex:none}
 .in-tg header{padding-top:8px;padding-bottom:8px}.in-tg .logo{pointer-events:none}
 .decl{background:#fff1c2;color:#7a4f00;border-radius:999px;padding:1px 8px;font-weight:700}
+.spread{margin:6px 0 0;color:var(--mute,#6b6b6b)}
 .warnf{background:#fde8e4;color:#8a2a12;border-radius:999px;padding:1px 8px;font-weight:600}
 </style>
 </head>
@@ -136,6 +137,15 @@ input,select{min-height:40px;border:1px solid var(--line);border-radius:10px;bac
   const sb = supabase.createClient('https://pjflnxpitqzwrtrnnsda.supabase.co', 'sb_publishable_JJqT2Ljvpxflm_4Qthc5Hw_6GJa8RMO');
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function spread(g) {
+  const a = g.map(x => x.articles || {}).filter(x => x.published_at && !isNaN(new Date(x.published_at))).sort((x, y) => new Date(x.published_at) - new Date(y.published_at));
+  const names = [...new Set(a.map(x => host(x.source)).filter(Boolean))];
+  if (names.length < 2) return '';
+  const h = (new Date(a[a.length - 1].published_at) - new Date(a[0].published_at)) / 36e5;
+  const span = h < 1 ? 'մեկ ժամվա ընթացքում' : h < 48 ? `${Math.round(h)} ժամում` : `${Math.round(h / 24)} օրում`;
+  const t = new Date(a[0].published_at).toLocaleString('hy-AM', { timeZone: 'Asia/Yerevan', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  return `Առաջինը՝ ${names[0]} (${t}), ապա ևս ${names.length - 1} աղբյուր ${span}`;
+}
 const FLAGS = {sensational: 'Սենսացիոն վերնագիր', unsourced: 'Պնդումներ առանց աղբյուրի', opinion: 'Կարծիք, ոչ լուր'};
 const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատական' };
   const ROLE = { main: 'Դուք հիմնական թեման եք', secondary: 'Երկրորդական դեր', list: 'Նշված է ցուցակում' };
@@ -241,7 +251,7 @@ const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատակ�
     s = subs.find(x => x.id === id); $('pick').value = id;
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
     const [m, c] = await Promise.all([
-      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,topic,flags,created_at,articles(title,url,source)')
+      sb.from('mentions').select('id,subject,sentiment,role,summary,relevant,topic,flags,created_at,articles(title,url,source,published_at)')
         .eq('signup_id', id).gte('created_at', since).or('relevant.is.true,relevant.is.null').order('id', { ascending: false }).limit(2000),
       sb.from('name_changes').select('id,action,idx,name,status,created_at').eq('signup_id', id).order('id', { ascending: false }).limit(20)
     ]);
@@ -290,6 +300,7 @@ const TONE = { pos: 'Դրական', neu: 'Չեզոք', neg: 'Քննադատակ�
         <div class="meta"><span class="t-${esc(m.sentiment)}">${esc(TONE[m.sentiment] || 'Չստուգված')}</span>${g.some(x => x.topic === 'decl') ? '<span class="decl">Հայտարարագիր և գույք</span>' : ''}${(m.flags || []).filter(f => FLAGS[f]).map(f => `<span class="warnf" title="Նյութի գրելաոճի նախազգուշացում, ոչ թե գնահատական լրատվամիջոցին">⚠ ${esc(FLAGS[f])}</span>`).join('')}<span>${esc(m.subject)}</span><span>${esc(ROLE[m.role] || '')}</span><span>${esc(day(m.created_at))}</span></div>
         <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
         ${m.summary ? `<p style="margin:0">${esc(m.summary)}</p>` : ''}
+        ${spread(g) ? `<p class="small spread">${esc(spread(g))}</p>` : ''}
         <div class="row"><span class="small">${esc(host(a.source))}${others.length ? ` և ևս ${others.length} աղբյուր` : ''}</span>
           <button class="btn sm" data-notme="${g.map(x => x.id).join(',')}">Իմ մասին չէ</button></div>
         ${others.length ? `<details><summary>Մյուս աղբյուրները</summary>${others.map(x => `<div><a href="${esc(x.articles?.url)}" target="_blank" rel="noopener">${esc(host(x.articles?.source))}</a> · ${esc(day(x.created_at))}</div>`).join('')}</details>` : ''}
