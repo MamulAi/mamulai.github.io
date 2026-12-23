@@ -569,3 +569,4 @@ html.ask-lock,html.ask-lock body{overflow:hidden;overscroll-behavior:none}
 .srcforeign .srcgrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
 .srcforeign h3{font-size:19px;margin:0 0 10px}
 @media(max-width:860px){.srcforeign .srcgrid{grid-template-columns:minmax(0,1fr)}}
+.rlist>:last-child:nth-child(odd){grid-column:1/-1}
